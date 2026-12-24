@@ -101,7 +101,8 @@
   const mk = (c, s, cls, o) => el("div", { class: "md " + (cls || ""), html: M(c, s, o) });
 
   function mastery(c, t) {
-    const qs = [...c.qs, ...st(c.id).aiq].filter((q) => q.topic === t), m = st(c.id).q;
+    /* 模考的题做过才算进来，这样考完能看到自己弱在哪里 */
+    const m = st(c.id).q, qs = [...c.qs, ...st(c.id).aiq, ...c.mocks.flatMap((x) => x.qs).filter((q) => m[q.id])].filter((q) => q.topic === t);
     const d = qs.filter((q) => m[q.id]);
     const w = sum(d.map((q) => q.lv || 1));
     return { total: qs.length, done: d.length, acc: d.length ? sum(d.map((q) => (q.lv || 1) * m[q.id].last)) / w : 0, first: d.length ? sum(d.map((q) => m[q.id].first)) / d.length : 0, weak: qs.filter((q) => m[q.id] && m[q.id].weak).length };

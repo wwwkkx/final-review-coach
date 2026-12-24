@@ -104,6 +104,9 @@ for (const id of ids) {
       assert.equal(s.max, m.total || m.qs.reduce((a, q) => a + q.marks, 0));
       assert.equal(p.$$(".q textarea").every((t) => t.disabled && t.value === "my answer"), true);
     }
+    await wait(1700); /* 自己打的分过一会儿才记下 */
+    await p.go(`#${id}__weak`);
+    assert.match(p.$("#app").textContent, /做过的知识点/, "考完模考，薄弱点里要看得到");
     assert.deepEqual(p.errs, []);
   });
 }

@@ -116,11 +116,11 @@ def kmeans():
 FIGS["kmeans"] = kmeans()
 
 
-def curve(title, xs, series, xl, yl, note=None, w=620, h=300, mark=None, lo=0):
+def curve(title, xs, series, xl, yl, note=None, w=620, h=300, mark=None, lo=0, hi=None):
     g = SVG(w, h, title)
     g.text(w / 2, 20, title, 14, "middle", bold=True)
     x0, x1, y0, y1 = 70, w - 130, h - 55, 45
-    hi = max(max(s[1]) for s in series) * 1.08
+    hi = hi or max(max(s[1]) for s in series) * 1.08
     X = lambda i: x0 + (x1 - x0) * i / (len(xs) - 1)
     Y = lambda v: y0 - (y0 - y1) * (v - lo) / (hi - lo)
     g.line(x0, y0, x1, y0); g.line(x0, y0, x0, y1)
@@ -141,9 +141,9 @@ def curve(title, xs, series, xl, yl, note=None, w=620, h=300, mark=None, lo=0):
 
 
 FIGS["prune"] = curve("剧院爽约：叶子越多，训练错误越低；验证错误先降后升", [2, 3, 4, 5, 6, 8, 10, 15, 25, 40],
-    [("训练 train", [.2250, .1613, .1613, .1613, .1562, .1562, .1500, .1400, .1300, .1225], ACC, None), ("验证 valid", [.2750, .2175, .2175, .2175, .2075, .2075, .2137, .2100, .2175, .2325], WARN, None)], "叶子数 leaves", "误分率", "6 片：验证最低", mark=4, lo=.08)
+    [("训练 train", [.2250, .1613, .1613, .1613, .1562, .1562, .1500, .1400, .1300, .1225], ACC, None), ("验证 valid", [.2750, .2175, .2175, .2175, .2075, .2075, .2137, .2100, .2175, .2325], WARN, None)], "叶子数 leaves", "误分率", "6 片：验证最低", mark=4, lo=.1, hi=.3)
 FIGS["iter"] = curve("网课 LearnUp：训练轮数", [1, 2, 3, 5, 8, 12, 20, 30],
-    [("训练 train", [.333, .320, .314, .310, .297, .287, .268, .250], ACC, None), ("验证 valid", [.344, .329, .328, .322, .328, .328, .328, .358], WARN, None)], "轮数 iterations", "误分率", "第 5 轮：验证最低", mark=3, lo=.2)
+    [("训练 train", [.333, .320, .314, .310, .297, .287, .268, .250], ACC, None), ("验证 valid", [.344, .329, .328, .322, .328, .328, .328, .358], WARN, None)], "轮数 iterations", "误分率", "第 5 轮：验证最低", mark=3, lo=.2, hi=.4)
 
 
 def tree():
