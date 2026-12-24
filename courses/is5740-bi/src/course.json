@@ -1,0 +1,21 @@
+{
+ "code": "IS5740", "name": "管理支持与商业智能", "en": "Management Support and Business Intelligence",
+ "intro": "不考软件操作，考看得懂输出、说得出意思。每种方法都先讲一个小例子，再练读表，最后用英文四步答题。",
+ "exam": "2 小时开卷（只带纸质资料，不能用计算器）：10 道选择 20 分，15 道读输出的英文简答 80 分",
+ "topics": ["bi-map","explore","assoc","cluster","linear","logistic","evaluate","prepare","tree","ensemble","neural","choose"],
+ "sections": [["一、BI、BA、AI 和数据探索",["bi-map","explore"]],["二、没有 target 的方法",["assoc","cluster"]],["三、回归",["linear","logistic","evaluate"]],["四、数据准备",["prepare"]],["五、树、集成、神经网络",["tree","ensemble","neural"]],["六、选模型和考场",["choose"]]],
+ "days": [
+  {"title":"方法地图 + 数据探索 + 关联规则","min":170,"lessons":["01-bi-ba-ai","02-explore","03-association"],"topics":["bi-map","explore","assoc"],"memo":["t-method","t-assoc"]},
+  {"title":"聚类 + 线性回归","min":160,"lessons":["04-cluster","05-linear"],"topics":["cluster","linear"],"memo":["t-cluster","t-linear","t-method"]},
+  {"title":"逻辑回归 + 猜得准不准","min":170,"lessons":["06-logistic","07-evaluate"],"topics":["logistic","evaluate"],"memo":["t-logit","t-confusion","t-linear"]},
+  {"title":"数据准备 + 决策树","min":160,"lessons":["08-prepare","09-tree"],"topics":["prepare","tree"],"memo":["t-prepare","t-tree","t-logit"]},
+  {"title":"集成 + 神经网络 + 选模型","min":160,"lessons":["10-ensemble","11-neural","12-choose"],"topics":["ensemble","neural","choose"],"memo":["t-ensemble","t-neural","t-choose"]},
+  {"title":"模考 1 + 对照得分点自己批","min":180,"mock":"mock-1","memo":["t-linear","t-logit"]},
+  {"title":"只补错题：把丢分的模板重抄一遍","min":120,"memo":["t-method","t-assoc","t-cluster","t-linear","t-logit","t-confusion","t-prepare","t-tree","t-ensemble","t-neural","t-choose"]},
+  {"title":"模考 2","min":170,"mock":"mock-2"}
+ ],
+ "mocks": {
+  "mock-1": {"title":"模考 1：HotelHop 订房网站","minutes":120,"rules":"开卷，只看纸质资料，不用计算器和任何电子设备。简答用英文写在纸上。公司和数据都是编的。","intro":"选择题 20 分钟以内；简答每分约 1 分钟；最后 10 分钟检查有没有漏题。"},
+  "mock-2": {"title":"模考 2：FreshBox 半成品餐盒","minutes":120,"rules":"开卷，只看纸质资料，不用计算器和任何电子设备。简答用英文写在纸上。公司和数据都是编的。","intro":"题型和模考 1 一样，换一家公司。模考 1 丢分的模板，这次先抄在手边。"}
+ }
+}

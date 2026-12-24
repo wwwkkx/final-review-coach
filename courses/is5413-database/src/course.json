@@ -1,0 +1,23 @@
+{
+ "code": "IS5413", "name": "数据库管理系统", "en": "Database Management Systems",
+ "intro": "从一段业务描述画出 ER 图，变成规范的关系表，再用 SQL 把答案查出来。零基础也能从第 1 天开始。",
+ "exam": "2 小时闭卷，四大题各 25 分：概念解释、ER/EER 建模、逻辑设计（转表、函数依赖、3NF）、手写 SQL",
+ "topics": ["db-basics","er-entity","er-attr","er-card","er-weak","eer","er-draw","rel-keys","rel-map","norm-fd","norm-3nf","sql-select","sql-agg","sql-join","sql-sub","sql-view","index","denorm","arch-cloud","multi-db","rag"],
+ "sections": [["一、数据库基本概念",["db-basics"]],["二、ER 与 EER 建模",["er-entity","er-attr","er-card","er-weak","eer","er-draw"]],["三、逻辑设计",["rel-keys","rel-map","norm-fd","norm-3nf"]],["四、SQL",["sql-select","sql-agg","sql-join","sql-sub","sql-view"]],["五、性能、架构与 AI",["index","denorm","arch-cloud","multi-db","rag"]]],
+ "days": [
+  {"title":"数据库是什么 + 实体和属性","min":150,"lessons":["01-why-database","02-entity-attribute"],"topics":["db-basics","er-entity","er-attr"],"memo":["m-benefit"]},
+  {"title":"关系的“几对几” + SQL 入门","min":170,"lessons":["03-cardinality","08-sql-select"],"topics":["er-card","er-weak","sql-select"],"memo":[]},
+  {"title":"EER 超类子类 + 从文字画图","min":180,"lessons":["04-eer","05-draw-er"],"topics":["eer","er-draw"],"memo":["m-benefit"]},
+  {"title":"ER 图变成关系表 + 多表连接","min":180,"lessons":["06-map-to-tables","10-sql-join"],"topics":["rel-keys","rel-map","sql-join"],"memo":["m-multi"]},
+  {"title":"函数依赖和三个范式","min":170,"lessons":["07-normalization"],"topics":["norm-fd","norm-3nf"],"memo":["m-nf","m-benefit","m-multi"]},
+  {"title":"分组、子查询、视图","min":190,"lessons":["09-sql-group","11-sql-sub-view"],"topics":["sql-agg","sql-sub","sql-view"],"memo":["m-view","m-nf"]},
+  {"title":"索引、反规范化、云、RAG","min":170,"lessons":["12-index-denorm","13-cloud-multi","14-rag"],"topics":["index","denorm","arch-cloud","multi-db","rag"],"memo":["m-index","m-denorm","m-cloud","m-rag"]},
+  {"title":"模考 1 + 对照得分点自己批","min":180,"mock":"mock-1","memo":["m-view","m-benefit","m-multi","m-nf"]},
+  {"title":"只补错题：薄弱点 + 全部默写","min":150,"memo":["m-view","m-benefit","m-multi","m-nf","m-index","m-denorm","m-cloud","m-rag"]},
+  {"title":"模考 2","min":180,"mock":"mock-2"}
+ ],
+ "mocks": {
+  "mock-1": {"title":"模考 1：电影基金 · 网上书店 · 陶艺工作室","minutes":120,"rules":"闭卷，写在纸上；四大题全部要答，每题约 30 分钟。题目里的机构和数据都是编的。","intro":"四大题各 25 分。先通读一遍，再从最有把握的一题开始。"},
+  "mock-2": {"title":"模考 2：手作展 · 培训中心 · 外卖平台","minutes":120,"rules":"闭卷，写在纸上；四大题全部要答，每题约 30 分钟。题目里的机构和数据都是编的。","intro":"结构和模考 1 一样。模考 1 错过的地方，这次重点看有没有改掉。"}
+ }
+}

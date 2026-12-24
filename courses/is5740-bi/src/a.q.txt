@@ -1,0 +1,340 @@
+@@ map-01 | sort | bi-map | 1
+T: 用哪种方法
+CATS: 线性回归; 逻辑回归; 聚类; 关联规则
+ITEMS:
+猜每家分店下个月的营业额 => 线性回归
+猜一位客人会不会取消订单 => 逻辑回归
+把会员分成几种，给每种不同优惠 => 聚类
+找出常常一起放进购物车的商品 => 关联规则
+猜一套公寓的月租 => 线性回归
+猜一封邮件是不是诈骗 => 逻辑回归
+WHY: 先问有没有要猜的结果。数字 → 线性回归；是或否 → 逻辑回归；没有结果 → 聚类或关联规则。
+
+@@ map-02 | mc | bi-map | 1
+T: 哪一句说对了预测性分析
+A. 它不需要历史资料
+B. 它把顾客分成几群，没有目标变量
+*C. 它用已经知道结果的历史资料训练模型，再去猜新的情况
+D. 它直接决定公司应该做什么
+WHY: 预测性分析需要 target 已知的旧资料。B 是描述性（聚类），D 是指导性。
+
+@@ map-03 | sort | bi-map | 2
+T: 描述、预测、指导
+CATS: 描述性; 预测性; 指导性
+ITEMS:
+仪表板显示上季每个地区的退货率 => 描述性
+模型算出每张订单迟到的概率 => 预测性
+系统按预测的迟到概率，决定派几辆车、走哪条路 => 指导性
+把 8,000 位读者分成四群，各说出特点 => 描述性
+按过去三年的资料估计下个月的用电量 => 预测性
+WHY: 发生了什么 / 会发生什么 / 应该怎么做。
+
+@@ map-04 | sa | bi-map | 2 | 4
+T: 说出方法和理由
+EN: A gym wants to know which members are likely to quit next month, so that it can call them first. Which type of analysis and which method would you suggest? Why? (4 marks)
+ZH: 健身房想知道哪些会员下个月可能退会，好先打电话给他们。你建议哪一类分析、哪种方法？为什么？
+H1: 模板“用哪种方法”：方法 + target 是什么 + 为什么。
+ANS: The gym should use predictive analytics. A suitable method is logistic regression (or a decision tree), because the target is binary: a member quits or stays. The gym has historical data in which the result is already known, so a model can learn from it and give each member a probability of quitting. The gym then calls the members with the highest probabilities first.
+PTS:
+1 | predictive
+1 | 逻辑回归（决策树、集成、神经网络也对）
+1 | target 是 quit / stay，两种结果
+1 | 用已知结果的历史资料，或说明怎么用概率
+
+@@ exp-01 | mc | explore | 1
+T: 选图
+想看“18 到 65 岁的客人，年龄集中在哪一段”，用哪种图？
+A. 饼图
+B. 折线图
+*C. 直方图
+D. 散点图
+WHY: 一列数字的分布用直方图。散点图要两列数字；折线图看时间；饼图看几类各占几成。
+
+@@ exp-02 | num | explore | 1 | 3
+T: 平均数和中位数
+五天的客人数：12、15、14、16、63。算平均数和中位数。
+KEY: 平均数=24 ±0.01; 中位数=15 ±0.01
+H1: 中位数先从小到大排：12、14、15、16、63。
+WHY: 平均 = 120 ÷ 5 = 24；排好以后中间是 15。63 把平均数拉高了，中位数更能代表平常的一天。
+
+@@ exp-03 | mc | explore | 2
+T: 偏度 1.42
+变量 Donation 的偏度是 1.42。哪个说法对？
+A. 左偏，平均数小于中位数
+B. 大致对称
+*C. 高度右偏，少数很大的捐款把平均数拉高
+D. 大多数人捐得很多
+WHY: 大于 1 是高度偏，正数是右偏：尾巴在右，有少数特别大的值。大多数人其实捐得不多。
+
+@@ exp-04 | num | explore | 2 | 4
+T: 离群值的界线
+Q1 = 40，Q3 = 64。算 IQR、上限、下限。
+KEY: IQR=24 ±0.01; 上限=100 ±0.01; 下限=4 ±0.01
+H1: 上限 = Q3 + 1.5 × IQR；下限 = Q1 − 1.5 × IQR。
+WHY: IQR = 64 − 40 = 24；1.5 × 24 = 36；上限 64 + 36 = 100；下限 40 − 36 = 4。
+
+@@ exp-05 | mc | explore | 1
+T: 相关系数 −0.72
+广告次数和退订率的相关系数是 −0.72。哪一句对？
+A. 广告越多，退订率越高
+B. 两者没有关系
+*C. 广告越多，退订率通常越低，但不能只凭这个数说是广告造成的
+D. 广告造成退订率下降 72%
+WHY: 负号是一个大、另一个小；相关不等于因果，−0.72 也不是百分比。
+
+@@ aso-01 | num | assoc | 2 | 4
+T: 三个数算一遍
+200 张订单：买雨伞的 40 张，买雨靴的 50 张，两样都买的 20 张。规则：雨伞 → 雨靴。算 support、confidence、lift（写成小数）。
+KEY: support=0.1 ±0.001; confidence=0.5 ±0.001; lift=2 ±0.01
+H1: lift = confidence ÷ 雨靴自己的比例。
+WHY: support = 20 ÷ 200 = 0.10；confidence = 20 ÷ 40 = 0.50；雨靴本来占 50 ÷ 200 = 0.25；lift = 0.50 ÷ 0.25 = 2。
+
+@@ aso-02 | mc | assoc | 2
+T: 置信度很高的规则
+规则“买任何蔬菜 → 买购物袋”的置信度 88%，而全部顾客里本来就有 90% 买购物袋。怎么看？
+A. 88% 很高，这条规则很有用
+*B. lift 约 0.98，买蔬菜的人并没有更常买袋子，没什么用
+C. lift 约 1.78，应该把两样放在一起
+D. 不知道 support，所以不能判断关系方向
+WHY: lift = 0.88 ÷ 0.90 ≈ 0.98，小于 1。看有没有关系要看 lift，不看 confidence。
+
+@@ aso-03 | mc | assoc | 1
+T: 前项和后项
+规则 {尿布, 湿巾} → {奶粉}，confidence 60%。哪一句对？
+A. 60% 的顾客三样都买
+B. 买奶粉的人里，60% 也买尿布和湿巾
+*C. 同时买尿布和湿巾的人里，60% 也买奶粉
+D. 奶粉的销量占 60%
+WHY: confidence 的分母是箭头**左边**（前项）的人。A 说的是 support，B 把方向反过来了。
+
+@@ aso-04 | sa | assoc | 2 | 5
+T: 解释一条规则并给建议
+EN: In a bakery, the rule Bread → Butter has support 50%, confidence 71.4% and lift 1.19. Explain each number and give one suggestion. (5 marks)
+ZH: 面包店的规则 Bread → Butter：支持度 50%，置信度 71.4%，提升度 1.19。解释每个数，并给一个建议。
+H1: 用模板“解释一条关联规则”。
+ANS: Support 50%: half of all transactions contain both bread and butter. Confidence 71.4%: among customers who buy bread, 71.4% also buy butter. Lift 1.19 is greater than 1: customers who buy bread are 1.19 times as likely to buy butter as customers in general. The bakery can put butter next to the bread or sell them as a breakfast bundle.
+PTS:
+1 | support，分母是全部小票
+1.5 | confidence，分母是买面包的人
+1.5 | lift 和 1 比，正向关系
+1 | 合理的建议
+
+@@ clu-01 | mc | cluster | 1
+T: 哪一句是错的
+关于聚类，哪一句**不对**？
+A. 没有目标变量
+B. 同一群里的人应该彼此相似
+*C. 可以用误分率判断分得对不对
+D. 分群前通常要标准化变量
+WHY: 误分率要有正确答案（target）才能算。聚类没有答案，只能看群内像不像、群和群分得开不开、说不说得通。
+
+@@ clu-02 | mc | cluster | 2
+T: 为什么要标准化
+用“年收入（元）”和“每月到店次数”做 K-means，没有标准化。会怎样？
+*A. 收入的数字大很多，距离几乎全由收入决定
+B. 次数会变得更重要
+C. K 会自动变大
+D. 没有影响
+WHY: 差 10,000 元和差 10 次，在距离里前者大一千倍。标准化让两个变量的分量差不多。
+
+@@ clu-03 | sort | cluster | 2
+T: K-means 的次序
+CATS: 第 1 步; 第 2 步; 第 3 步; 第 4 步
+ITEMS:
+重复，直到没有人换群 => 第 4 步
+随便放 K 个中心 => 第 1 步
+把中心移到自己那群人的平均位置 => 第 3 步
+每个人归到最近的中心 => 第 2 步
+WHY: 放中心 → 找最近 → 移到平均 → 重复。
+
+@@ clu-04 | sa | cluster | 2 | 6
+T: 描述三群用户
+EN: CoffeeGo divided its app users into three clusters. Describe each cluster and suggest one action for each. MobileShare is the share of orders placed by phone. (6 marks)
+ZH: CoffeeGo 把 App 用户分成三群。描述每一群，各给一个做法。MobileShare 是用手机下单的比例。
+INFO: | Cluster | Percent | VisitsPerMonth | SpendPerVisit ($) | MobileShare |
+|---|---|---|---|---|
+| 1 | 33.7% | 14.1 | 30.9 | 0.85 |
+| 2 | 19.9% | 4.7 | 96.1 | 0.24 |
+| 3 | 46.4% | 4.1 | 42.5 | 0.72 |
+| Overall | 100.0% | 7.6 | 49.2 | 0.67 |
+H1: 每一群：名字 + 占几成 + 一两项和 Overall 比 + 做法。
+ANS: Cluster 1 (33.7%), regular mobile users: they visit 14.1 times a month, about twice the average of 7.6, but spend only $30.9 per visit. Offer a monthly pass or points.
+Cluster 2 (19.9%), occasional big spenders: they spend $96.1 per visit, almost twice the average of $49.2, and rarely order by phone (0.24). Offer group sets and table booking.
+Cluster 3 (46.4%), light users: the largest group, but both visits (4.1) and spending ($42.5) are below average. Send a second-cup discount to bring them back more often.
+PTS:
+2 | 第 1 群：特点和整体比 + 做法
+2 | 第 2 群
+2 | 第 3 群
+
+@@ lin-01 | mc | linear | 1
+T: 模型显著看哪里
+判断**整个**线性回归模型是否显著，看？
+A. 每个变量的 p 值都小于 0.05
+*B. F 检验的 p 值小于 0.05
+C. R² 大于 0.5
+D. 截距的 p 值
+WHY: F 检验问“是不是所有系数都是 0”。R² 说解释了多少，不是显著性；个别变量不显著，模型照样可以显著。
+
+@@ lin-02 | mc | linear | 2
+T: 0/1 变量的系数
+目标是月薪（元），变量 HasLicence（有执照 = 1）的系数是 2,400，p = 0.003。哪一句对？
+A. 执照每多一张，月薪多 2,400 元
+B. 有执照的人月薪是 2,400 元
+*C. 其他条件不变，有执照的人平均比没有执照的人每月多 2,400 元
+D. 这个变量不显著
+WHY: 0/1 变量说的是 1 那组比 0 那组。0.003 < 0.05，显著。
+
+@@ lin-03 | mc | linear | 2
+T: p = 0.0493
+变量 Parking 的 p 值是 0.0493，用 0.05 的标准。结论是？
+*A. 显著，因为 0.0493 小于 0.05
+B. 不显著，因为很接近 0.05
+C. 不显著，因为不是 <.0001
+D. 不能判断，要看 R²
+WHY: 小于就是小于。标准先定好，不因为“很接近”就改。
+
+@@ lin-04 | sa | linear | 2 | 5
+T: 模型显著吗，解释了多少
+EN: A linear regression predicts the monthly sales of 180 restaurants. The output shows F Value = 108.83, Pr > F < .0001 and R-Square = 0.7577. Is the model statistically significant? Interpret the R-square. (5 marks)
+ZH: 线性回归猜 180 家餐厅的月销售额。输出：F = 108.83，p < .0001，R² = 0.7577。模型显著吗？解释 R²。
+ANS: Yes. The F value is 108.83 and its p-value is below .0001, which is smaller than 0.05. We reject the hypothesis that all coefficients are zero, so the model is statistically significant. The R-square is 0.7577: the input variables together explain about 75.8% of the variation in monthly sales.
+PTS:
+1 | 结论：显著
+2 | F 值和 p 值，和 0.05 比
+1 | 拒绝“全部系数为 0”
+1 | R²：解释了变化的 75.8%
+
+@@ lin-05 | sa | linear | 2 | 6
+T: 哪些变量显著，各是什么意思
+EN: Sales are measured in thousand dollars. Which variables are significant? Interpret Seats, Delivery (1 = offers delivery) and WalkMinutes (minutes from the metro). (6 marks)
+ZH: 销售额单位是千元。哪些变量显著？解释 Seats、Delivery（1 = 有外卖）、WalkMinutes（离地铁步行几分钟）。
+INFO: | Variable | Estimate | Pr > \|t\| |
+|---|---|---|
+| Intercept | 57.26 | 0.0639 |
+| Seats | 2.063 | <.0001 |
+| AdSpend | 4.047 | <.0001 |
+| Rating | 6.836 | 0.3424 |
+| Delivery | 35.42 | <.0001 |
+| WalkMinutes | −2.342 | <.0001 |
+H1: 三个字眼：holding other variables constant / on average / compared with。
+ANS: Seats, AdSpend, Delivery and WalkMinutes are significant, because their p-values are below 0.05. Rating is not significant (0.3424 > 0.05).
+Holding other variables constant: one more seat increases monthly sales by $2,063 on average; restaurants with delivery sell $35,420 more than those without; one more minute from the metro reduces monthly sales by $2,342 on average.
+PTS:
+1.5 | 四个显著的变量，和 0.05 比
+0.5 | Rating 不显著
+1 | holding other variables constant
+1 | Seats，方向和单位
+1 | Delivery：有的比没有的
+1 | WalkMinutes：负数是减少
+
+@@ log-01 | num | logistic | 1 | 3
+T: 概率变 odds
+p = 0.8 时，odds 是多少？p = 0.5 呢？
+KEY: p=0.8 的 odds=4 ±0.01; p=0.5 的 odds=1 ±0.01
+WHY: 0.8 ÷ 0.2 = 4（四比一）；0.5 ÷ 0.5 = 1。
+
+@@ log-02 | mc | logistic | 1
+T: OR = 0.75
+变量 Discount 的 odds ratio 是 0.75，目标是“取消订单”。哪一句对？
+A. 有折扣，取消的概率是 75%
+B. 有折扣，取消的 odds 多 75%
+*C. 其他条件不变，有折扣的客人取消的 odds 少 25%
+D. Discount 的 Estimate 是正数
+WHY: 1 − 0.75 = 25%，减少的是 odds。OR 小于 1 ↔ Estimate 是负数。
+
+@@ log-03 | sort | logistic | 2
+T: 正向还是反向
+CATS: odds 变大; odds 变小; 没有显著影响
+ITEMS:
+Estimate 0.42，p <.0001 => odds 变大
+OR 0.63，p 0.0020 => odds 变小
+OR 1.08，p 0.0001 => odds 变大
+Estimate −0.018，p 0.0310 => odds 变小
+OR 1.35，p 0.2140 => 没有显著影响
+WHY: 先看 p。显著的，再看 Estimate 和 0 比，或 OR 和 1 比。
+
+@@ log-04 | mc | logistic | 2
+T: 和谁比
+Channel 有 Search、Social、TV 三种，参照组是 Search。Social 的 OR = 1.65。哪一句对？
+A. Social 的客人离开的 odds 是所有客人的 1.65 倍
+*B. Social 的客人离开的 odds 是 Search 客人的 1.65 倍
+C. Social 的客人离开的 odds 是 TV 客人的 1.65 倍
+D. Search 的客人离开的 odds 多 65%
+WHY: 类别变量永远和参照组比。
+
+@@ log-05 | sa | logistic | 2 | 4
+T: 逻辑回归模型显著吗
+EN: The output of a logistic regression shows: Likelihood Ratio chi-square 426.7, DF 6, Pr > ChiSq < .0001. Is the model significant? Explain. (4 marks)
+ZH: 逻辑回归输出：Likelihood Ratio 卡方 426.7，自由度 6，p < .0001。模型显著吗？说明。
+ANS: Yes. The likelihood ratio chi-square is 426.7 with 6 degrees of freedom, and its p-value is below .0001, smaller than 0.05. We reject the hypothesis that all coefficients are zero. At least one input helps to predict whether a student finishes the course.
+PTS:
+1 | 结论
+2 | Likelihood Ratio 的数字和 p，和 0.05 比
+1 | 拒绝全部系数为 0，或至少一个有用
+
+@@ log-06 | sa | logistic | 3 | 6
+T: 解释 odds ratio
+EN: LearnUp predicts whether a student finishes a course. The reference plan is Monthly. Interpret the odds ratios of FirstWeekHours, Paid (1 = paid user) and PlanTeam, and say whether Age matters. (6 marks)
+ZH: LearnUp 猜学生会不会学完。方案的参照组是 Monthly。解释 FirstWeekHours、Paid（1 = 付费）、PlanTeam 的 OR，并说 Age 有没有影响。
+INFO: | Parameter | Estimate | Pr > ChiSq | Odds Ratio |
+|---|---|---|---|
+| FirstWeekHours | 0.3551 | <.0001 | 1.426 |
+| Age | −0.0011 | 0.8584 | 0.999 |
+| Reminders | 0.0770 | 0.0001 | 1.080 |
+| Paid | 0.6115 | <.0001 | 1.843 |
+| PlanYearly | 0.7143 | <.0001 | 2.043 |
+| PlanTeam | 1.0092 | <.0001 | 2.743 |
+ANS: Holding other variables constant: one more study hour in the first week increases the odds of finishing by 42.6%; paid users have 1.843 times the odds of free users (84.3% higher); students on the team plan have 2.743 times the odds of students on the monthly plan. Age is not significant (p = 0.8584 > 0.05), so there is no evidence that it matters.
+PTS:
+1 | holding other variables constant
+1.5 | FirstWeekHours：每多一小时，odds 多 42.6%
+1.5 | Paid：和免费用户比
+1 | PlanTeam：和 Monthly 比
+1 | Age 不显著
+
+@@ eva-01 | num | evaluate | 2 | 5
+T: 四格算三率
+200 位病人，模型猜谁会爽约：TP 30、FN 20、FP 15、TN 135。算 accuracy、sensitivity、specificity（写成小数）。
+KEY: accuracy=0.825 ±0.002; sensitivity=0.6 ±0.002; specificity=0.9 ±0.002
+WHY: accuracy = (30 + 135) ÷ 200 = 0.825；sensitivity = 30 ÷ 50 = 0.60；specificity = 135 ÷ 150 = 0.90。
+
+@@ eva-02 | mc | evaluate | 2
+T: 96% 准确率好不好
+1,000 笔交易里 40 笔是诈骗。模型准确率 96%。哪一句最合适？
+A. 96% 很高，直接用
+*B. 全部猜“不是诈骗”也有 96%，要看 sensitivity 抓到几笔
+C. 应该把诈骗的资料删掉
+D. 准确率高于 95% 就代表显著
+WHY: 基准 = 960 ÷ 1,000 = 96%。模型可能一笔都没抓到。结果很不平均时看 sensitivity。
+
+@@ eva-03 | mc | evaluate | 2
+T: cut-off 从 0.5 降到 0.3
+会发生什么？
+A. sensitivity 和 specificity 都升
+*B. sensitivity 升，specificity 降
+C. sensitivity 降，specificity 升
+D. 准确率一定升
+WHY: 更容易猜“是”，抓到更多，也误报更多。准确率不一定。
+
+@@ eva-04 | num | evaluate | 2 | 4
+T: 哪条界线更便宜
+漏掉一个（FN）亏 $50，误报一个（FP）亏 $10。cut-off 0.5：FN 80、FP 60。cut-off 0.3：FN 30、FP 200。各要多少钱？
+KEY: cut-off 0.5=4600 ±0.5; cut-off 0.3=3500 ±0.5
+WHY: 80 × 50 + 60 × 10 = 4,000 + 600 = 4,600；30 × 50 + 200 × 10 = 1,500 + 2,000 = 3,500 → 0.3 比较便宜。
+
+@@ eva-05 | sa | evaluate | 3 | 6
+T: 剧院要不要改界线
+EN: A theatre predicts no-shows for 800 bookings. A missed no-show costs $60 (an empty seat). A false alarm costs $25 (compensation for a double-sold seat). Calculate the accuracy at cut-off 0.5 and the total cost at both cut-offs. Which cut-off do you recommend? (6 marks)
+ZH: 剧院猜 800 张订单里谁不来。漏掉一个爽约亏 $60（空座位），误报一个亏 $25（一个座位卖了两次，要赔钱）。算 0.5 时的准确率、两条界线的总成本，建议用哪一条？
+INFO: | Cut-off | TP | FN | FP | TN |
+|---|---|---|---|---|
+| 0.5 | 134 | 111 | 91 | 464 |
+| 0.3 | 181 | 64 | 151 | 404 |
+ANS: Accuracy at 0.5 = (134 + 464) / 800 = 74.8%. The baseline, predicting that everyone comes, is 555 / 800 = 69.4%.
+Cost at 0.5 = 111 × 60 + 91 × 25 = 6,660 + 2,275 = $8,935. Cost at 0.3 = 64 × 60 + 151 × 25 = 3,840 + 3,775 = $7,615.
+I recommend 0.3. It saves $1,320, because a missed no-show costs more than a false alarm, although the accuracy falls slightly to 73.1%.
+PTS:
+1.5 | 准确率 74.8%
+1.5 | 0.5 的成本
+1.5 | 0.3 的成本
+1.5 | 选 0.3，理由：漏掉比误报贵

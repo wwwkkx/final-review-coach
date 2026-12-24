@@ -1,0 +1,261 @@
+@@ fc-01 | mc | first-cut | 1
+T: 控制器先指向谁
+用例“退房”：前台输入房号，系统找到住在这间房的入住记录，再算钱、打印账单。类有 Room、Stay（入住记录）、Guest、Bill。控制器应该指向？
+A. Bill，因为最后要打印它
+*B. Room 或由房号直接找到的 Stay，也就是输入编号最先找到的那个
+C. 四个类都连
+D. Guest，因为账单是给客人的
+WHY: 起点看**输入的编号先找到谁**。后面的类由起点一层层走过去，控制器不用全连。
+
+@@ fc-02 | sort | first-cut | 2
+T: 箭头往哪边指
+每一对都问：没有甲，乙还会存在吗？
+CATS: 左 → 右; 右 → 左
+ITEMS:
+Customer —— Order（客人下了订单） => 左 → 右
+OrderLine —— Order（订单里的一行） => 右 → 左
+Payment —— Order（为这张订单付的款） => 右 → 左
+Course —— ClassSession（一门课开很多节，用例是“看这门课的时间表”） => 左 → 右
+CartItem —— ShoppingCart（购物车里的一件） => 右 → 左
+WHY: 主人指向属于它的，整张指向明细。不要因为一个类写在左边，就当它是起点。
+
+@@ fc-03 | mc | first-cut | 2
+T: 两个起点
+用例“报名上课”：前台扫会员卡（memberID），再输入场次编号（sessionID）。类有 Member、ClassSession、Enrollment、Course。哪一组箭头最好？
+A. Handler → Member、Member → ClassSession、ClassSession → Enrollment
+B. Handler → Member、Handler → ClassSession、Handler → Enrollment、Handler → Course
+*C. Handler → Member、Handler → ClassSession、Member → Enrollment、ClassSession → Course
+D. Handler → Enrollment、Enrollment → Member、Enrollment → Course
+WHY: 输入了两个编号，就有两个起点。Enrollment 属于会员，Course 是场次要显示的课名。B 让控制器做了所有事。
+
+@@ fc-04 | mc | first-cut | 2
+T: 从明细开始的用例
+“归还器材”：职员只扫 equipmentID，系统找到这件器材**还没还的那一行** RentalLine，记归还日，再把器材标为在架上。箭头是？
+*A. ReturnHandler → RentalLine → Equipment
+B. ReturnHandler → Member → Rental → RentalLine
+C. ReturnHandler → Rental → Member
+D. Equipment → ReturnHandler
+WHY: 这个用例从那一行开始。会员是谁，这次不用找。同一批类，用例不同，箭头方向就不同。
+
+@@ fc-05 | mc | first-cut | 1
+T: 属性怎么写
+领域类图里 Pet 有 name、fee、status。first-cut DCD 里哪种写法对？
+A. `name, fee, status`
+*B. `-name: String`、`-fee: Double`、`-status: String`
+C. `+name()`、`+fee()`、`+status()`
+D. 只写用得到的 fee
+WHY: 全部照抄，前面加 `-`（私有），后面加类型。`+…()` 是方法，最后一张图才写。
+
+@@ fc-06 | draw | first-cut | 2 | 8
+T: 画 first-cut DCD：登记客人
+EN: Use case **Register customer**: the clerk enters the customer's name, phone, e-mail and address. The system creates the customer and gives a customer ID. The domain class diagram has Customer(customerID, name, phone, email) 1 — 1 Address(street, district, city). Draw a first-cut DCD. (8 marks)
+ZH: 用例“登记客人”：前台输入姓名、电话、电邮、地址，系统新建客人并给编号。领域类图里有 Customer 和 Address，一对一。画 first-cut DCD。
+H1: 这次没有输入编号，因为客人还不存在。最先**新建**的那个就是起点。
+ANS: ![参考答案](img/q-reg-fc.svg)
+PTS:
+2 | «controller» RegisterHandler 和两个类
+2 | 属性全部照抄，有 - 和类型
+2 | RegisterHandler → Customer
+2 | Customer → Address（不是控制器 → Address）
+
+@@ fc-07 | draw | first-cut | 3 | 10
+T: 画 first-cut DCD：SnapRent 租器材
+EN: Use the SnapRent domain class diagram below. Draw a first-cut DCD for the use case **Rent equipment**: the staff scans the member card (memberID) and enters the deposit; the system opens a rental; for each piece the staff scans equipmentID and enters dueDate; if it is available, the system adds a rental line and marks the piece as rented. (10 marks)
+ZH: 用下面的领域类图，为“租器材”画 first-cut DCD。职员扫会员卡、输入按金，系统开租借单；每一件扫 equipmentID、输入到期日；在架上就加一行，并标为已租出。
+INFO: ![SnapRent 领域类图](img/snap-cd.svg)
+H1: 输入了哪两个编号？它们各找到谁？那就是两个起点。
+ANS: ![参考答案](img/snap-fc.svg)
+
+RentalLine → Equipment 多画一条也可以。
+PTS:
+2 | 控制器 + 四个类
+2 | 属性照抄，- 和类型
+2 | RentHandler → Member、RentHandler → Equipment
+2 | Member → Rental
+2 | Rental → RentalLine
+
+@@ fc-08 | draw | first-cut | 3 | 6
+T: 画 first-cut DCD：SnapRent 归还
+EN: Use case **Return equipment**: the staff scans the equipment ID; the system finds its open rental line, records the return date, calculates the late fee from the daily rate, and marks the piece as available. Draw a first-cut DCD. (6 marks)
+ZH: 用例“归还器材”：职员扫器材编号，系统找到还没还的那一行，记归还日，按日租价算逾期罚款，把器材标为在架上。画 first-cut DCD。类和属性见 SnapRent 的领域类图。
+INFO: ![SnapRent 领域类图](img/snap-cd.svg)
+ANS: ![参考答案](img/ret-fc.svg)
+PTS:
+2 | 控制器、RentalLine、Equipment，没有多画 Member 和 Rental
+2 | 属性照抄
+2 | ReturnHandler → RentalLine → Equipment
+
+@@ ds-01 | mc | design-ssd | 1
+T: 输入怎么走
+前台输入 customerID。design SSD 里第一条消息从哪到哪？
+A. Clerk → :TicketHandler
+B. Clerk → aCust:Customer
+*C. Clerk → :TicketPage
+D. :TicketPage → Clerk
+WHY: 参与者 → 页面 → 控制器。每一条输入都走这条路，第二条、第三条也一样。
+
+@@ ds-02 | mc | design-ssd | 2
+T: 谁新建 Ticket
+first-cut 的箭头是 TicketHandler → Customer → Ticket → TicketLine。谁新建 aTicket？
+A. :TicketHandler
+*B. aCust
+C. :TicketDA
+D. aLine
+WHY: 新建顺着箭头。Customer → Ticket，所以由 aCust 发出 `aTicket:=createTicket(customerID)`。
+
+@@ ds-03 | mc | design-ssd | 2
+T: Alt 的位置
+条件是 `[seatsLeft = 0]`。`getSessionInfo(sessionID)` 应该放在哪？
+A. Alt 上半格里面
+B. Alt 两半格里各放一次
+*C. Alt 框的上面
+D. Alt 框的下面
+WHY: 先拿到 seatsLeft，才能判断它是不是 0。放进框里等于还不知道就先判断。
+
+@@ ds-04 | sort | design-ssd | 2
+T: 发给 DA 的动词
+CATS: get; insert; update
+ITEMS:
+用 petID 读出宠物的名字和状态 => get
+把刚新建的领养记录存进去 => insert
+宠物的状态改成 adopted 以后，存回去 => update
+剩余名额减一以后，存回去 => update
+找出最近一次打针的日期 => get
+登记一位新会员 => insert
+WHY: 本来就有、只是读 → get；第一次存 → insert；改了已有的 → update。
+
+@@ ds-05 | mc | design-ssd | 2
+T: “状态改成 adopted”
+案例：the system changes the pet's status to "adopted"。design SSD 要画哪两条？
+A. `aP:=createPet(petID)` 和 `insertPet(aP)`
+B. 只要 `updatePet(aP)`
+*C. `markAdopted()` 发给 aP，然后 aP 发 `updatePet(aP)` 给 :PetDA
+D. 参与者发 `adopted` 给页面
+WHY: 先让对象自己改，再让它的 DA 存。宠物本来就有，不是新建，所以不是 insert。
+
+@@ ds-06 | mc | design-ssd | 2
+T: 新编号从哪回来
+adoptionNo 是存进数据库时自动产生的。它第一次出现在哪条线上？
+A. 职员的输入 `adoptPet(petID, adoptionNo)`
+B. `aD:=createAdoption(adoptionNo)`
+*C. `insertAdoption(aD)` 的返回虚线
+D. `getPetInfo(petID)` 的返回虚线
+WHY: 存进去才有编号，所以从 insert 的返回来，再一层层回到职员。
+
+@@ ds-07 | mc | design-ssd | 2
+T: 最后回什么
+用例是“**查看**逾期器材清单”。最后一条回给经理的虚线写什么？
+A. confirmation
+*B. equipmentID, model, memberName, dueDate
+C. getOverdueList()
+D. updateList
+WHY: 查看类用例，要的就是资料。confirmation 用在“存”或“改”的时候。带括号的是消息，不是返回。
+
+@@ ds-08 | draw | design-ssd | 2 | 10
+T: 画 design SSD：登记客人
+EN: Draw a design SSD for **Register customer**. The clerk enters name, phone, email and address. The system creates the customer and the address, saves both, and shows the customer ID. Navigation: RegisterHandler → Customer → Address. (10 marks)
+ZH: 为“登记客人”画 design SSD。前台输入姓名、电话、电邮、地址；系统新建客人和地址，都存起来，显示客户编号。导航：RegisterHandler → Customer → Address。
+H1: 先数列：前台、页面、控制器、aC、:CustomerDA、aA、:AddressDA，一共 7 列。
+H2: 谁新建 aA？顺着箭头，是 aC。customerID 从哪条线第一次回来？
+ANS: ![参考答案](img/q-reg-ds.svg)
+PTS:
+2 | 输入：Clerk → 页面 → 控制器，参数齐全
+2 | 控制器新建 aC，aC 新建 aA
+2 | aC → :CustomerDA insert，aA → :AddressDA insert
+2 | customerID 从 insertCustomer 返回，一层层回到前台
+2 | 写法：aX:=createXxx、方框画在新建的那一行、虚线实线
+
+@@ ds-09 | draw | design-ssd | 3 | 15
+T: 画 design SSD：SnapRent 租器材
+EN: Draw a design SSD for **Rent equipment**. Use the analysis SSD and the first-cut DCD below. After a piece is rented, its status must be changed to "rented". (15 marks)
+ZH: 用下面的分析 SSD 和 first-cut DCD，为“租器材”画 design SSD。租出后，器材的状态要改成 rented。
+INFO: ![分析 SSD](img/snap-ssd.svg)
+
+![first-cut DCD](img/snap-fc.svg)
+H1: 11 列：职员、:RentPage、:RentHandler、四个对象，各带一个 DA。纸横放。
+H2: Loop 里的次序：输入进来 → 控制器新建 aE → get → 资料回到控制器 → Alt。[else] 里：加一行（顺着箭头走到 aR）→ insert → markRented() → update。
+ANS: ![参考答案](img/snap-ds.svg)
+
+控制器直接对 aR 发 addRentalLine，也给分。
+PTS:
+3 | 外层两条输入和返回；Loop 只圈第二段
+3 | 列齐全：页面、控制器、四个对象、四个 DA
+2 | 控制器建 aM、aE；aM 建 aR；aR 建 aRL
+2 | 先 getEquipmentInfo，资料回到控制器，再画 Alt
+2 | rentalNo 从 insertRental 返回；insertRentalLine
+2 | markRented() + updateEquipment(aE)
+1 | 写法：:=、框的条件、虚线
+
+@@ ds-10 | draw | design-ssd | 3 | 10
+T: 画 design SSD：SnapRent 归还
+EN: Draw a design SSD for **Return equipment**. The system finds the open rental line of the piece, records the return date and the late fee, marks the piece as available, and shows the return date and the late fee. Navigation: ReturnHandler → RentalLine → Equipment. (10 marks)
+ZH: 为“归还器材”画 design SSD。系统找到这件器材没还的那一行，记归还日和逾期罚款，把器材标为在架上，显示归还日和罚款。
+INFO: ![分析 SSD](img/ret-ssd.svg)
+H1: 两样东西改了：RentalLine（归还日、罚款）和 Equipment（状态）。各要“改 + update”。
+ANS: ![参考答案](img/ret-ds.svg)
+
+算罚款要用 dueDate 和 dailyRate，所以两个 get 都在 recordReturn() 前面。
+PTS:
+2 | 输入走进来，最后回 returnDate, lateFee
+2 | 控制器建 aRL，aRL 建 aE
+2 | 两个 get 在修改之前
+2 | recordReturn() + updateRentalLine(aRL)
+2 | markAvailable() + updateEquipment(aE)
+
+@@ cdc-01 | mc | complete-dcd | 1
+T: 这是谁的方法
+design SSD 里，aM:Member 向 aR:Rental 发了 `addRentalLine(equipmentID, dueDate)`。它写进哪个类？
+A. Member
+*B. Rental
+C. RentalLine
+D. 控制器
+WHY: 箭头**尖**指到 Rental，被叫的那个类要有这个方法。
+
+@@ cdc-02 | sort | complete-dcd | 2
+T: 要不要写进 complete DCD
+CATS: 写; 不写
+ITEMS:
+aCust:=createCustomer(customerID) => 写
+控制器收到的 openTicket(customerID) => 写
+aTicket 发给 :TicketDA 的 insertTicket(aTicket) => 不写
+虚线 name, phone => 不写
+控制器发给 aServ 的 usePart() => 写
+Clerk 发给 :TicketPage 的 openTicket(customerID) => 不写
+WHY: 只收**指向控制器和领域类**的实线。DA 和页面不画进这张图，返回不是方法。
+
+@@ cdc-03 | mc | complete-dcd | 1
+T: 新建消息怎么写成方法
+`aE:=createEquipment(equipmentID)` 写进 Equipment 的第三格，是？
+A. `aE:=createEquipment(equipmentID)`
+B. `-createEquipment: String`
+*C. `+createEquipment(equipmentID)`
+D. 新建不算方法，不用写
+WHY: 去掉对象名和 `:=`，前面加 `+`。新建也算。
+
+@@ cdc-04 | draw | complete-dcd | 2 | 10
+T: 画 complete DCD：SnapRent 租器材
+EN: Based on the design SSD below, complete the DCD for **Rent equipment**. (10 marks)
+ZH: 按下面的 design SSD，画出“租器材”的 complete DCD。
+INFO: ![design SSD](img/snap-ds.svg)
+H1: 一列一列看：指向这一列的实线有哪几条？
+ANS: ![参考答案](img/snap-cdc.svg)
+
+如果用自己画的 design SSD，就以自己那张为准。
+PTS:
+2 | 控制器两个方法
+2 | Member：createMember、openRental、addRentalLine
+2 | Rental：createRental、addRentalLine
+2 | RentalLine 和 Equipment 的方法，有 markRented
+2 | 类、属性、箭头原样；没有写 DA、页面、返回
+
+@@ cdc-05 | draw | complete-dcd | 2 | 5
+T: 画 complete DCD：SnapRent 归还
+EN: Based on the design SSD below, complete the DCD for **Return equipment**. (5 marks)
+ZH: 按下面的 design SSD，画出“归还器材”的 complete DCD。
+INFO: ![design SSD](img/ret-ds.svg)
+ANS: ![参考答案](img/ret-cdc.svg)
+PTS:
+1 | 控制器 returnEquipment
+1.5 | RentalLine：createRentalLine、recordReturn
+1.5 | Equipment：createEquipment、markAvailable
+1 | 没有把 getOpenLine、update… 写进领域类

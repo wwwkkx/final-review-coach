@@ -1,0 +1,244 @@
+@@ pre-01 | sort | prepare | 1
+T: 怎么处理
+CATS: 填补; 过滤或改正; 转换; 不用处理
+ITEMS:
+年龄有 4% 没填 => 填补
+体温写成 366 度 => 过滤或改正
+消费金额偏度 2.3 => 转换
+身高偏度 0.1，没有缺失 => 不用处理
+订单数量出现 −3 => 过滤或改正
+WHY: 缺 → 填；不可能 → 改正或过滤；高度偏 → 取 log。偏度在 ±0.5 以内大致对称。
+
+@@ pre-02 | mc | prepare | 2
+T: 填补的目的
+对回归模型来说，填补缺失值最主要的目的是？
+A. 减少偏态
+B. 让准确率一定变高
+*C. 留住有缺失的观测，不让整行被丢掉
+D. 把类别变成数字
+WHY: 回归会排除有缺失的整行。减少偏态是转换的目的；没有任何做法保证准确率一定变高。
+
+@@ pre-03 | mc | prepare | 2
+T: 哪个模型不怕缺失
+A. 线性回归
+B. 逻辑回归
+C. 神经网络
+*D. 决策树
+WHY: 树可以把“缺失”当成一种情况来分。其他三种都要先填补，否则丢掉整行。
+
+@@ pre-04 | mc | prepare | 2
+T: 取 log 以后
+把 Income 取 log 后，验证误分率从 0.181 变成 0.186。应该？
+A. 仍然用取 log 的，因为转换总是比较好
+*B. 用原来的，因为验证集上没有变好
+C. 看训练集再决定
+D. 把 Income 删掉
+WHY: 转换不保证有用。以验证集为准：0.181 < 0.186。
+
+@@ pre-05 | sa | prepare | 2 | 5
+T: 三个问题怎么处理
+EN: Before building a neural network, an analyst finds: (1) 12% of the customers have no value for Age; (2) three customers have a monthly fee of −$20; (3) TotalSpend has a skewness of 2.1. What should be done, and why? (5 marks)
+ZH: 建神经网络前发现：(1) 12% 的客人没有年龄；(2) 三位客人的月费是 −20 元；(3) TotalSpend 的偏度 2.1。各怎么处理，为什么？
+H1: 模板“数据准备”。
+ANS: (1) Impute the missing ages with the mean or median; otherwise the neural network drops these customers, and 12% of the data is lost. (2) A negative fee is impossible, so it is an input error: correct it or filter these records. (3) 2.1 is greater than 1, so TotalSpend is highly right-skewed; apply a log transformation to reduce the influence of a few very large values. We then check on the validation data whether the model improves.
+PTS:
+2 | 填补 + 神经网络会丢掉有缺失的行
+1 | 不可能的值：改正或过滤
+2 | 高度右偏，log；要在验证集上确认
+
+@@ tre-01 | mc | tree | 1
+T: 沿着树走
+剧院的树：送的票（FreeTicket = 1）且提前超过 16 天 → 叶子 4，77.6% 不来。一张送的票，提前 10 天订，走到哪里？
+SETUP: ![剧院爽约的树](img/tree.svg)
+A. 叶子 1，猜会来
+B. 叶子 2，猜会来
+*C. 叶子 3（29.3%），猜会来
+D. 叶子 4（77.6%），猜不来
+WHY: 送票 → 往右；10 ≤ 16 → 往左，叶子 3，29.3% < 50% → 猜会来。
+
+@@ tre-02 | num | tree | 2 | 4
+T: 算 Gini
+一个节点有 10 个人，8 个买、2 个不买。Gini 是多少？5 个买、5 个不买呢？
+KEY: 8 比 2=0.32 ±0.005; 5 比 5=0.5 ±0.005
+H1: 1 − (p₁² + p₂²)
+WHY: 1 − (0.64 + 0.04) = 0.32；1 − (0.25 + 0.25) = 0.5，最不纯。
+
+@@ tre-03 | mc | tree | 2
+T: 选哪一刀
+切之前 entropy = 1。切法 X 之后加权 entropy 0.72；切法 Y 之后 0.55。选？
+A. X，因为 0.72 比较大
+*B. Y，因为 information gain 是 0.45，比 X 的 0.28 大
+C. 一样好
+D. 要先看测试集
+WHY: 信息增益 = 切前 − 切后。1 − 0.55 = 0.45 > 1 − 0.72 = 0.28。切后越纯（越小）越好。
+
+@@ tre-04 | mc | tree | 2
+T: 几片叶子
+| 叶子 | 训练 | 验证 |
+|---|---|---|
+| 3 | 0.210 | 0.232 |
+| 5 | 0.188 | 0.205 |
+| 7 | 0.171 | 0.205 |
+| 12 | 0.140 | 0.226 |
+
+最好的树有几片叶子？
+A. 3
+*B. 5
+C. 7
+D. 12
+WHY: 验证误分率 5 片和 7 片一样最低，选简单的 5 片。12 片训练最低，但验证变差，是过拟合。
+
+@@ tre-05 | sa | tree | 2 | 5
+T: 找最佳大小并解释
+EN: Use the pruning table of the theatre data. What is the optimal number of leaves? What happens when the tree has 40 leaves? (5 marks)
+ZH: 按剧院的剪枝表，最佳叶子数是多少？40 片时发生了什么？
+INFO: | Leaves | Train | Valid |
+|---|---|---|
+| 2 | 0.2250 | 0.2750 |
+| 3 | 0.1613 | 0.2175 |
+| 6 | 0.1562 | 0.2075 |
+| 8 | 0.1562 | 0.2075 |
+| 10 | 0.1500 | 0.2137 |
+| 40 | 0.1225 | 0.2325 |
+ANS: The optimal size is 6 leaves. Its validation misclassification rate, 0.2075, is the lowest; 8 leaves give the same rate, so we choose the simpler tree. With 40 leaves the training rate falls to 0.1225, but the validation rate rises to 0.2325. The tree has learned noise in the training data: it is overfitting and will predict new customers less accurately.
+PTS:
+1 | 6 片
+1.5 | 验证误分率最低 0.2075
+0.5 | 和 8 片一样，选简单的
+2 | 40 片：训练降、验证升 → overfitting
+
+@@ tre-06 | sa | tree | 2 | 4
+T: 树的优点和缺点
+EN: Give two advantages and two disadvantages of a decision tree. (4 marks)
+ZH: 写出决策树的两个优点和两个缺点。
+ANS: Advantages: the rules are easy to read and explain; it handles missing values and outliers, and needs little data preparation. Disadvantages: it easily overfits when it grows too large; a small change in the data can give a very different tree.
+PTS:
+2 | 两个优点，各 1 分
+2 | 两个缺点，各 1 分
+
+@@ ens-01 | sort | ensemble | 1
+T: 随机森林还是梯度提升
+CATS: 随机森林; 梯度提升
+ITEMS:
+每棵树各自独立，最后投票 => 随机森林
+后一棵树专门补前一棵树的错 => 梯度提升
+每次分裂只随机看一部分变量 => 随机森林
+树是一棵接一棵种出来的 => 梯度提升
+轮数太多容易过拟合 => 梯度提升
+WHY: 森林是“同时、投票”，提升是“接力、补错”。
+
+@@ ens-02 | mc | ensemble | 2
+T: 训练误分率 0
+梯度提升：训练 0.000，验证 0.218。随机森林：训练 0.146，验证 0.204。选哪个，为什么？
+A. 梯度提升，因为训练集一个都没错
+*B. 随机森林，因为验证误分率低；梯度提升过拟合了
+C. 两个一样好
+D. 都不能用，因为训练和验证不一样
+WHY: 看验证集。训练 0 而验证 0.218，差距很大，是过拟合的样子。
+
+@@ ens-03 | mc | ensemble | 2
+T: 为什么投票会比较准
+A. 因为每棵树都完全一样
+*B. 因为每棵树错的地方不一样，投票时互相抵消
+C. 因为集成不需要训练资料
+D. 因为集成最容易解释
+WHY: 前提是错得不一样，所以要随机抽人、抽变量。集成的缺点正是难解释。
+
+@@ ens-04 | sa | ensemble | 2 | 6
+T: 比较两种集成
+EN: Explain how a random forest and gradient boosting build their trees. In the theatre data, gradient boosting has a training misclassification rate of 0.0000 and a validation rate of 0.2175; the random forest has 0.1462 and 0.2037. What do these numbers tell you? (6 marks)
+ZH: 说明随机森林和梯度提升各怎么种树。剧院资料：梯度提升训练 0.0000、验证 0.2175；随机森林 0.1462、0.2037。这些数字说明什么？
+ANS: A random forest builds many trees independently. Each tree uses a random sample of customers and random variables, and the forest takes a majority vote. Gradient boosting builds trees one after another; each new tree corrects the errors of the previous ones. Gradient boosting makes no mistake on the training data, but 21.75% on the validation data, so it overfits. The random forest has the lower validation rate, 0.2037, so it predicts new bookings better.
+PTS:
+1.5 | 随机森林：独立、随机抽样、投票
+1.5 | 梯度提升：一棵接一棵、补错
+1.5 | 梯度提升过拟合，引用两个数字
+1.5 | 随机森林验证较低，选它
+
+@@ nn-01 | num | neural | 1 | 3
+T: 算一个神经元
+x₁ = 4，x₂ = 1，w₁ = 0.5，w₂ = −1，b = 0.2。z 是多少？
+KEY: z=1.2 ±0.001
+WHY: 4 × 0.5 + 1 × (−1) + 0.2 = 2 − 1 + 0.2 = 1.2
+
+@@ nn-02 | num | neural | 2 | 3
+T: 数权重
+网络 5-4-1（5 个输入、4 个隐藏神经元、1 个输出）。不算偏置有几个权重？算上偏置呢？
+KEY: 不算偏置=24 ±0; 算上偏置=29 ±0
+H1: 每两层相乘。偏置：隐藏层和输出层的每个神经元一个。
+WHY: 5 × 4 + 4 × 1 = 24；偏置 4 + 1 = 5；共 29。
+
+@@ nn-03 | sort | neural | 1
+T: 学习的次序
+CATS: 第 1 步; 第 2 步; 第 3 步; 第 4 步
+ITEMS:
+误差从右往左传，看每个权重的责任 => 第 3 步
+资料从输入层走到输出层，得到猜测 => 第 1 步
+权重改一点点，再来一轮 => 第 4 步
+把猜测和真正的答案比，算误差 => 第 2 步
+WHY: 前向 → 误差 → 反向 → 改权重。
+
+@@ nn-04 | mc | neural | 2
+T: 第几轮停
+| 轮 | 训练 | 验证 |
+|---|---|---|
+| 3 | 0.24 | 0.27 |
+| 6 | 0.21 | 0.23 |
+| 10 | 0.18 | 0.25 |
+| 20 | 0.12 | 0.29 |
+
+停在第几轮？
+A. 3
+*B. 6
+C. 10
+D. 20
+WHY: 验证误差第 6 轮最低。之后训练继续降、验证上升，是过拟合。
+
+@@ nn-05 | sa | neural | 2 | 4
+T: 为什么小网络赢了大网络
+EN: A network with one hidden layer has a validation misclassification rate of 0.214. A deeper network with four hidden layers has a lower training rate but a validation rate of 0.241. Explain why the simpler network wins. (4 marks)
+ZH: 一层隐藏层的网络，验证误分率 0.214；四层的网络训练更低，但验证是 0.241。解释为什么简单的赢了。
+ANS: The deeper network has many more weights, so it can fit the training data very closely, including its noise. This is overfitting: its training error is lower, but its validation error is higher (0.241 against 0.214). The simpler network learns only the general pattern, so it works better on new data.
+PTS:
+1 | 参数多，能把训练集的噪音也学进去
+1 | overfitting
+1 | 引用验证数字
+1 | 简单的学到一般规律，对新资料较准
+
+@@ cho-01 | sort | choose | 2
+T: 和谁比
+CATS: 和 0.05 比; 和 1 比; 和整体平均比; 和其他模型的验证值比
+ITEMS:
+F 检验的 p 值 => 和 0.05 比
+odds ratio => 和 1 比
+lift => 和 1 比
+第 2 群的平均消费 => 和整体平均比
+决策树的误分率 0.21 => 和其他模型的验证值比
+Likelihood Ratio 的 p 值 => 和 0.05 比
+WHY: 每个数字都要有比较的对象，不然没有意思。
+
+@@ cho-02 | mc | choose | 2
+T: 老板要解释
+验证误分率：神经网络 0.214，逻辑回归 0.218。总监要向董事会说明“哪些因素影响取消、影响多大”。选？
+A. 神经网络，因为最低
+*B. 逻辑回归：只差 0.004，还能用 odds ratio 说明每个因素
+C. 两个都不能用
+D. 梯度提升，因为最新
+WHY: 差距很小，而神经网络是黑箱。题目问的是解释，就选能解释的。
+
+@@ cho-03 | sa | choose | 3 | 6
+T: 选最好的模型
+EN: Compare the five models. Which one is the best for predicting no-shows, and which one shows overfitting most clearly? The manager wants a simple rule for the front desk. Which model would you give, and why? (6 marks)
+ZH: 比较五个模型。猜爽约哪个最好？哪个最明显过拟合？经理想给前台一条简单的规则，你会给哪个模型，为什么？
+INFO: | Model | Train | Valid |
+|---|---|---|
+| Logistic Regression | 0.1850 | 0.2525 |
+| Decision Tree (6 leaves) | 0.1562 | 0.2075 |
+| Random Forest | 0.1462 | 0.2037 |
+| Gradient Boosting | 0.0000 | 0.2175 |
+| Neural Network | 0.2087 | 0.2462 |
+ANS: The random forest is the best, because its validation misclassification rate is the lowest (0.2037). We use the validation data because the models have already seen the training data. Gradient boosting overfits most clearly: 0.0000 on the training data but 0.2175 on the validation data. For the front desk I would give the decision tree. Its rate is only 0.0038 higher, and its rules are easy to read, for example: free ticket and booked more than 16 days ahead means a likely no-show.
+PTS:
+2 | 随机森林，验证最低，说明为什么看验证集
+2 | 梯度提升，引用两个数字
+2 | 决策树：规则看得懂，只差一点

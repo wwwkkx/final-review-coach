@@ -1,0 +1,334 @@
+@@ sel-01 | mc | sql-select | 1
+T: 书写顺序
+哪个顺序对？
+*A. SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY
+B. FROM → SELECT → WHERE → ORDER BY → GROUP BY
+C. SELECT → WHERE → FROM → ORDER BY → HAVING
+D. SELECT → FROM → GROUP BY → WHERE → ORDER BY → HAVING
+WHY: 记住首字母 S·F·W·G·H·O。写反了数据库会直接报语法错。
+
+@@ sel-02 | mc | sql-select | 1
+T: 引号
+找职位是 Barista、工资高于 18000 的员工。哪条对？
+A. WHERE Job_Title = Barista AND Salary > 18000
+*B. WHERE Job_Title = 'Barista' AND Salary > 18000
+C. WHERE Job_Title = 'Barista' WHERE Salary > 18000
+D. WHERE 'Job_Title' = Barista AND 'Salary' > 18000
+WHY: 文字的值加单引号，栏名和数字不加。WHERE 只写一次，第二个条件用 AND 接。
+
+@@ sel-03 | mc | sql-select | 1
+T: list 还是 how many
+题目：“List all the sales of store S2.” SELECT 后面写什么？
+*A. *
+B. COUNT(*)
+C. SUM(Qty)
+D. Store_ID = 'S2'
+WHY: list 要看到每一行，用 `*` 或具体的栏名。how many 才用 COUNT(*)。条件写在 WHERE 里。
+
+@@ sel-04 | sql | sql-select | 1 | 3
+T: 咖啡类饮品
+EN: List the name and price of all the drinks in the category "Coffee", from the highest price to the lowest.
+ZH: 列出类别是 Coffee 的饮品的名称和价格，从贵到便宜。
+DB: shop
+H1: 照第 4 步的例子写。高到低用 DESC。
+ANS: ```sql
+SELECT Drink_Name, Price
+FROM DRINK
+WHERE Category = 'Coffee'
+ORDER BY Price DESC;
+```
+PTS:
+1 | SELECT 两栏，FROM DRINK
+1 | WHERE Category = 'Coffee'
+1 | ORDER BY Price DESC
+
+@@ sel-05 | sql | sql-select | 1 | 3
+T: 某天的销售
+EN: List the store ID, drink ID and quantity of all the sales made on or after 2026-12-02 with a quantity of at least 2.
+ZH: 列出 2026-12-02 当天或以后、数量至少 2 的销售：门店编号、饮品编号、数量。
+DB: shop
+H1: 两个条件：日期 >= 和数量 >=，用 AND 接。at least 2 包括 2。
+ANS: ```sql
+SELECT Store_ID, Drink_ID, Qty
+FROM SALE
+WHERE Sale_Date >= '2026-12-02' AND Qty >= 2;
+```
+PTS:
+1 | SELECT 三栏，FROM SALE
+1 | 日期条件，带引号，包括当天
+1 | AND Qty >= 2（不是 > 2）
+
+@@ agg-01 | sql | sql-agg | 1 | 2
+T: 咖啡师的平均工资
+EN: Find the number of baristas and their average salary.
+ZH: 找出咖啡师的人数和平均工资。
+DB: shop
+ANS: ```sql
+SELECT COUNT(*), AVG(Salary)
+FROM STAFF
+WHERE Job_Title = 'Barista';
+```
+PTS:
+1 | COUNT(*) 和 AVG(Salary)
+1 | WHERE Job_Title = 'Barista'
+
+@@ agg-02 | mc | sql-agg | 2
+T: 哪条会报错
+哪一条在大多数数据库里会报错？
+A. SELECT Store_ID, COUNT(*) FROM STAFF GROUP BY Store_ID
+B. SELECT COUNT(*) FROM STAFF
+*C. SELECT Store_ID, Staff_Name, COUNT(*) FROM STAFF GROUP BY Store_ID
+D. SELECT Job_Title, AVG(Salary) FROM STAFF GROUP BY Job_Title
+WHY: Staff_Name 没有套聚合函数，也不在 GROUP BY 里。S1 这一堆有三个名字，数据库不知道该显示哪一个。
+
+@@ agg-03 | sql | sql-agg | 2 | 4
+T: 每家店卖了多少杯
+EN: For each store, show the store ID and the total quantity sold.
+ZH: 每家店的门店编号和总杯数。
+DB: shop
+H1: for each → GROUP BY。总杯数是 SUM(Qty)，不是 COUNT(*)。
+ANS: ```sql
+SELECT Store_ID, SUM(Qty) AS TotalQty
+FROM SALE
+GROUP BY Store_ID;
+```
+PTS:
+1 | SELECT Store_ID
+1.5 | SUM(Qty)（写 COUNT(*) 不给分：那是几笔，不是几杯）
+1.5 | GROUP BY Store_ID
+
+@@ agg-04 | sql | sql-agg | 2 | 5
+T: 卖得多的饮品
+EN: Show the drink ID and the total quantity sold, but only for the drinks with a total quantity of more than 4.
+ZH: 只显示总杯数超过 4 的饮品：饮品编号和总杯数。
+DB: shop
+H1: 筛的是“堆”，用 HAVING。
+ANS: ```sql
+SELECT Drink_ID, SUM(Qty)
+FROM SALE
+GROUP BY Drink_ID
+HAVING SUM(Qty) > 4;
+```
+PTS:
+1.5 | SELECT Drink_ID, SUM(Qty)
+1.5 | GROUP BY Drink_ID
+2 | HAVING SUM(Qty) > 4（写在 WHERE 里不给分）
+
+@@ agg-05 | mc | sql-agg | 2
+T: WHERE 还是 HAVING
+“只看 12 月 2 日以后的销售，找出总杯数超过 3 的门店。”两个条件各放哪里？
+A. 都放 WHERE
+B. 都放 HAVING
+*C. 日期放 WHERE，总杯数放 HAVING
+D. 日期放 HAVING，总杯数放 WHERE
+WHY: 日期是一行一行筛的，分组前就做。总杯数要分组算完才知道。
+
+@@ join-01 | num | sql-join | 1
+T: 笛卡尔积有几行
+STAFF 有 6 行，STORE 有 4 行。`SELECT * FROM STAFF, STORE` 有几行？
+KEY: 24
+WHY: 没有连接条件，每个员工配每家店：6 × 4 = 24。
+
+@@ join-02 | sql | sql-join | 2 | 3
+T: 湾仔店的员工
+EN: List the names of the staff who work in the district "Wan Chai".
+ZH: 列出在 Wan Chai 区上班的员工姓名。
+DB: shop
+H1: 姓名在 STAFF，地区在 STORE → 连两张表。
+ANS: ```sql
+SELECT E.Staff_Name
+FROM STAFF E, STORE S
+WHERE E.Store_ID = S.Store_ID
+  AND S.District = 'Wan Chai';
+```
+PTS:
+1 | SELECT Staff_Name，FROM 两张表
+1 | 连接条件
+1 | 地区条件
+
+@@ join-03 | sql | sql-join | 2 | 5
+T: 三张表
+EN: For all the sales of tea, list the store name, drink name and quantity.
+ZH: 列出所有茶类饮品的销售：店名、饮品名、数量。
+DB: shop
+H1: 店名在 STORE，饮品名和类别在 DRINK，数量在 SALE。三张表两个连接条件。
+ANS: ```sql
+SELECT S.Store_Name, D.Drink_Name, A.Qty
+FROM SALE A, STORE S, DRINK D
+WHERE A.Store_ID = S.Store_ID
+  AND A.Drink_ID = D.Drink_ID
+  AND D.Category = 'Tea';
+```
+PTS:
+1 | SELECT 三栏
+1 | FROM 三张表
+2 | 两个连接条件（每个 1 分）
+1 | Category = 'Tea'
+
+@@ join-04 | sql | sql-join | 3 | 5
+T: 每家店的员工数（显示店名）
+EN: For each store that has staff, show the store name and the number of staff.
+ZH: 每家有员工的店：店名和员工人数。
+DB: shop
+H1: 先连接，再分组。SELECT 里写 Store_Name，GROUP BY 也写 Store_Name。
+ANS: ```sql
+SELECT S.Store_Name, COUNT(*)
+FROM STORE S, STAFF E
+WHERE S.Store_ID = E.Store_ID
+GROUP BY S.Store_Name;
+```
+PTS:
+1.5 | SELECT Store_Name, COUNT(*)
+1.5 | FROM 两张表 + 连接条件
+2 | GROUP BY S.Store_Name，和 SELECT 里的栏一致
+
+@@ join-05 | num | sql-join | 2
+T: LEFT JOIN 有几行
+STORE 有 4 家店，STAFF 6 人分布在 S1（3 人）、S2（2 人）、S3（1 人）。`STORE LEFT JOIN STAFF` 按 Store_ID 连接，有几行？
+KEY: 7
+WHY: 配上的 3 + 2 + 1 = 6 行，加上没有员工的 S4 一行（员工栏是 NULL），共 7 行。
+
+@@ sub-01 | sql | sql-sub | 2 | 4
+T: 报了 Boxing 的会员
+EN: List the names of the members who have enrolled in the class "Boxing".
+ZH: 列出报了 Boxing 的会员姓名。
+DB: gym
+H1: 课名在 CLASS，报名在 ENROL，姓名在 MEMBER。可以三表连接，也可以两层 IN。
+ANS: ```sql
+SELECT Member_Name
+FROM MEMBER
+WHERE Member_ID IN
+  (SELECT Member_ID FROM ENROL WHERE Class_ID IN
+    (SELECT Class_ID FROM CLASS WHERE Class_Name = 'Boxing'));
+```
+三表连接也满分：
+```
+SELECT M.Member_Name FROM MEMBER M, ENROL E, CLASS C
+WHERE M.Member_ID = E.Member_ID AND E.Class_ID = C.Class_ID AND C.Class_Name = 'Boxing';
+```
+PTS:
+1 | 外层 SELECT Member_Name
+2 | 通过 ENROL 连到 CLASS，两处编号对得上
+1 | Class_Name = 'Boxing'
+
+@@ sub-02 | sql | sql-sub | 2 | 4
+T: 没报过课的会员
+EN: List the ID and name of the members who have never enrolled in any class.
+ZH: 列出从来没有报过任何课的会员编号和姓名。
+DB: gym
+H1: “没有……的” → NOT IN。外层 FROM 只放 MEMBER。
+ANS: ```sql
+SELECT Member_ID, Member_Name
+FROM MEMBER
+WHERE Member_ID NOT IN (SELECT Member_ID FROM ENROL);
+```
+PTS:
+1.5 | 外层只查 MEMBER，两栏都有
+1.5 | WHERE Member_ID NOT IN ( … )
+1 | 括号里 SELECT Member_ID FROM ENROL
+
+@@ sub-03 | sql | sql-sub | 3 | 5
+T: 某个月没报课的会员
+EN: List the names of the members who did not enrol in any class on or after 2026-12-01.
+ZH: 列出 2026-12-01 当天或以后没有报过课的会员姓名（以前报过也算在内）。
+DB: gym
+H1: 日期条件放在括号里面：先列出“12 月以后报过课的人”，再排除他们。
+ANS: ```sql
+SELECT Member_Name
+FROM MEMBER
+WHERE Member_ID NOT IN
+  (SELECT Member_ID FROM ENROL WHERE Enrol_Date >= '2026-12-01');
+```
+PTS:
+1.5 | 外层只查 MEMBER
+1.5 | NOT IN
+2 | 日期条件写在括号里（写在外层会报错或逻辑错）
+
+@@ sub-04 | sql | sql-sub | 2 | 3
+T: 比平均贵的饮品
+EN: List the names and prices of the drinks whose price is higher than the average price of all drinks.
+ZH: 列出价格高于全部饮品平均价的饮品名称和价格。
+DB: shop
+ANS: ```sql
+SELECT Drink_Name, Price
+FROM DRINK
+WHERE Price > (SELECT AVG(Price) FROM DRINK);
+```
+PTS:
+1 | 外层 SELECT 两栏
+2 | WHERE Price > (SELECT AVG(Price) FROM DRINK)（直接写 Price > AVG(Price) 不给分）
+WHY: WHERE 里不能直接用聚合函数，因为它一行一行判断，那时平均值还没算出来。
+
+@@ sub-05 | sql | sql-sub | 3 | 5
+T: 会教 A 不会教 B
+EN: List the names of the coaches who teach at least one class but do not teach "Yoga".
+ZH: 列出至少教一门课、但不教 Yoga 的教练姓名。
+DB: gym
+H1: 两个名单：IN（有教课的）和 NOT IN（教 Yoga 的）。
+ANS: ```sql
+SELECT Coach_Name
+FROM COACH
+WHERE Coach_ID IN (SELECT Coach_ID FROM CLASS)
+  AND Coach_ID NOT IN (SELECT Coach_ID FROM CLASS WHERE Class_Name = 'Yoga');
+```
+PTS:
+1 | 外层只查 COACH
+2 | IN：有教课
+2 | NOT IN：不在教 Yoga 的名单里（写成同一行 <> 'Yoga' 不给分）
+
+@@ view-01 | sql | sql-view | 2 | 4
+T: 出现在任何一边
+EN: List all the districts where either a member or a coach lives.
+ZH: 列出有会员或教练居住的所有地区。
+DB: gym
+H1: either … or … → UNION。两边各选一栏。
+ANS: ```sql
+SELECT District FROM MEMBER
+UNION
+SELECT District FROM COACH;
+```
+PTS:
+1 | 查会员的地区
+1 | 查教练的地区
+2 | UNION 接起来（用连接只会得到两边都有的地区）
+
+@@ view-02 | sql | sql-view | 2 | 5
+T: 建一个视图
+EN: Create a view BARISTA_LIST that shows the staff name and store name of all the baristas.
+ZH: 建一个视图 BARISTA_LIST，显示所有咖啡师的姓名和所在店名。
+DB: shop
+H1: CREATE VIEW 名字 AS + 一条普通的 SELECT。两张表要写连接条件。
+ANS: ```sql
+CREATE VIEW BARISTA_LIST AS
+SELECT E.Staff_Name, S.Store_Name
+FROM STAFF E, STORE S
+WHERE E.Store_ID = S.Store_ID
+  AND E.Job_Title = 'Barista';
+```
+PTS:
+1 | CREATE VIEW BARISTA_LIST AS
+2 | 两栏来自两张表，连接条件正确
+2 | 职位条件，带引号
+
+@@ view-03 | mc | sql-view | 2
+T: 视图里的数据
+基表 STAFF 新加了一位咖啡师。之前建好的视图 BARISTA_LIST 会怎样？
+A. 要重新 CREATE 才会有新人
+B. 要手动插入一行
+*C. 下次查视图时自动就有新人
+D. 视图会报错
+WHY: 视图不存数据，每次查都重新跑那条 SELECT。
+
+@@ view-04 | sa | sql-view | 2 | 6
+T: 诊所的三种人
+EN: A clinic has one table PATIENT(Patient_ID, Name, Phone, Diagnosis, Doctor_ID). The receptionist needs names and phone numbers. Dr. D3 needs everything about her own patients only. (a) Describe the two views you would create. (3 marks) (b) After the views are created, why must the clinic also change the access rights? (3 marks)
+ZH: 诊所有一张表 PATIENT。前台要姓名和电话；D3 医生要自己病人的全部资料，不能看别人的。(a) 说明你会建哪两个视图。(b) 建好以后，为什么还要改权限？
+H1: 一个藏栏，一个藏行。(b) 前台如果还能直接查基表，会怎样？
+ANS: (a) View 1, FRONT_DESK, selects only Patient_ID, Name and Phone, so the Diagnosis column is hidden. View 2, D3_PATIENTS, selects all columns WHERE Doctor_ID = 'D3', so the rows of other doctors are hidden.
+(b) A view is only a stored SELECT statement. If the receptionist can still query the base table PATIENT, she can read every diagnosis. The clinic must therefore grant access to the view and remove access to the base table.
+PTS:
+1.5 | 前台视图：只选需要的栏，藏掉诊断
+1.5 | 医生视图：WHERE Doctor_ID = 'D3'，藏掉别人的行
+1 | 视图只是一条存起来的 SELECT
+2 | 给视图的权限，收回基表的权限
+

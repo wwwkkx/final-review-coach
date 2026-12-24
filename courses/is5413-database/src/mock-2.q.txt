@@ -1,0 +1,247 @@
+@@ m2-1a | sa | db-basics | 2 | 5
+T: Q1(a) 三件麻烦事
+EN: Each department of a sports club keeps its own member file. (i) A member moved house; the magazine still goes to the old address. (ii) The finance program stopped working when the phone field was made longer. (iii) The manager cannot find members who both swim and play tennis. For each problem, name the weakness of separate files and explain how a database solves it. (5 marks)
+ZH: 体育会每个部门自己存一份会员文件。(i) 有会员搬了家，杂志还寄到旧地址；(ii) 电话栏加长以后，财务程序就不能用了；(iii) 经理找不出既游泳又打网球的会员。每个问题说出分散文件的哪个弱点，数据库怎样解决。
+ANS: (i) Uncontrolled redundancy leads to inconsistent data. A database stores the address once, so every department sees the new one.
+(ii) Program-data dependence: the program contains the file format. In a database the DBMS describes the data, so programs do not depend on the length of a field.
+(iii) Limited data sharing: the files are separate. In one database, a query can combine the swimming and tennis records of the same member.
+PTS:
+1.5 | (i) 重复造成不一致；只存一份
+2 | (ii) 程序依赖文件格式；由 DBMS 描述数据
+1.5 | (iii) 不能共享；一条查询就能合起来
+
+@@ m2-1b | sa | multi-db | 2 | 5
+T: Q1(b) 中午变慢的订票系统
+EN: An airline sells tickets through a booking database. At noon, an analyst runs a query over five years of sales, and customers complain that booking becomes slow. (a) What second database would you suggest? Give two ways in which it differs from the booking database. (3 marks) (b) The Tokyo office also wants its own copy of the timetable. Give one benefit and one cost. (2 marks)
+ZH: 航空公司用订票数据库卖票。中午分析师查了五年的销售，客人抱怨订票变慢。(a) 你建议加一个什么数据库？写出它和订票数据库的两个不同。(b) 东京办事处也想要一份自己的时刻表，写一个好处、一个代价。
+ANS: (a) A data warehouse. The booking database holds current data and handles many small updates; the warehouse holds years of history and answers a few large queries. Moving the analysis there keeps booking fast.
+(b) Benefit: the Tokyo office reads the timetable faster, even if the connection to head office is down. Cost: when a flight time changes, the copy must be updated too, or the two will disagree.
+PTS:
+1 | (a) 数据仓库
+2 | (a) 两个不同：现在 / 历史，小更新 / 大查询，各 1 分
+1 | (b) 好处：近、快、断线也能用
+1 | (b) 代价：要同步，可能不一致
+
+@@ m2-1c | sa | sql-view | 2 | 5
+T: Q1(c) 给实习生看什么
+EN: A trainee needs the names and stores of the staff in table STAFF(Staff_ID, Staff_Name, Job_Title, Salary, Store_ID), but must not see salaries. Explain how a view solves this, and write the statement that creates it. (5 marks)
+ZH: 实习生要看 STAFF 表里员工的姓名和门店，但不能看工资。说明视图怎样解决，并写出建视图的语句。
+ANS: A view is a virtual table defined by a SELECT statement. It hides the Salary column. The trainee is granted access to the view, not to the base table.
+```
+CREATE VIEW STAFF_PUBLIC AS
+SELECT Staff_ID, Staff_Name, Store_ID FROM STAFF;
+```
+PTS:
+1 | 视图是虚拟表
+1 | 藏掉 Salary 栏
+1 | 只给视图权限，不给基表
+2 | 语句正确，没有 Salary
+
+@@ m2-1d | sa | index | 2 | 5
+T: Q1(d) 索引
+EN: Consider CUSTOMER(Cust_No, Cust_Name, District) and ORDERS(Order_No, Cust_No, Rest_No, Amount, Order_Date), and the query:
+SELECT C.Cust_Name, O.Amount FROM CUSTOMER C, ORDERS O WHERE C.Cust_No = O.Cust_No AND O.Order_Date = '2026-12-12' ORDER BY O.Amount;
+On which columns should indexes be created? Give reasons. (5 marks)
+ZH: 应该在哪些栏建索引？说明理由。
+ANS: Index: a separate table showing where rows are. CUSTOMER.Cust_No: primary key / join. ORDERS.Cust_No: foreign key used in the join. ORDERS.Order_Date: compared with a value in WHERE. ORDERS.Amount: ORDER BY.
+PTS:
+1 | 索引是什么
+1 | CUSTOMER.Cust_No
+1 | ORDERS.Cust_No
+1 | Order_Date
+1 | Amount
+
+@@ m2-1e | sa | norm-3nf | 2 | 5
+T: Q1(e) 依赖和范式
+EN: Define partial dependency and transitive dependency, and state the conditions for 1NF, 2NF and 3NF. (5 marks)
+ZH: 给出部分依赖和传递依赖的定义，并说明 1NF、2NF、3NF 的条件。
+ANS: 见背诵卡“两种坏依赖 + 三个范式”，五行照写。
+PTS:
+1 | 部分依赖：由复合主键的一部分决定
+1 | 传递依赖：由另一个非主键栏决定
+1 | 1NF：每格一个值
+1 | 2NF：没有部分依赖
+1 | 3NF：没有传递依赖
+
+@@ m2-2a | sa | er-draw | 3 | 10
+T: Q2(a) 列出实体和关系
+EN: **MakerFest** runs craft fairs. A fair has a name, a year and a venue, and is divided into one or more zones. Each zone is looked after by one maker; a maker may look after several zones. Every maker belongs to one guild and has a name, an e-mail address and several skills. Makers enter exhibits in a zone. An exhibit has a title, an entry date and a status, and is either an installation (floor area) or a live demo (duration). An exhibit is made by one or more makers, and the order of the names on the label matters; one of them is the contact person. Each exhibit is rated by several makers; each rating has a score, comments and a date. An accepted exhibit is shown in one session, which has a time slot and a hall; a session contains several exhibits.
+(a) List all the entities and relationships. (10 marks)
+ZH: MakerFest 举办手作展。展会有名称、年份、地点，分成一个或多个展区。每个展区由一位手作人负责，一位手作人可以负责几个展区。每位手作人属于一个工会，有姓名、电邮、若干技能。手作人把展品报进某个展区。展品有标题、报名日期、状态，要么是装置（占地面积），要么是现场示范（时长）。一件展品由一位或多位手作人做，标签上名字的次序有意义，其中一位是联络人。每件展品由几位手作人评分，每份评分有分数、意见、日期。被接受的展品在一个场次展出，场次有时段和展厅，一个场次有几件展品。
+H1: 手作人身兼四职：展区负责人、制作人、联络人、评分人。每一种都是一条线。
+ANS: ```
+Entities: FAIR, ZONE, MAKER, GUILD, RATING, SESSION,
+          EXHIBIT (supertype) with INSTALLATION and LIVE DEMO as subtypes
+Relationships:
+FAIR - Has - ZONE (1:M)
+MAKER - Looks After - ZONE (1:M)
+MAKER - Belongs To - GUILD (M:1)
+EXHIBIT - Entered In - ZONE (M:1)
+MAKER - Makes - EXHIBIT (M:N, Name Order)
+MAKER - Is Contact For - EXHIBIT (1:M)
+MAKER - Gives - RATING (1:M)
+EXHIBIT - Has - RATING (1:M)
+EXHIBIT - Shown In - SESSION (M:1, optional for exhibit)
+```
+PTS:
+3 | 实体齐全
+2 | 制作人两条线：Makes M:N（带次序）、联络人 1:M
+2 | 评分是实体，连两边
+1.5 | Has、Looks After、Belongs To、Entered In
+1.5 | Shown In，展品那边可选；或写明假设
+
+@@ m2-2b | draw | er-draw | 3 | 15
+T: Q2(b) 画 EER 图
+EN: (b) Draw an EER diagram for MakerFest. Include meaningful attributes. (15 marks)
+ZH: (b) 为 MakerFest 画 EER 图，写出有意义的属性。
+ANS: ![参考答案](img/mock2-er.svg)
+PTS:
+3 | 超类 EXHIBIT：d + 双线 + 判别属性
+3 | 每条线两头符号齐全
+3 | {Skill} 多值；Name Order 在关系上；评分三个属性
+2 | RATING 连手作人和展品
+2 | Makes、Is Contact For、Looks After 三条线分开
+2 | 每条线都有动词
+
+@@ m2-3a | sa | rel-map | 3 | 10
+T: Q3(a) 转成关系模式
+EN: The EER diagram below is for a training centre. (a) Convert it into a relational schema with primary and foreign keys. (10 marks)
+ZH: 下图是一家培训中心。(a) 转成关系模式，标出主键和外键。
+SETUP: ![题目给的图](img/mock2-q3.svg)
+ANS: ```
+TRAINER       (Trainer_ID, Trainer_Name, Email)                      PK: Trainer_ID
+COURSE        (Course_Code, Title, Fee, Room_No, Room_Capacity, Trainer_ID)   PK: Course_Code；FK: Trainer_ID → TRAINER
+LEARNER       (Learner_ID, Learner_Name, Learner_Type)               PK: Learner_ID
+LEARNER_PHONE (Learner_ID, Phone)                                    PK: Learner_ID + Phone；FK: Learner_ID → LEARNER
+STUDENT       (Learner_ID, School)                                   PK: Learner_ID；FK: Learner_ID → LEARNER
+CORPORATE     (Learner_ID, Company)                                  PK: Learner_ID；FK: Learner_ID → LEARNER
+ENROLMENT     (Learner_ID, Course_Code, Grade)                       PK: Learner_ID + Course_Code；FK 各指一边
+```
+PTS:
+2 | 三张基本表和主键
+1.5 | COURSE 里的 Trainer_ID
+1.5 | LEARNER_PHONE 主键两栏
+2 | 两张子类表
+2 | ENROLMENT 主键两栏，Grade 在里面
+1 | 记号清楚
+
+@@ m2-3b | sa | norm-fd | 3 | 7
+T: Q3(b) 函数依赖
+EN: (b) Write down all the functional dependencies. (7 marks)
+ZH: (b) 写出所有函数依赖。
+ANS: ```
+Trainer_ID → Trainer_Name, Email
+Course_Code → Title, Fee, Room_No, Room_Capacity, Trainer_ID
+Room_No → Room_Capacity                 （传递依赖）
+Learner_ID → Learner_Name, Learner_Type
+Learner_ID → School
+Learner_ID → Company
+Learner_ID, Course_Code → Grade
+```
+PTS:
+2 | Trainer_ID、Learner_ID 两条
+1 | Course_Code → 其他栏
+2 | Room_No → Room_Capacity
+1 | 两张子类表
+1 | Learner_ID, Course_Code → Grade
+
+@@ m2-3c | sa | norm-3nf | 3 | 8
+T: Q3(c) 3NF
+EN: (c) Design relations that are all in 3NF. (8 marks)
+ZH: (c) 设计全部满足 3NF 的关系。
+ANS: COURSE is not in 3NF, because Course_Code → Room_No → Room_Capacity is a transitive dependency. Split it:
+```
+ROOM   (Room_No, Room_Capacity)                     PK: Room_No
+COURSE (Course_Code, Title, Fee, Room_No, Trainer_ID)   PK: Course_Code；FK: Room_No → ROOM, Trainer_ID → TRAINER
+```
+Rewrite the other relations unchanged: TRAINER, LEARNER, LEARNER_PHONE, STUDENT, CORPORATE, ENROLMENT.
+PTS:
+3 | 指出 COURSE 不是 3NF，写出依赖链
+3 | 拆出 ROOM，COURSE 留外键
+2 | 其余的表重写一遍
+
+@@ m2-4a | sql | sql-sub | 2 | 4
+T: Q4(a) 金额最高的订单
+EN: Show the order number and amount of the order with the highest amount. (4 marks)
+ZH: 显示金额最高的订单编号和金额。
+DB: food
+H1: 括号里先算出 MAX(Amount)。
+ANS: ```sql
+SELECT Order_No, Amount
+FROM ORDERS
+WHERE Amount = (SELECT MAX(Amount) FROM ORDERS);
+```
+PTS:
+1 | SELECT 两栏
+1 | WHERE Amount =
+2 | 子查询 MAX(Amount)
+
+@@ m2-4b | sql | sql-join | 3 | 5
+T: Q4(b) 大额订单
+EN: List the order number, customer name, restaurant name and amount of all orders over 150, from the highest to the lowest. (5 marks)
+ZH: 列出金额超过 150 的订单：订单编号、客户名、餐厅名、金额，从高到低。
+DB: food
+ANS: ```sql
+SELECT O.Order_No, C.Cust_Name, R.Rest_Name, O.Amount
+FROM ORDERS O, CUSTOMER C, RESTAURANT R
+WHERE O.Cust_No = C.Cust_No
+  AND O.Rest_No = R.Rest_No
+  AND O.Amount > 150
+ORDER BY O.Amount DESC;
+```
+PTS:
+1 | 四栏、三张表
+2 | 两个连接条件
+1 | Amount > 150
+1 | ORDER BY … DESC
+
+@@ m2-4c | sql | sql-sub | 3 | 5
+T: Q4(c) 那天没下单的客户
+EN: List the names of the customers who placed no order on 2026-12-12. (5 marks)
+ZH: 列出 2026-12-12 没有下单的客户姓名。
+DB: food
+ANS: ```sql
+SELECT Cust_Name
+FROM CUSTOMER
+WHERE Cust_No NOT IN
+  (SELECT Cust_No FROM ORDERS WHERE Order_Date = '2026-12-12');
+```
+PTS:
+1.5 | 外层只查 CUSTOMER
+1.5 | NOT IN
+2 | 日期条件在括号里
+
+@@ m2-4d | sql | sql-agg | 3 | 5
+T: Q4(d) 下单超过一次的客户
+EN: For each customer who placed more than one order, show the customer name and the number of orders. (5 marks)
+ZH: 下单超过一次的客户：姓名和订单数。
+DB: food
+ANS: ```sql
+SELECT C.Cust_Name, COUNT(*)
+FROM CUSTOMER C, ORDERS O
+WHERE C.Cust_No = O.Cust_No
+GROUP BY C.Cust_Name
+HAVING COUNT(*) > 1;
+```
+PTS:
+1 | SELECT 姓名和 COUNT(*)
+1 | 连接条件
+1.5 | GROUP BY
+1.5 | HAVING COUNT(*) > 1
+
+@@ m2-4e | sql | sql-view | 3 | 6
+T: Q4(e) 小额订单视图
+EN: Create a view SMALL_ORDER that shows the order number, customer name and amount of all orders below 100. (6 marks)
+ZH: 建视图 SMALL_ORDER，显示金额低于 100 的订单：编号、客户名、金额。
+DB: food
+ANS: ```sql
+CREATE VIEW SMALL_ORDER AS
+SELECT O.Order_No, C.Cust_Name, O.Amount
+FROM ORDERS O, CUSTOMER C
+WHERE O.Cust_No = C.Cust_No
+  AND O.Amount < 100;
+```
+PTS:
+1.5 | CREATE VIEW … AS
+2.5 | 三栏、两张表、连接条件
+2 | Amount < 100

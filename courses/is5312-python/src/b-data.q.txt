@@ -1,0 +1,336 @@
+@@ pd1-01 | mc | pandas-read | 1
+T: 两个条件
+要 Central 分店而且数量大于 2 的行。哪个对？
+A. `df[df["Branch"] == "Central" and df["Quantity"] > 2]`
+B. `df[df["Branch"] == "Central" & df["Quantity"] > 2]`
+*C. `df[(df["Branch"] == "Central") & (df["Quantity"] > 2)]`
+D. `df["Branch"] == "Central", df["Quantity"] > 2`
+WHY: 用 `&`，而且两个条件各自加括号。A 报 ambiguous，B 因为 `&` 先算而报错或算错。
+
+@@ pd1-02 | code | pandas-read | 1 | 6
+T: 先认识一张表
+Read `cafe_orders.csv`. Print (a) the number of rows and columns; (b) the first 2 rows; (c) the number of missing values in `Rating`; (d) the number of orders whose quantity is 4 or more.
+ZH: 读 `cafe_orders.csv`，打印：(a) 行数列数；(b) 前两行；(c) Rating 缺几个；(d) 数量 4 或以上的订单数。
+H1: `shape` 没有括号；条件加起来就是个数：`(df["Quantity"] >= 4).sum()`。
+ANS: ```python
+import pandas as pd
+df = pd.read_csv("../data/cafe_orders.csv")
+print(df.shape)
+print(df.head(2))
+print("Missing ratings:", df["Rating"].isnull().sum())
+print("Orders with 4 or more:", (df["Quantity"] >= 4).sum())
+```
+PTS:
+2 | 读文件和 shape
+1 | head(2)
+1.5 | 缺失个数
+1.5 | 条件计数
+
+@@ pd2-01 | mc | pandas-clean | 1
+T: 改了怎么没变
+```
+df.dropna(subset=["Rating"])
+print(df["Rating"].isnull().sum())
+```
+打印出来还是 24。为什么？
+A. dropna 只能删整列
+*B. 结果没有存回 df
+C. 要先 import numpy
+D. Rating 不是数字
+WHY: 大多数 Pandas 方法交出一张**新表**，原来的不变。写 `df = df.dropna(subset=["Rating"])`。
+
+@@ pd2-02 | mc | pandas-clean | 2
+T: 先删还是先填
+CustomerAge 里有 999 这种乱填的值，还有几个缺失，打算用平均数填。次序应该是？
+A. 先用平均数填，再删 999
+*B. 先删 999，再算平均数去填
+C. 两个次序一样
+D. 都不用处理
+WHY: 999 会把平均数拉高，填进去的值就错了。先清掉乱值，再算。
+
+@@ pd2-03 | code | pandas-clean | 2 | 8
+T: 清理订单表
+From `cafe_orders.csv`: (a) print how many rows have `CustomerAge` equal to 999 and remove them; (b) fill the missing `Rating` with the median rating; (c) print the shape and the total number of missing values; (d) print the youngest and the oldest customer age.
+ZH: (a) 打印年龄是 999 的行数，并删掉；(b) 用评分的中位数填缺失；(c) 打印现在的形状和缺失总数；(d) 打印最小和最大年龄。
+H1: 每一步都要存回去。缺失总数用 `df.isnull().sum().sum()`。
+ANS: ```python
+import pandas as pd
+df = pd.read_csv("../data/cafe_orders.csv")
+print("Invalid ages:", (df["CustomerAge"] == 999).sum())
+df = df[df["CustomerAge"] != 999]
+df["Rating"] = df["Rating"].fillna(df["Rating"].median())
+print(df.shape)
+print("Missing:", df.isnull().sum().sum())
+print(df["CustomerAge"].min(), df["CustomerAge"].max())
+```
+PTS:
+3 | 数出来并删掉，存回 df
+2 | 中位数填，存回那一列
+2 | 形状和缺失总数
+1 | 最小最大
+
+@@ pd2-04 | code | pandas-clean | 3 | 6
+T: 用 IQR 找离群值
+In `cafe_orders.csv` (after removing age 999), `Amount = Quantity × UnitPrice`. Values below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR are outliers (IQR = Q3 − Q1). Print Q1, Q3, the upper limit and the number of outliers.
+ZH: 删掉 999 后，金额 = 数量 × 单价。低于 Q1 − 1.5×IQR 或高于 Q3 + 1.5×IQR 的叫离群值（IQR = Q3 − Q1，中间一半数据的宽度）。打印 Q1、Q3、上限、离群值的个数。
+H1: `df["Amount"].quantile(0.25)`；两头用 `|`，各加括号。
+ANS: ```python
+import pandas as pd
+df = pd.read_csv("../data/cafe_orders.csv")
+df = df[df["CustomerAge"] != 999]
+df["Amount"] = df["Quantity"] * df["UnitPrice"]
+Q1, Q3 = df["Amount"].quantile(0.25), df["Amount"].quantile(0.75)
+IQR = Q3 - Q1
+low, high = Q1 - 1.5 * IQR, Q3 + 1.5 * IQR
+out = df[(df["Amount"] < low) | (df["Amount"] > high)]
+print(Q1, Q3, high)
+print("Outliers:", len(out))
+```
+PTS:
+2 | quantile 两个
+2 | IQR 和上下限
+2 | 用 | 挑出来并计数
+
+@@ pd3-01 | mc | pandas-group | 1
+T: 每个分店的总额
+哪一句给出**每个分店的总金额**？
+A. `df["Branch"].value_counts()`
+B. `df["Amount"].sum()`
+*C. `df.groupby("Branch")["Amount"].sum()`
+D. `df.groupby("Amount")["Branch"].sum()`
+WHY: 按 Branch 分堆，每堆把 Amount 加起来。A 数的是订单数，B 是全部加在一起，D 分错了。
+
+@@ pd3-02 | code | pandas-group | 2 | 8
+T: 销售小结
+After removing age 999 from `cafe_orders.csv`, add `Amount`. Print (a) the total sales with a thousand separator; (b) the total sales of each branch, high to low; (c) the product with the highest **average** amount and that average (2 decimals).
+ZH: 删掉 999 并加上 Amount 后：(a) 总销售额，千位逗号；(b) 每个分店的总额，从高到低；(c) **平均**金额最高的产品和它的平均（2 位小数）。
+H1: `sort_values(ascending=False)`；`g.idxmax()` 给名字，`g.max()` 给数字。
+ANS: ```python
+import pandas as pd
+df = pd.read_csv("../data/cafe_orders.csv")
+df = df[df["CustomerAge"] != 999]
+df["Amount"] = df["Quantity"] * df["UnitPrice"]
+print(f"Total sales: ${df['Amount'].sum():,}")
+print(df.groupby("Branch")["Amount"].sum().sort_values(ascending=False))
+g = df.groupby("Product")["Amount"].mean()
+print(f"{g.idxmax()}: {g.max():.2f}")
+```
+PTS:
+2 | 新列和总额格式
+3 | groupby + sum + 排序
+3 | groupby + mean + idxmax
+
+@@ pd3-03 | code | pandas-group | 2 | 6
+T: 按规则加一列
+Add a column `AgeGroup`: Student (below 23), Working (23 to 49), Senior (50 or above). Print the number of orders in each group, and the average quantity of each group (2 decimals).
+ZH: 加一列年龄组：23 岁以下 Student，23–49 Working，50 或以上 Senior。打印每组几张订单、每组平均数量（2 位小数）。先删 999。
+H1: 写一个函数，再 `df["CustomerAge"].apply(函数名)`，函数名后面不加括号。
+ANS: ```python
+import pandas as pd
+df = pd.read_csv("../data/cafe_orders.csv")
+df = df[df["CustomerAge"] != 999]
+
+def group(a):
+    if a < 23:
+        return "Student"
+    elif a < 50:
+        return "Working"
+    return "Senior"
+
+df["AgeGroup"] = df["CustomerAge"].apply(group)
+print(df["AgeGroup"].value_counts())
+print(df.groupby("AgeGroup")["Quantity"].mean().round(2))
+```
+PTS:
+3 | 函数和 apply，边界对
+1.5 | value_counts
+1.5 | groupby 平均
+
+@@ pd3-04 | code | pandas-group | 3 | 6
+T: 分组平均放回每一行
+For each order, compute how much its `Amount` is above the average amount of the **same branch** (a new column `Diff`, 2 decimals). Print the 3 orders with the largest `Diff` (columns OrderID, Branch, Amount, Diff).
+ZH: 每张订单的金额，比**同一个分店**的平均高多少？加一列 Diff（2 位小数），打印 Diff 最大的 3 张（四栏）。先删 999。
+H1: 先算每个分店的平均 `g`，再 `df["Branch"].map(g)`，每一行就拿到自己分店的平均。
+ANS: ```python
+import pandas as pd
+df = pd.read_csv("../data/cafe_orders.csv")
+df = df[df["CustomerAge"] != 999]
+df["Amount"] = df["Quantity"] * df["UnitPrice"]
+g = df.groupby("Branch")["Amount"].mean()
+df["Diff"] = (df["Amount"] - df["Branch"].map(g)).round(2)
+print(df.sort_values("Diff", ascending=False)[["OrderID", "Branch", "Amount", "Diff"]].head(3))
+```
+PTS:
+2 | 每个分店的平均
+2 | map 放回每一行再相减
+2 | 排序取前 3 和四栏
+
+@@ plt-01 | sort | plots | 1
+T: 用哪种图
+CATS: 柱状图; 折线图; 直方图; 散点图
+ITEMS:
+五个分店的总销售额比大小 => 柱状图
+过去 12 个月人流怎么变化 => 折线图
+300 位客人的年龄集中在哪一段 => 直方图
+房子大小和租金有没有关系 => 散点图
+每种产品的订单数 => 柱状图
+WHY: 类别比大小用柱状图；时间用折线；一列数字的分布用直方图；两列数字的关系用散点图。
+
+@@ plt-02 | code | plots | 2 | 6
+T: 画每个分店的平均评分
+From `cafe_orders.csv`, drop the rows with missing `Rating`, then draw a bar chart of the average rating of each branch, with a title and both axis labels.
+ZH: 删掉评分缺失的行，画每个分店平均评分的柱状图，要有标题和两个轴的名字。
+H1: 先 groupby 算好，再 `plt.bar(g.index, g.values)`。
+ANS: ```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv("../data/cafe_orders.csv").dropna(subset=["Rating"])
+g = df.groupby("Branch")["Rating"].mean()
+print(g.round(2))
+plt.bar(g.index, g.values)
+plt.title("Average rating by branch")
+plt.xlabel("Branch")
+plt.ylabel("Average rating")
+plt.show()
+```
+PTS:
+2 | 删缺失、分组平均
+2 | bar 的横轴竖轴对
+2 | 标题和两个轴名
+
+@@ ml-01 | sort | ml-classify | 1
+T: 文字列怎么变数字
+CATS: LabelEncoder; get_dummies; 直接删掉
+ITEMS:
+Cancelled：Yes / No => LabelEncoder
+District：五个地区 => get_dummies
+MemberID：每人一个编号 => 直接删掉
+Gender：两种 => LabelEncoder
+Colour：Black / White / Blue => get_dummies
+WHY: 两种 → 0/1；三种以上又没有大小 → 每种一列；编号没有规律可学。
+
+@@ ml-02 | mc | ml-classify | 1
+T: 四个变量的次序
+哪一行对？
+A. `X_train, y_train, X_test, y_test = train_test_split(X, y)`
+*B. `X_train, X_test, y_train, y_test = train_test_split(X, y)`
+C. `X_test, X_train, y_test, y_train = train_test_split(X, y)`
+D. `X, y = train_test_split(X_train, X_test)`
+WHY: 先 X 的两份（训练、测试），再 y 的两份。写错了不一定马上报错，但结果全错。
+
+@@ ml-03 | mc | ml-classify | 2
+T: 训练 1.00，测试 0.71
+一棵没有限制深度的决策树，训练集准确率 1.00，测试集 0.71。最合适的说法和做法是？
+A. 模型很好，直接用
+B. 欠拟合，让树更深
+*C. 过拟合，设 max_depth 或 min_samples_leaf
+D. 把测试集也拿来训练
+WHY: 旧资料全背下来了，遇到新的就不准。限制树的深度，让它学大规律。
+
+@@ ml-04 | num | ml-classify | 2 | 4
+T: 从混淆矩阵算四个分数
+```
+          猜 0   猜 1
+真 0      50     10
+真 1       8     32
+```
+1 是“会退会”。算 accuracy、precision、recall（保留 2 位小数）。
+KEY: accuracy=0.82 ±0.005; precision=0.76 ±0.005; recall=0.80 ±0.005
+H1: precision 看“猜 1”那一列，recall 看“真 1”那一行。
+WHY: accuracy = (50 + 32) / 100 = 0.82；precision = 32 / (10 + 32) = 0.76；recall = 32 / (8 + 32) = 0.80。
+
+@@ ml-05 | code | ml-classify | 3 | 14
+T: 健身房退会，从头做一遍
+Use `gym_members.csv` to predict `Cancelled`. (1) Fill missing `Age` with the median; drop `MemberID`. (2) LabelEncoder for `Cancelled` and `Gender`; one-hot encode `Plan`. (3) 75% training, 25% test, `random_state=5`. (4) Decision tree: `criterion="gini"`, `max_depth=4`, `random_state=0`; print the confusion matrix and accuracy, precision, recall, F1 (4 decimals). (5) Logistic regression with `max_iter=5000`; print its accuracy and say which model is more accurate.
+ZH: 用会员资料猜会不会退会。(1) 年龄缺失用中位数填，删编号；(2) Cancelled、Gender 用 LabelEncoder，Plan 用独热编码；(3) 75% 训练、25% 测试，random_state=5；(4) 决策树照参数，打印混淆矩阵和四个分数（4 位小数）；(5) 逻辑回归，打印准确率，并说哪个更准。
+H1: 照九步走。test_size=0.25。
+ANS: ```python
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
+
+df = pd.read_csv("../data/gym_members.csv")
+df["Age"] = df["Age"].fillna(df["Age"].median())
+df = df.drop(columns=["MemberID"])
+le = LabelEncoder()
+for c in ["Cancelled", "Gender"]:
+    df[c] = le.fit_transform(df[c])
+df = pd.get_dummies(df, columns=["Plan"], dtype=int)
+
+X, y = df.drop(columns=["Cancelled"]), df["Cancelled"]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=5)
+
+dt = DecisionTreeClassifier(criterion="gini", max_depth=4, random_state=0)
+dt.fit(X_train, y_train)
+dt_pred = dt.predict(X_test)
+print(confusion_matrix(y_test, dt_pred))
+for name, f in [("Accuracy", accuracy_score), ("Precision", precision_score), ("Recall", recall_score), ("F1", f1_score)]:
+    print(f"{name}: {f(y_test, dt_pred):.4f}")
+
+lr = LogisticRegression(max_iter=5000)
+lr.fit(X_train, y_train)
+lr_pred = lr.predict(X_test)
+a, b = accuracy_score(y_test, dt_pred), accuracy_score(y_test, lr_pred)
+print(f"Logistic regression accuracy: {b:.4f}")
+print("More accurate:", "Decision tree" if a > b else "Logistic regression")
+```
+PTS:
+3 | 补缺失、删编号
+3 | 两种编码
+2 | X、y 和拆分参数
+3 | 决策树参数、fit 训练集、predict 测试集、四个分数
+3 | 逻辑回归和比较
+WHY: 不同电脑、不同版本的 sklearn，最后一两位小数可能不一样，步骤对就有分。
+
+@@ reg-01 | mc | ml-regress | 1
+T: 分类还是回归
+哪一个要用**回归**？
+A. 猜一封邮件是不是垃圾邮件
+B. 猜客户会不会还款
+*C. 猜一部二手手机能卖多少钱
+D. 猜照片里是猫还是狗
+WHY: 价钱是一个数，用回归。其余都是猜类别。
+
+@@ reg-02 | mc | ml-regress | 2
+T: 系数怎么解释
+模型：Rent = … − 90 × BuildingAge …。正确的说法是？
+A. 楼龄每多一年，月租变成 90 元
+*B. 其他条件一样，楼龄每多一年，预测的月租少 90 元
+C. 90% 的租金由楼龄决定
+D. 楼龄越大，月租越高
+WHY: 系数是“其他不变，这一项加 1，结果变多少”。负号表示减少。
+
+@@ reg-03 | code | ml-regress | 3 | 10
+T: 猜租金
+Use `flat_rent.csv` to predict `Rent`. Drop `FlatID`, one-hot encode `District` with `drop_first=True`, use 30% as test data with `random_state=8`, fit a linear regression and print MSE, RMSE (2 decimals) and R² (4 decimals). Then predict the rent of a 500 sq ft flat on floor 10, 5 years old, in Kowloon (rounded to a whole number).
+ZH: 猜月租。删编号，地区独热编码并去掉第一类；30% 测试，random_state=8；线性回归，打印 MSE、RMSE（2 位）、R²（4 位）。再猜：500 平方英尺、10 楼、5 年楼龄、九龙的月租（取整数）。
+H1: 新房子也要有一样的栏、一样的次序：`pd.DataFrame([{...}])[X.columns]`。
+ANS: ```python
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+df = pd.read_csv("../data/flat_rent.csv").drop(columns=["FlatID"])
+df = pd.get_dummies(df, columns=["District"], drop_first=True, dtype=int)
+X, y = df.drop(columns=["Rent"]), df["Rent"]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=8)
+reg = LinearRegression()
+reg.fit(X_train, y_train)
+reg_pred = reg.predict(X_test)
+mse = mean_squared_error(y_test, reg_pred)
+print(f"MSE:  {mse:.2f}")
+print(f"RMSE: {mse ** 0.5:.2f}")
+print(f"R2:   {r2_score(y_test, reg_pred):.4f}")
+new = pd.DataFrame([{"SizeSqft": 500, "Floor": 10, "BuildingAge": 5, "District_Kowloon": 1, "District_New Territories": 0}])[X.columns]
+print(f"Predicted rent: {reg.predict(new)[0]:.0f}")
+```
+PTS:
+2 | 删编号、独热编码
+2 | X、y 和拆分
+2 | fit 和 predict
+2 | MSE、RMSE、R²
+2 | 新房子的栏一样，预测出来

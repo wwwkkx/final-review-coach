@@ -1,0 +1,83 @@
+@@ m1-1 | draw | activity | 3 | 20
+T: Q1 两张活动图
+EN: Draw an activity diagram with swimlanes for each of the following use cases: (a) **Register member**; (b) **Enroll in classes**. (20 marks)
+ZH: 为下面两个用例各画一张带泳道的活动图：(a) 登记会员；(b) 报名上课。
+H1: 两张图都用两格：Receptionist、System。(b) 有 for each，也有 if … otherwise …。
+ANS: (a)
+
+![Register member](img/m1-ad1.svg)
+
+(b)
+
+![Enroll in classes](img/m1-ad2.svg)
+
+多画一格 Member 不扣分；循环用菱形绕回也给分。
+PTS:
+5 | 参与者：两张图都有前台和系统两格，动作放对
+4 | (a) 输入 → 检查电话 → 两种情况 → 建会员 + 打印卡
+6 | (b) 扫卡 → 显示 → 每一节：输入、显示四项、判断、记报名、名额减一
+5 | 写法：起点终点、菱形和条件、同步条、两条路都接到 End for each
+
+@@ m1-2 | draw | class-assoc | 3 | 25
+T: Q2 领域类图
+EN: Draw a domain class diagram for the KitchenLab system. Show attributes, associations and multiplicities. (25 marks)
+ZH: 为 KitchenLab 系统画领域类图，写出属性、关联和多重性。
+H1: Course 和 ClassSession 是两个类：一门课，开很多节。报名的日期和状态放哪里？
+ANS: ![参考答案](img/m1-cd.svg)
+
+Enrollment 画成普通类也对；ClassSession 看过去的会员端写 0..12 也对；Payment 那头写 0..1 也对。
+PTS:
+5 | 类：Member、ClassSession、Course、Chef、Enrollment、Payment；没有把 Receptionist、Manager、会员卡、报表、cuisineType 画成类
+5 | 属性齐全、放对地方（enrollDate、status 在 Enrollment）
+2 | Member — ClassSession：0..* 和 0..*
+2 | ClassSession 0..* — 1 Course
+2 | ClassSession 0..* — 1 Chef
+2 | Enrollment 1..* — 1 Payment
+2 | Enrollment 作关联类，或作普通类连两边
+5 | 写法：类名单数大写开头、属性小写开头、每条线两头都有多重性
+
+@@ m1-3 | draw | first-cut | 3 | 30
+T: Q3 first-cut DCD
+EN: Draw a first-cut design class diagram for the use case **Enroll in classes**. (30 marks)
+ZH: 为“报名上课”画 first-cut DCD。
+H1: 前台输入两个编号：memberID、sessionID。
+ANS: ![参考答案](img/m1-fc.svg)
+
+Enrollment → ClassSession 多画一条也可以。
+PTS:
+5 | 类：Member、ClassSession、Enrollment、Course；没有 Payment、Chef
+5 | 属性照抄，- 和类型
+5 | 控制器：«controller» EnrollHandler
+5 | 控制器 → Member、控制器 → ClassSession（两个起点）
+5 | Member → Enrollment、ClassSession → Course
+5 | 写法：三格、箭头清楚、没有写多重性
+
+@@ m1-4 | draw | design-ssd | 3 | 25
+T: Q4 design SSD
+EN: Draw a design SSD for the use case **Enroll in classes**. Include the view layer and the data access layer. (25 marks)
+ZH: 为“报名上课”画 design SSD，包括视图层和数据访问层。
+H1: 先自己推出分析 SSD，当外层：
+
+![分析 SSD](img/m1-ssd.svg)
+H2: Loop 里：控制器建 aS → get → aS 建 aC 拿课名 → 资料一层层回前台 → 才画 Alt。[else]：aM 建 aE → insert；aS reduceSeat() → update。
+ANS: ![参考答案](img/m1-ds.svg)
+PTS:
+5 | 外层：verifyMember、enrollSession 和返回；Loop 只圈第二段
+5 | 对象齐全：页面、控制器、四个对象、四个 DA
+3 | 控制器建 aM、aS；aS 建 aC；资料回到前台
+2 | 先 get，再 Alt [seatsLeft = 0]
+3 | [else]：控制器 → aM addEnrollment，aM 建 aE，insertEnrollment
+2 | reduceSeat() + updateSession(aS)
+5 | 写法：:=、实线虚线、方框位置、框的条件
+
+@@ m1-5 | draw | complete-dcd | 2 | 10
+T: 加做题（不计入 100 分）complete DCD
+EN: Based on your design SSD, draw the complete DCD for **Enroll in classes**. (bonus, 10 marks)
+ZH: 按你自己的 design SSD，画出“报名上课”的 complete DCD。
+ANS: ![参考答案](img/m1-cdc.svg)
+
+以你自己的 Q4 为准：箭头尖指到谁，就是谁的方法。
+PTS:
+3 | 控制器的两个方法
+5 | 每个领域类的方法和自己的 Q4 对得上
+2 | 没有写 DA、页面、返回；类和属性原样

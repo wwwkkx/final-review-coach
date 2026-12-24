@@ -1,0 +1,450 @@
+@@ bas-01 | mc | basics | 1
+T: 至少还是超过
+“A customer who spends **at least** 200 gets a gift.” 条件怎么写？
+A. `spend > 200`
+*B. `spend >= 200`
+C. `spend = 200`
+D. `spend == 200`
+WHY: at least 200 包括正好 200。`=` 是存值，放在 if 里会报错。
+
+@@ bas-02 | mc | basics | 1
+T: 保留两位小数
+`x = 3.14159`，要打印 `3.14`。哪一个对？
+A. `print(f"{x:2f}")`
+B. `print("{x:.2f}")`
+*C. `print(f"{x:.2f}")`
+D. `print(f"{x.2f}")`
+WHY: A 少了点，会打印 3.141590；B 前面没有 f，会原样打印大括号；D 少了冒号，会报错。
+
+@@ bas-03 | code | basics | 1 | 4
+T: 水电费
+A flat uses `units = 135`. The first 100 units cost $1.2 each; the rest cost $1.8 each. Compute the bill and print it with 2 decimals and a thousand separator, exactly as in the expected output.
+ZH: 一户用了 135 度。前 100 度每度 1.2 元，超过的每度 1.8 元。算出电费，保留 2 位小数并加千位逗号，照期望输出打印。
+H1: 用 `if units > 100:` 分两段算。
+ANS: ```python
+units = 135
+if units > 100:
+    bill = 100 * 1.2 + (units - 100) * 1.8
+else:
+    bill = units * 1.2
+print(f"Units: {units}")
+print(f"Bill: ${bill:,.2f}")
+```
+PTS:
+2 | 两段各自算对
+1 | 用 if / else，100 度以内也算得对
+1 | 打印格式一样
+
+@@ lst-01 | mc | list-dict | 1
+T: 切片包不包含右边
+`a = [10, 20, 30, 40, 50]`，`a[1:4]` 是？
+A. `[10, 20, 30, 40]`
+B. `[20, 30, 40, 50]`
+*C. `[20, 30, 40]`
+D. `[10, 20, 30]`
+WHY: 从位置 1（第二个）开始，到位置 4 之前。个数 = 4 − 1 = 3。
+
+@@ lst-02 | code | list-dict | 1 | 4
+T: 数及格人数
+`scores = [55, 78, 60, 91, 42, 60]`. Use a loop to count how many scores are 60 or above, then print the count and the pass rate with 1 decimal percent.
+ZH: 用循环数出 60 分或以上的人数，打印人数和及格率（百分比，1 位小数）。
+H1: 计数器：先 `count = 0`，合条件就 `count += 1`。百分比用 `:.1%`。
+ANS: ```python
+scores = [55, 78, 60, 91, 42, 60]
+count = 0
+for s in scores:
+    if s >= 60:
+        count += 1
+print(f"Passed: {count}")
+print(f"Pass rate: {count / len(scores):.1%}")
+```
+PTS:
+2 | 循环和计数器，60 算及格
+1 | 除以总人数
+1 | 格式
+
+@@ lst-03 | code | list-dict | 2 | 5
+T: 哪种饮料卖得最多
+Given `orders = ["Latte", "Tea", "Latte", "Mocha", "Tea", "Latte"]`, build a dictionary that counts each drink, print each drink with its count, and print the best seller.
+ZH: 用字典数出每种饮料的份数，逐个打印，再打印卖得最多的。
+H1: `count[o] = count.get(o, 0) + 1`；最大用 `max(count, key=count.get)`。
+ANS: ```python
+orders = ["Latte", "Tea", "Latte", "Mocha", "Tea", "Latte"]
+count = {}
+for o in orders:
+    count[o] = count.get(o, 0) + 1
+for k, v in count.items():
+    print(f"{k}: {v}")
+print("Best seller:", max(count, key=count.get))
+```
+PTS:
+2 | 字典计数
+1 | items() 逐个打印
+2 | 按值找出最大的名字
+
+@@ lst-04 | code | list-dict | 2 | 5
+T: 谁超过平均
+`names = ["Ada", "Bob", "Cid", "Dee"]`, `hours = [6.5, 8.0, 5.0, 7.5]`. Print the average (2 decimals), then a list of the names whose hours are above the average.
+ZH: 打印平均时数（2 位小数），再打印时数**高于**平均的名字，放在一个列表里。
+H1: 两个列表一起走用 `zip`；平均先在循环外算好。
+ANS: ```python
+names = ["Ada", "Bob", "Cid", "Dee"]
+hours = [6.5, 8.0, 5.0, 7.5]
+avg = sum(hours) / len(hours)
+above = [n for n, h in zip(names, hours) if h > avg]
+print(f"Average: {avg:.2f}")
+print(above)
+```
+PTS:
+2 | 平均
+2 | zip 或用位置，把名字和时数对上
+1 | 高于用 >
+
+@@ fun-01 | mc | functions | 1
+T: 为什么是 None
+```
+def add(a, b):
+    print(a + b)
+x = add(2, 3)
+print(x)
+```
+第二次打印的是什么？
+A. 5
+*B. None
+C. 报错
+D. 什么都没有
+WHY: 函数里只有 print，没有 return。5 显示在屏幕上了，但没有交给 x。
+
+@@ fun-02 | code | functions | 2 | 6
+T: 返回三个值
+Write a function `analyse(nums)` that returns the smallest value, the largest value and the average. Call it with `[12, 5, 9, 20]` and print the three results on separate lines (average with 1 decimal).
+ZH: 写函数 `analyse(nums)`，返回最小、最大、平均。用 `[12, 5, 9, 20]` 调用，分三行打印（平均 1 位小数）。
+H1: `return a, b, c`，外面用三个名字接：`low, high, avg = analyse(…)`。
+ANS: ```python
+def analyse(nums):
+    return min(nums), max(nums), sum(nums) / len(nums)
+
+low, high, avg = analyse([12, 5, 9, 20])
+print("Lowest:", low)
+print("Highest:", high)
+print(f"Average: {avg:.1f}")
+```
+PTS:
+2 | 函数写法和 return
+2 | 三个值都对
+2 | 外面拆开并按格式打印
+
+@@ fun-03 | code | functions | 2 | 6
+T: map、filter、sorted 各一次
+`prices = [120, 45, 300, 80]`. Using lambda: (1) print a list with 10% off each price; (2) print the prices of 100 or above; (3) given `shops = [("A", 3.9), ("B", 4.6), ("C", 4.2)]`, print the shops sorted by rating, high to low.
+ZH: 用 lambda：(1) 每个价格打九折；(2) 留下 100 或以上的；(3) 商店按评分从高到低排。
+H1: map 每个都变，filter 留下对的，sorted 用 key。前两个外面要包 `list()`。
+ANS: ```python
+prices = [120, 45, 300, 80]
+print(list(map(lambda p: p * 0.9, prices)))
+print(list(filter(lambda p: p >= 100, prices)))
+shops = [("A", 3.9), ("B", 4.6), ("C", 4.2)]
+print(sorted(shops, key=lambda s: s[1], reverse=True))
+```
+PTS:
+2 | map
+2 | filter
+2 | sorted，按第 2 项，从高到低
+
+@@ oop-01 | mc | oop | 1
+T: self 是什么
+```
+class Dog:
+    def __init__(self, name):
+        self.name = name
+d = Dog("Momo")
+```
+`self` 指的是？
+A. 类 Dog
+*B. 正在被新建或被叫到的那个对象，这里就是 d
+C. 参数 name
+D. 上一个对象
+WHY: 每新建一个对象，self 就是那一个。`self.name = name` 把名字存在 d 身上。
+
+@@ oop-02 | mc | oop | 1
+T: 打印出一串地址
+`print(r1)` 打印出 `<__main__.Review object at 0x…>`。最可能漏了什么？
+A. `__init__`
+B. `self`
+*C. `__str__`，或者把它的名字写成了 `_str_`
+D. `import`
+WHY: 没有 `__str__`，Python 不知道该怎么显示这个对象。前后各两条下划线，还要用 return。
+
+@@ oop-03 | code | oop | 1 | 6
+T: 一个类：存钱罐
+Write a class `PiggyBank` with an owner's name and a balance that starts at 0. Methods: `deposit(amount)` adds money; `withdraw(amount)` prints `Not enough money` if the balance is too low, otherwise subtracts it; `__str__` returns a string as in the expected output. Test it: owner Kiki, deposit 200, withdraw 50, withdraw 500, then print the object.
+ZH: 写类 `PiggyBank`：主人名字、余额从 0 开始。`deposit` 存钱；`withdraw` 钱不够就打印 Not enough money，够就扣；`__str__` 照期望输出。测试：Kiki，存 200、取 50、取 500，再打印对象。
+H1: 余额不用从外面给，在 `__init__` 里写 `self.balance = 0`。
+ANS: ```python
+class PiggyBank:
+    def __init__(self, owner):
+        self.owner = owner
+        self.balance = 0
+
+    def deposit(self, amount):
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            print("Not enough money")
+        else:
+            self.balance -= amount
+
+    def __str__(self):
+        return f"{self.owner} has ${self.balance}"
+
+
+p = PiggyBank("Kiki")
+p.deposit(200)
+p.withdraw(50)
+p.withdraw(500)
+print(p)
+```
+PTS:
+2 | __init__：名字和余额 0
+1 | deposit
+2 | withdraw 有判断
+1 | __str__ 用 return
+
+@@ oop-04 | code | oop | 2 | 12
+T: 两个类：餐厅和评价
+Create two classes.
+
+- `DinerReview`: attributes `diner`, `score` (1–10) and `comment`. `__str__` returns text like `[9/10] Ivy says: Lovely view`.
+- `Restaurant`: attribute `name` and an empty list of reviews. `add_review(review)` adds a DinerReview object. `evaluate()` returns a tuple: the average score, and whether the restaurant is recommended. It is recommended when the average is **greater than 7.5** and **at least 2** reviews have a score of 9 or above. Return `(0, False)` when there is no review.
+
+Create a restaurant `Sea Breeze` with the reviews: Ivy 9 "Lovely view"; Jon 6 "Slow service"; Kay 10 "Best fish in town"; Leo 7 "Fair price". Print the average (2 decimals), the recommendation, and every review.
+ZH: 写两个类。`DinerReview` 有食客、分数、留言，`__str__` 照样子返回。`Restaurant` 有名字和空的评价列表；`add_review` 加入一个评价对象；`evaluate()` 返回元组：平均分、是否推荐。推荐的条件：平均**高于 7.5**，而且 9 分或以上的评价**至少 2 条**。没有评价时返回 (0, False)。建一家 Sea Breeze，加四条评价，打印平均分（2 位小数）、是否推荐、每一条评价。
+H1: 总分用循环加 `r.score`；9 分以上另外用一个计数器。最后 `return avg, avg > 7.5 and good >= 2`。
+H2: `class DinerReview:` → `__init__(self, diner, score, comment)` → `__str__`；`class Restaurant:` → `__init__(self, name)` 里有 `self.reviews = []` → `add_review` → `evaluate`
+ANS: ```python
+class DinerReview:
+    def __init__(self, diner, score, comment):
+        self.diner = diner
+        self.score = score
+        self.comment = comment
+
+    def __str__(self):
+        return f"[{self.score}/10] {self.diner} says: {self.comment}"
+
+
+class Restaurant:
+    def __init__(self, name):
+        self.name = name
+        self.reviews = []
+
+    def add_review(self, review):
+        self.reviews.append(review)
+
+    def evaluate(self):
+        if len(self.reviews) == 0:
+            return 0, False
+        total, good = 0, 0
+        for r in self.reviews:
+            total += r.score
+            if r.score >= 9:
+                good += 1
+        avg = total / len(self.reviews)
+        return avg, avg > 7.5 and good >= 2
+
+
+shop = Restaurant("Sea Breeze")
+shop.add_review(DinerReview("Ivy", 9, "Lovely view"))
+shop.add_review(DinerReview("Jon", 6, "Slow service"))
+shop.add_review(DinerReview("Kay", 10, "Best fish in town"))
+shop.add_review(DinerReview("Leo", 7, "Fair price"))
+avg, ok = shop.evaluate()
+print(f"Average score: {avg:.2f}")
+print(f"Recommended: {ok}")
+for r in shop.reviews:
+    print(r)
+```
+PTS:
+3 | DinerReview：__init__ 三个属性、__str__ 用 return
+2 | Restaurant：__init__ 里有空列表，add_review 装对象
+3 | evaluate：平均、计数、没有评价的情况
+2 | 条件：> 7.5 和 >= 2，返回元组
+2 | 建对象、拆开元组、按格式打印
+
+@@ oop-05 | code | oop | 2 | 6
+T: 继承
+Given the class `Ticket` below, write a subclass `VipTicket` that also stores `lounge` (a lounge name). Its `price_after_discount()` gives 20% off, and `__str__` adds the lounge name.
+```
+class Ticket:
+    def __init__(self, show, price):
+        self.show = show
+        self.price = price
+    def price_after_discount(self):
+        return self.price
+    def __str__(self):
+        return f"{self.show} ${self.price_after_discount():.0f}"
+```
+Print `Ticket("Cats", 500)` and `VipTicket("Cats", 500, "Gold Room")`.
+ZH: 写子类 `VipTicket`，多存一个休息室名字；打八折；`__str__` 后面加上休息室。打印两张票。
+H1: 子类的 `__init__` 第一行写 `super().__init__(show, price)`。
+ANS: ```python
+class Ticket:
+    def __init__(self, show, price):
+        self.show = show
+        self.price = price
+
+    def price_after_discount(self):
+        return self.price
+
+    def __str__(self):
+        return f"{self.show} ${self.price_after_discount():.0f}"
+
+
+class VipTicket(Ticket):
+    def __init__(self, show, price, lounge):
+        super().__init__(show, price)
+        self.lounge = lounge
+
+    def price_after_discount(self):
+        return self.price * 0.8
+
+    def __str__(self):
+        return super().__str__() + f", lounge: {self.lounge}"
+
+
+print(Ticket("Cats", 500))
+print(VipTicket("Cats", 500, "Gold Room"))
+```
+PTS:
+2 | class VipTicket(Ticket) 和 super().__init__
+2 | 重写折扣
+2 | __str__ 加休息室
+
+@@ np1-01 | mc | numpy-basic | 1
+T: axis 选哪个
+`data` 有 5 行（5 个学生）、3 列（3 次小测）。要**每次小测**的平均，得到 3 个数。写？
+*A. `data.mean(axis=0)`
+B. `data.mean(axis=1)`
+C. `data.mean()`
+D. `data[0].mean()`
+WHY: 往下压，每一列剩一个数 → axis=0，得到 3 个。axis=1 得到 5 个（每个学生）。
+
+@@ np1-02 | mc | numpy-basic | 1
+T: 取第二列
+`a` 是 4 行 3 列的数组。第二**列**整列怎么写？
+A. `a[1]`
+B. `a[2]`
+C. `a[1, :]`
+*D. `a[:, 1]`
+WHY: 逗号前是行、后是列。冒号 = 所有行；1 = 第二列。A 和 C 是第二行。
+
+@@ np1-03 | code | numpy-basic | 2 | 8
+T: 六个人七天的步数
+Rows are 6 people, columns are 7 days (thousand steps).
+```
+steps = np.array([[6, 7, 5, 8, 9, 12, 10],
+                  [4, 6, 6, 7, 5, 9, 11],
+                  [8, 8, 7, 9, 8, 14, 12],
+                  [3, 5, 4, 6, 4, 8, 7],
+                  [7, 9, 8, 6, 10, 11, 13],
+                  [5, 4, 6, 6, 6, 12, 13]])
+```
+(a) Print the average of each day, rounded to 1 decimal. (b) Print **all** days with the highest average (Day 1 to Day 7). (c) Print how many people reached 10 or more on Day 6. (d) For each person, print the day with the most steps.
+ZH: 6 行是人，7 列是天（千步）。(a) 每天的平均，1 位小数；(b) 平均最高的**所有**天；(c) 第 6 天达到 10 的人数；(d) 每个人步数最多的是第几天。
+H1: (a) axis=0；(b) `np.where(avg == avg.max())[0]`；(c) 条件加 `.sum()`；(d) `argmax(axis=1) + 1`。
+ANS: ```python
+import numpy as np
+steps = np.array([[6, 7, 5, 8, 9, 12, 10],
+                  [4, 6, 6, 7, 5, 9, 11],
+                  [8, 8, 7, 9, 8, 14, 12],
+                  [3, 5, 4, 6, 4, 8, 7],
+                  [7, 9, 8, 6, 10, 11, 13],
+                  [5, 4, 6, 6, 6, 12, 13]])
+avg = steps.mean(axis=0)
+print("Average per day:", avg.round(1))
+for i in np.where(avg == avg.max())[0]:
+    print(f"Highest: Day {i + 1} ({avg[i]:.1f})")
+print("10 or more on Day 6:", (steps[:, 5] >= 10).sum())
+print("Best day of each person:", steps.argmax(axis=1) + 1)
+```
+PTS:
+2 | (a) axis=0
+2 | (b) 会处理并列，位置加 1
+2 | (c) 第 6 天是第 5 列
+2 | (d) axis=1，加 1
+
+@@ np1-04 | code | numpy-basic | 2 | 5
+T: 评分出现几次
+`stars = np.array([5, 4, 4, 3, 5, 5, 2, 4, 5, 1])`. Print each star with its count using `np.unique`, then an array with "good" for 4 or above and "poor" otherwise.
+ZH: 用 `np.unique` 打印每种星数出现几次；再把 4 星或以上变成 good，其余 poor。
+H1: `return_counts=True`；二选一用三个位置的 `np.where`。
+ANS: ```python
+import numpy as np
+stars = np.array([5, 4, 4, 3, 5, 5, 2, 4, 5, 1])
+values, counts = np.unique(stars, return_counts=True)
+for v, c in zip(values, counts):
+    print(f"{v} stars: {c}")
+print(np.where(stars >= 4, "good", "poor"))
+```
+PTS:
+3 | unique 得到两个数组并配对打印
+2 | np.where 三个位置
+
+@@ np2-01 | mc | numpy-file | 1
+T: 第一列是城市名
+文件每行是“城市名, 12 个数字”，第一行是标题。只读数字，写哪一个？
+A. `np.loadtxt(f, delimiter=",")`
+B. `np.loadtxt(f, delimiter=",", skiprows=1)`
+C. `np.loadtxt(f, delimiter=",", skiprows=1, usecols=range(0, 12))`
+*D. `np.loadtxt(f, delimiter=",", skiprows=1, usecols=range(1, 13))`
+WHY: 第 0 列是文字，要跳过；数字在第 1 到第 12 列，range 右边不含，所以写 13。
+
+@@ np2-02 | code | numpy-file | 2 | 10
+T: 商场人流
+File `mall_visitors.txt` holds the visitors (thousand) of 6 malls in 12 months. (a) Load the names and the data; print the shape. (b) Print the malls whose visitors are **at least 250** in both July and August. (c) Print each mall that has more **total** visitors in the second half of the year than in the first half. (d) Print the yearly average of each mall (1 decimal) with a level: Large (300 or above), Medium (150 to below 300), Small (below 150).
+ZH: 文件里是 6 个商场 12 个月的人流（千人）。(a) 读进来，打印形状；(b) 七、八月都**达到 250** 的商场；(c) 下半年**总数**多于上半年的商场；(d) 每个商场的年平均（1 位小数）和级别：300 或以上 Large，150 到不足 300 Medium，不足 150 Small。
+H1: 七、八月是第 6、7 列：`data[:, 6:8]`；都达到用 `.all(axis=1)`；拿 True/False 去挑 `names[…]`。
+ANS: ```python
+import numpy as np
+path = "../data/mall_visitors.txt"
+names = np.loadtxt(path, delimiter=",", skiprows=1, usecols=0, dtype=str)
+data = np.loadtxt(path, delimiter=",", skiprows=1, usecols=range(1, 13))
+print(data.shape)
+print("Busy in Jul and Aug:", *names[(data[:, 6:8] >= 250).all(axis=1)])
+for n, row in zip(names, data):
+    if row[6:].sum() > row[:6].sum():
+        print(n, "has more visitors in the second half")
+for n, a in zip(names, data.mean(axis=1)):
+    if a >= 300:
+        level = "Large"
+    elif a >= 150:
+        level = "Medium"
+    else:
+        level = "Small"
+    print(f"{n}: {a:.1f} {level}")
+```
+PTS:
+2 | 两次 loadtxt，参数对
+3 | 列位置对，两个月都达到
+2 | 两半的总数比较
+3 | 年平均和 if / elif / else 边界
+
+@@ exm-01 | sort | exam-skill | 1
+T: 报错先猜原因
+CATS: 前面的格子没跑; 列名打错; 挑行用了 and; 还有缺失值; 忘了括号
+ITEMS:
+NameError: name 'X_train' is not defined => 前面的格子没跑
+KeyError: 'Amout' => 列名打错
+The truth value of a Series is ambiguous => 挑行用了 and
+ValueError: Input X contains NaN => 还有缺失值
+打印出 <bound method Shop.average of …> => 忘了括号
+WHY: 先看报错的最后一行，再对照。别一行一行从头改。
+
+@@ exm-02 | mc | exam-skill | 1
+T: 交卷前最该做的一件事
+剩 8 分钟，所有题都写完了，每一格都单独跑过。先做什么？
+A. 把代码改得更短
+*B. Restart Kernel and Run All Cells，看从头到尾能不能跑通
+C. 换更漂亮的图表颜色
+D. 把注释翻译成英文
+WHY: 平时格子会来回跑，删掉的变量还留在内存里。重新从头跑一遍，才知道别人打开时能不能用。

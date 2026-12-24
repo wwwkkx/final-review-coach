@@ -1,0 +1,191 @@
+{
+ "code": "IS5411",
+ "name": "系统分析与设计",
+ "en": "Systems Analysis and Design",
+ "intro": "从一段案例文字出发，一张接一张画出七种 UML 图。每张图只多一条新规则，画完最后一张，前面的都用上了。",
+ "exam": "2 小时闭卷，给一个案例，四到五题全部手画 UML：活动图、领域类图、first-cut DCD、design SSD、complete DCD",
+ "topics": [
+  "exam-map",
+  "use-case",
+  "activity",
+  "class-attr",
+  "class-assoc",
+  "ssd",
+  "layers",
+  "first-cut",
+  "design-ssd",
+  "complete-dcd"
+ ],
+ "sections": [
+  [
+   "一、用例和活动图",
+   [
+    "exam-map",
+    "use-case",
+    "activity"
+   ]
+  ],
+  [
+   "二、领域类图",
+   [
+    "class-attr",
+    "class-assoc"
+   ]
+  ],
+  [
+   "三、分析 SSD 和三层",
+   [
+    "ssd",
+    "layers"
+   ]
+  ],
+  [
+   "四、用例实现",
+   [
+    "first-cut",
+    "design-ssd",
+    "complete-dcd"
+   ]
+  ]
+ ],
+ "days": [
+  {
+   "title": "一条链 + 用例图 + 活动图",
+   "min": 150,
+   "lessons": [
+    "01-use-case",
+    "02-activity"
+   ],
+   "topics": [
+    "exam-map",
+    "use-case",
+    "activity"
+   ],
+   "memo": [
+    "m-act"
+   ]
+  },
+  {
+   "title": "领域类图：类、属性、多重性",
+   "min": 160,
+   "lessons": [
+    "03-domain-class"
+   ],
+   "topics": [
+    "class-attr",
+    "class-assoc"
+   ],
+   "memo": [
+    "m-class",
+    "m-act"
+   ]
+  },
+  {
+   "title": "分析 SSD + 三层架构",
+   "min": 130,
+   "lessons": [
+    "04-ssd",
+    "05-layers"
+   ],
+   "topics": [
+    "ssd",
+    "layers"
+   ],
+   "memo": [
+    "m-ssd",
+    "m-class"
+   ]
+  },
+  {
+   "title": "First-cut DCD：导航箭头专项",
+   "min": 140,
+   "lessons": [
+    "06-first-cut"
+   ],
+   "topics": [
+    "first-cut"
+   ],
+   "memo": [
+    "m-fc",
+    "m-ssd"
+   ]
+  },
+  {
+   "title": "Design SSD：最重的一天",
+   "min": 190,
+   "lessons": [
+    "07-design-ssd"
+   ],
+   "topics": [
+    "design-ssd"
+   ],
+   "memo": [
+    "m-ds",
+    "m-fc"
+   ]
+  },
+  {
+   "title": "Complete DCD + 考场步骤",
+   "min": 120,
+   "lessons": [
+    "08-complete-dcd",
+    "09-exam-steps"
+   ],
+   "topics": [
+    "complete-dcd"
+   ],
+   "memo": [
+    "m-cdc",
+    "m-ds"
+   ]
+  },
+  {
+   "title": "模考 1 + 对照得分点自己批",
+   "min": 200,
+   "mock": "mock-1",
+   "memo": [
+    "m-act",
+    "m-class",
+    "m-ssd",
+    "m-fc",
+    "m-ds",
+    "m-cdc"
+   ]
+  },
+  {
+   "title": "只补错题：重画丢分最多的那张",
+   "min": 120,
+   "memo": [
+    "m-act",
+    "m-class",
+    "m-ssd",
+    "m-fc",
+    "m-ds",
+    "m-cdc"
+   ]
+  },
+  {
+   "title": "模考 2",
+   "min": 180,
+   "mock": "mock-2"
+  }
+ ],
+ "mocks": {
+  "mock-1": {
+   "title": "模考 1：KitchenLab 烹饪学校",
+   "minutes": 120,
+   "rules": "闭卷，全部画在纸上，可以用铅笔和尺子。四题 100 分，加做题不计分。案例是编的。",
+   "intro": "先读四道题，再读案例。建议时间：Q1 22 分钟、Q2 22 分钟、Q3 18 分钟、Q4 40 分钟，剩下检查。",
+   "case": "**KitchenLab** is a cooking school that runs small hands-on classes. The owner wants a new system to replace the paper forms at the front desk.\n\nTo join KitchenLab, a person registers as a member at the front desk. The receptionist enters the person's name, phone number, e-mail address and date of birth. If the phone number is already registered, the system shows the existing member ID and records nothing. Otherwise, the system gives the new member a member ID and prints a membership card.\n\nKitchenLab offers many courses, such as *Dim Sum Basics* or *French Pastry*. Each course has a course code, a title, a cuisine type, a level (beginner, intermediate or advanced) and a fee. The manager schedules each course to run many times; each run is called a class session. A session has a session ID, a date, a start time, a kitchen room and the number of seats left (at most 12 people can join a session). A newly added course may not have any sessions yet. Every session is taught by one chef. The system keeps each chef's ID, name and specialty, and a chef can teach many sessions.\n\nMembers enroll in classes at the front desk. The receptionist scans the membership card, and the system displays the member's name and phone number. Then, for each session the member wants to join, the receptionist enters the session ID. The system displays the course title, the date, the start time and the number of seats left. If the session is full, the system shows a \"session full\" message and the receptionist goes on with the next session. Otherwise, the system records an enrollment of the member in that session, with today's date and the status \"booked\", and reduces the number of seats left by one. A member may enroll in many sessions, and a session has many members.\n\nAfter enrolling, the member pays for the new enrollments in one payment. The system records the payment number, the payment date, the total amount and the method. One payment can cover several enrollments, and each enrollment is paid by one payment.\n\nOn the day of a class, the chef checks in the members by scanning their cards, and the system marks the enrollment as \"attended\". At the end of each month, the manager prints a report of the income of each course.\n\n![Figure 1](img/m1-uc.svg)",
+   "case_zh": "KitchenLab 是一家开小班实操课的烹饪学校，老板想用新系统取代前台的纸质表格。\n\n想参加的人先在前台登记成会员。前台输入姓名、电话、电邮、出生日期。电话已经登记过，系统显示原来的会员编号，什么都不记；否则给新会员一个编号，打印会员卡。\n\n学校开很多门课，每门课有课程代码、课名、菜系、级别、学费。经理把每门课排开很多次，每一次叫一节课（class session），有节次编号、日期、开始时间、厨房房间、剩余名额（每节最多 12 人）。新加的课可能还没排。每节课由一位厨师教，系统记厨师的编号、姓名、专长，一位厨师教很多节。\n\n会员在前台报名。前台扫会员卡，系统显示姓名和电话。会员想上的每一节，前台输入节次编号，系统显示课名、日期、开始时间、剩余名额。已满就显示“已满”，接着下一节；否则记一条报名（今天的日期、状态 booked），名额减一。一位会员可以报很多节，一节有很多会员。\n\n报完名，会员用一次付款付清新的报名，系统记付款编号、日期、总额、方式。一次付款可以付几个报名，每个报名由一次付款付。\n\n上课当天厨师扫卡签到，系统把报名标为 attended。每月底经理打印每门课的收入报表。"
+  },
+  "mock-2": {
+   "title": "模考 2：PawHome 动物收容所",
+   "minutes": 120,
+   "rules": "闭卷，全部画在纸上，可以用铅笔和尺子。五题 100 分。案例是编的。",
+   "intro": "建议时间：Q1 25 分钟、Q2 20 分钟、Q3 15 分钟、Q4 40 分钟、Q5 15 分钟，剩 5 分钟查 design SSD 那 6 句。",
+   "case": "**PawHome** is an animal shelter that finds new homes for abandoned cats and dogs. The manager wants a new system to replace the paper records at the counter.\n\nA person who wants to adopt a pet must first register as an adopter at the counter. The staff enters the person's name, phone number, e-mail address, home address, date of birth and home type (flat, village house or house with a garden). An adopter must be at least 18 years old. If the person is under 18, the system shows a message and nothing is recorded. Otherwise, the system gives the new adopter an adopter ID and prints an adopter card.\n\nWhen a pet arrives, the staff adds it to the system. Each pet has a pet ID, a name, a species (cat or dog), a breed, an estimated age, a gender, an adoption fee and a status (available, reserved or adopted). Each pet is kept in one kennel. A kennel has a kennel number, a size and a building; a kennel can hold up to three pets and may be empty.\n\nThe shelter works with several vets. The system keeps each vet's ID, name and clinic phone number. When a vet gives a pet a vaccine, the vet records a vaccination with the vaccine name and the date. A pet may receive many vaccinations; each vaccination is given to one pet by one vet, and a vet gives many vaccinations.\n\nRegistered adopters adopt pets at the counter. The staff scans the adopter card, and the system displays the adopter's name and phone number. Then, for each pet the adopter wants to take home, the staff enters the pet ID. The system displays the pet's name, species, adoption fee and the date of its last vaccination. If the pet's status is not \"available\", the system shows a \"not available\" message and the staff goes on with the next pet. Otherwise, the system records a new adoption with an adoption number, today's date and the fee, shows the adoption number, and changes the pet's status to \"adopted\". An adopter may adopt many pets over time, each adoption is for one pet, and a pet can be adopted only once.\n\nAt the end of each month, the manager prints a report of the number of cats and dogs adopted in that month.\n\n![Figure 1](img/m2-uc.svg)",
+   "case_zh": "PawHome 是一家动物收容所，帮被遗弃的猫狗找新家。经理想用新系统取代柜台的纸质记录。\n\n想领养的人先在柜台登记。职员输入姓名、电话、电邮、住址、出生日期、住所类型。领养人必须年满 18 岁。未满 18 岁，系统显示提示，什么都不记；否则给一个领养人编号，打印领养人卡。\n\n宠物送来时，职员把它加进系统：编号、名字、物种（猫或狗）、品种、估计年龄、性别、领养费、状态（可领养、已预留、已领养）。每只宠物住一个笼舍。笼舍有编号、大小、楼栋，最多住三只，也可以空着。\n\n收容所和几位兽医合作，系统记兽医的编号、姓名、诊所电话。打针时，兽医记疫苗名称和日期。一只宠物可以打很多针，每条记录是一位兽医给一只宠物打的，一位兽医打很多针。\n\n登记过的领养人在柜台领养。职员扫领养人卡，系统显示姓名和电话。想带走的每一只，职员输入宠物编号，系统显示名字、物种、领养费、最近一次打针的日期。状态不是 available，就显示“不可领养”，接着下一只；否则记一条新的领养（领养编号、今天、领养费），显示领养编号，把状态改成 adopted。一位领养人可以领养很多只，每条领养只对应一只，一只宠物只能被领养一次。\n\n每月底经理打印本月领养了多少猫和狗。"
+  }
+ }
+}

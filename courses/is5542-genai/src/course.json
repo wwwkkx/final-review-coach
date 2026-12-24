@@ -1,0 +1,23 @@
+{
+ "code": "IS5542", "name": "商业生成式 AI", "en": "Generative AI for Business",
+ "intro": "不考写程序，考遇到一个情景会不会判断：选哪个模型、答错了错在哪、权限和数据怎么管、分数怎么比、公不公平。",
+ "exam": "2 小时开卷：20 道选择 20 分，3 道简答 30 分，3 道案例选 2 道，每道 25 分",
+ "topics": ["llm-basics","choose-model","rag","context","hallucination","agent","reliability","security","evaluation","fairness","governance","prompting","value","answering"],
+ "sections": [["一、模型是什么，怎么选",["llm-basics","choose-model"]],["二、给它资料，防它乱说",["rag","context","hallucination"]],["三、智能体和安全",["agent","reliability","security"]],["四、评测",["evaluation"]],["五、负责任和管治",["fairness","governance"]],["六、提示、业务和答题",["prompting","value","answering"]]],
+ "days": [
+  {"title":"模型怎么写字 + 怎么选模型","min":130,"lessons":["01-how-llm","02-choose-model"],"topics":["llm-basics","choose-model"],"memo":["f-score","f-model"]},
+  {"title":"RAG、长输入、幻觉","min":170,"lessons":["03-rag","04-context","05-hallucination"],"topics":["rag","context","hallucination"],"memo":["f-rag","f-context","f-trust","f-model"]},
+  {"title":"智能体 + 出错怎么办","min":140,"lessons":["06-agents","07-reliability"],"topics":["agent","reliability"],"memo":["f-agent","f-rag"]},
+  {"title":"权限和数据安全","min":120,"lessons":["08-security"],"topics":["security"],"memo":["f-access","f-data","f-agent"]},
+  {"title":"评测：分数怎么来的","min":120,"lessons":["09-evaluation"],"topics":["evaluation"],"memo":["f-eval","f-access"]},
+  {"title":"公平、解释、管治","min":160,"lessons":["10-responsible","11-governance"],"topics":["fairness","governance"],"memo":["f-fair","f-eval"]},
+  {"title":"提示、业务价值、答题框架","min":160,"lessons":["12-prompting","13-value","14-answering"],"topics":["prompting","value","answering"],"memo":["f-value","f-score","f-fair"]},
+  {"title":"模考 1 + 对照得分点自己批","min":170,"mock":"mock-1","memo":["f-score","f-trust"]},
+  {"title":"只补错题，11 张背诵卡各默写一次","min":110,"memo":["f-score","f-model","f-rag","f-context","f-trust","f-access","f-data","f-agent","f-eval","f-fair","f-value"]},
+  {"title":"模考 2","min":170,"mock":"mock-2"}
+ ],
+ "mocks": {
+  "mock-1": {"title":"模考 1","minutes":120,"total":100,"choose":{"ids":["m1-c1","m1-c2","m1-c3"],"n":2},"rules":"开卷，只看纸质资料，不能用电脑和 AI。A 部分 20 题全做，B 部分 3 题全做，C 部分三选二。公司都是编的。","intro":"A 约 35 分钟，B 每题约 12 分钟，C 每题约 22 分钟，剩 5 分钟检查。C 先花两分钟看完三题再选。"},
+  "mock-2": {"title":"模考 2","minutes":120,"total":100,"choose":{"ids":["m2-c1","m2-c2","m2-c3"],"n":2},"rules":"开卷，只看纸质资料，不能用电脑和 AI。A 部分 20 题全做，B 部分 3 题全做，C 部分三选二。公司都是编的。","intro":"时间分配和模考 1 一样。模考 1 丢分的框架，考前再看一遍。"}
+ }
+}

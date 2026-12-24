@@ -1,0 +1,79 @@
+@@ m2-1 | draw | activity | 3 | 20
+T: Q1 两张活动图
+EN: Draw an activity diagram with swimlanes for each of the following use cases: (a) **Register adopter**; (b) **Adopt pets**. (20 marks)
+ZH: 为下面两个用例各画一张带泳道的活动图：(a) 登记领养人；(b) 领养宠物。
+ANS: (a)
+
+![Register adopter](img/m2-ad1.svg)
+
+(b)
+
+![Adopt pets](img/m2-ad2.svg)
+PTS:
+5 | 参与者：两张图都有职员和系统两格，动作放对
+4 | (a) 输入 → 检查年龄 → 两种情况 → 建领养人 + 打印卡；正好 18 岁有路走
+6 | (b) 扫卡 → 显示 → 每一只：输入、显示四项、判断、记领养、改状态
+5 | 写法：起点终点、菱形和条件、同步条、两条路都接到 End for each
+
+@@ m2-2 | draw | class-assoc | 3 | 20
+T: Q2 领域类图
+EN: Draw a domain class diagram for the PawHome system. (20 marks)
+ZH: 为 PawHome 系统画领域类图。
+H1: “一只宠物只能被领养一次”，但还在等的宠物呢？
+ANS: ![参考答案](img/m2-cd.svg)
+
+Adoption 画成 Adopter 和 Pet 之间的关联类也对。
+PTS:
+4 | 类：Adopter、Adoption、Pet、Kennel、Vaccination、Vet；没有把职员、经理、卡、报表、species、status 画成类
+4 | 属性齐全、放对地方
+2 | Adopter 1 — 0..* Adoption
+2 | Adoption 0..1 — 1 Pet
+2 | Pet 0..3 — 1 Kennel
+2 | Pet 1 — 0..* Vaccination 0..* — 1 Vet
+4 | 写法
+
+@@ m2-3 | draw | first-cut | 3 | 20
+T: Q3 first-cut DCD
+EN: Draw a first-cut design class diagram for the use case **Adopt pets**. (20 marks)
+ZH: 为“领养宠物”画 first-cut DCD。
+ANS: ![参考答案](img/m2-fc.svg)
+
+Adoption → Pet 多画一条也可以。
+PTS:
+3 | 类：Adopter、Pet、Adoption、Vaccination；没有 Kennel、Vet
+4 | 属性照抄，- 和类型
+3 | «controller» AdoptHandler
+4 | 控制器 → Adopter、控制器 → Pet
+3 | Adopter → Adoption、Pet → Vaccination
+3 | 写法
+
+@@ m2-4 | draw | design-ssd | 3 | 25
+T: Q4 design SSD
+EN: Draw a design SSD for the use case **Adopt pets**. Include the view layer and the data access layer. (25 marks)
+ZH: 为“领养宠物”画 design SSD，包括视图层和数据访问层。
+H1: 先自己推出分析 SSD，当外层：
+
+![分析 SSD](img/m2-ssd.svg)
+H2: 四个对象：aA、aP、aV（最近一次打针）、aD。领养编号从哪条线第一次回来？
+ANS: ![参考答案](img/m2-ds.svg)
+PTS:
+5 | 外层：verifyAdopter、adoptPet 和返回；Loop 只圈第二段
+5 | 对象齐全：页面、控制器、四个对象、四个 DA
+3 | 控制器建 aA、aP；aP 建 aV；资料回到职员
+2 | 先 get，再 Alt [status not "available"]
+3 | [else]：aA 建 aD，adoptionNo 从 insertAdoption 返回，一层层回去
+2 | markAdopted() + updatePet(aP)
+5 | 写法
+
+@@ m2-5 | draw | complete-dcd | 3 | 15
+T: Q5 complete DCD
+EN: Based on your design SSD, draw the complete DCD for **Adopt pets**. (15 marks)
+ZH: 按你自己的 design SSD，画出“领养宠物”的 complete DCD。
+ANS: ![参考答案](img/m2-cdc.svg)
+
+以你自己的 Q4 为准。
+PTS:
+3 | 控制器：verifyAdopter、adoptPet
+8 | 每个领域类的方法和自己的 Q4 对得上，参数写了
+2 | 没有写 DA、页面、返回
+2 | 写法：+方法(参数)，类、属性、箭头原样

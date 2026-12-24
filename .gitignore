@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+node_modules
+package-lock.json
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.env
+*.key
+review-progress-*.json

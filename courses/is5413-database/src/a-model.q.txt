@@ -1,0 +1,490 @@
+@@ db-01 | mc | db-basics | 1
+T: 数据还是信息
+下面哪一句是**信息**（information），而不只是数据？
+A. 38
+B. Latte
+*C. Latte 上周卖了 120 杯，比前一周多两成，建议多备牛奶
+D. 2026-12-01
+WHY: 数据没有上下文；信息放进了上下文，能帮人做决定。A、B、D 单独看都不知道在说什么。
+
+@@ db-02 | mc | db-basics | 1
+T: 元数据是哪个
+哪一项是**元数据**（metadata）？
+A. Amy 的工资是 28000
+B. 全公司的平均工资是 23000
+*C. Salary 这一栏是整数，单位是港元，不能为空
+D. 上个月的工资报表
+WHY: 元数据是“描述数据的数据”：栏名、类型、单位、允许的范围。A 是数据，B 和 D 是算出来的信息。
+
+@@ db-03 | sort | db-basics | 1
+T: 文件系统的毛病对应哪条好处
+把每种麻烦配到能治它的数据库好处。
+CATS: 程序与数据独立; 冗余受控; 一致性; 数据共享
+ITEMS:
+会员表加一栏，十个程序都要跟着改 => 程序与数据独立
+同一位客户的地址在三个部门各存一份 => 冗余受控
+收银台看到新电话，外卖组看到旧电话 => 一致性
+市场部想看销售记录，但文件在财务的电脑里 => 数据共享
+换了字段长度，旧报表程序打不开文件 => 程序与数据独立
+WHY: “各存一份”是冗余本身；“看到的不一样”是冗余带来的结果，也就是不一致。
+
+@@ db-04 | mc | db-basics | 1
+T: 数据仓库
+哪个问题最适合去**数据仓库**（data warehouse）里查？
+A. O5 这张订单付款了没有
+B. 把 Amy 的电话改成新号码
+*C. 过去三年，每个地区的茶饮销量怎么变化
+D. 给新员工开一个账号
+WHY: 数据仓库放多年的历史数据，用来看趋势、做决定。A、B、D 都是每天的业务操作，在业务数据库里做。
+
+@@ db-05 | sa | db-basics | 2 | 5
+T: 五个毛病，对上五个好处
+EN: A bakery chain keeps its customers in a separate spreadsheet at each branch. Read what happened last month. For each event, name the benefit of a database that would prevent it. (5 marks)
+ZH: 一家连锁面包店，每间分店各有一份客户表格。看看上个月发生的事，每件事写出数据库的哪个好处可以避免它。
+INFO: 1. 王太太换了电话，A 店改了，B 店没改
+2. 同一位客人的资料存了三份
+3. 总店想知道全部客人有几位，要打电话问每间店
+4. 表格加了一栏“生日”，打印会员卡的程序就坏了
+5. 每间店自己写程序，同样的功能改了七遍
+H1: 五个好处的关键词：一致、冗余、共享、独立、维护。
+ANS: 1. Better data consistency: the phone number is stored once, so every branch sees the new one.
+2. Controlled data redundancy: each customer is stored once, not three times.
+3. Easier data sharing: head office can query all customers.
+4. Program-data independence: adding a column does not break the programs.
+5. Less program maintenance: one shared program is changed once.
+PTS:
+1 | 一致性 consistency
+1 | 控制重复 controlled redundancy
+1 | 共享 data sharing
+1 | 程序和数据独立 program-data independence
+1 | 少维护 less program maintenance
+
+@@ ent-01 | mc | er-entity | 1
+T: 实体类型和实例
+STAFF 表里有一行 `E2, Ben, Barista`。哪个说法对？
+A. Ben 是实体类型
+*B. STAFF 是实体类型，Ben 这一行是实体实例
+C. Barista 是实体实例
+D. Staff_Name 是实体类型
+WHY: 类型是一整类东西（一张表），实例是其中一个（一行）。Barista 是属性 Job_Title 的一个值。
+
+@@ ent-02 | sort | er-entity | 2
+T: 实体、属性，还是不画
+系统：一家琴行管理钢琴课。给每个名词分堆。
+CATS: 实体; 属性; 不画
+ITEMS:
+学生 Student => 实体
+学生的电话号码 => 属性
+一节课 Lesson（有日期、时间、教室） => 实体
+琴行自己（全系统只有一家） => 不画
+老师的专长 => 属性
+每月收入报表 => 不画
+乐谱 Sheet Music（有编号、名称、难度，会借给学生） => 实体
+在前台用系统的职员（系统不存他的资料） => 不画
+H1: 问三句：要记住吗？会有很多个吗？自己有好几项资料吗？
+WHY: 报表是算出来的结果；琴行只有一家；职员只是使用者。乐谱要记住、有很多本、有自己的资料，所以是实体。
+
+@@ ent-03 | mc | er-entity | 2
+T: 书和书的一册
+图书馆同一本书买了 5 册，读者借走的是其中一册。哪种设计对？
+A. 只要 BOOK 一个实体，加一个属性“数量 5”
+*B. BOOK 和 COPY 两个实体：书名在 BOOK，条码和书架在 COPY
+C. 只要 COPY 一个实体，每册都写一遍书名和作者
+D. BOOK 和 COPY 合成一个实体，用 ISBN 当标识符
+WHY: 只记数量就不知道是哪一册被借走；每册都写书名会重复 5 遍；ISBN 认不出是哪一册。
+
+@@ att-01 | mc | er-attr | 1
+T: 复合还是多值
+一个员工会说好几种语言。Language 是哪种属性？
+A. 复合属性 composite
+*B. 多值属性 multivalued
+C. 派生属性 derived
+D. 标识符 identifier
+WHY: “好几个同样的东西”是多值，写成 {Language}。复合是一个东西拆成几块，例如地址拆成街道和城市。
+
+@@ att-02 | sort | er-attr | 2
+T: 给健身会员的资料分类
+CATS: 标识符; 复合; 多值; 派生; 可选
+ITEMS:
+Member ID，每人一个，不会变 => 标识符
+Member Name，分姓和名 => 复合
+Phone，一个人可以留三个 => 多值
+Remaining Days，由到期日算出来 => 派生
+Referrer，介绍人，很多人没有 => 可选
+Age，由生日算出来 => 派生
+Home Address，分街道、大厦、地区 => 复合
+WHY: 能用别的栏算出来的就是派生，不用存，否则过了生日就错了。
+
+@@ att-03 | mc | er-attr | 2
+T: 哪个标识符最好
+给网店的 CUSTOMER 选标识符，哪个最合适？
+A. 姓名
+B. 手机号码
+C. 电邮地址
+*D. 系统给的 Customer ID
+WHY: 姓名会重复，手机号和电邮会换、也可能没有。好的标识符不变、不空、不重复、不带多余含义。
+
+@@ card-01 | mc | er-card | 1
+T: 学生和课程
+一个学生可以选很多门课，一门课有很多学生。这是什么关系？
+A. 一对一
+B. 一对多
+*C. 多对多
+D. 一元关系
+WHY: 左右各问一次，两边都是“很多”，就是 M:N。
+
+@@ card-02 | mc | er-card | 2
+T: 符号怎么选
+CUSTOMER 和 ORDER 之间有一条线。照下面的规则，**ORDER 那一头**画什么？
+EN: Each order must be placed by exactly one customer. A customer may have placed no orders yet, or many.
+ZH: 每张订单一定由一位客户下。客户可能还没下过单，也可能下过很多。
+A. 一竖一竖（正好一个）
+B. 圆圈 + 一竖（零或一个）
+C. 一竖 + 鸦脚（一个或多个）
+*D. 圆圈 + 鸦脚（零个或多个）
+WHY: 站在客户那边看：“一位客户有几张订单？”最少 0（no orders yet），最多很多。所以 ORDER 那一头是圆圈 + 鸦脚。CUSTOMER 那一头才是正好一个。
+
+@@ card-03 | sort | er-card | 2
+T: 判断几对几
+CATS: 1:1; 1:M; M:N
+ITEMS:
+一个国家有一个首都，一个首都属于一个国家 => 1:1
+一间门店有很多员工，一个员工只属于一间门店 => 1:M
+一部电影有很多演员，一个演员演很多电影 => M:N
+一张订单有很多种商品，一种商品出现在很多订单里 => M:N
+一位房东有很多房子，一套房子只有一位房东 => 1:M
+一门课程开很多班，一个班只属于一门课程 => 1:M
+WHY: 两个方向都要问。只问一边，M:N 就会错成 1:M。
+
+@@ card-04 | mc | er-card | 2
+T: 关系的属性放哪里
+学生修课会得到成绩 Grade。STUDENT 和 COURSE 是多对多。Grade 应该放在哪里？
+A. STUDENT 里
+B. COURSE 里
+*C. 两者之间的关系上（或变成关联实体 ENROLMENT）
+D. 不用存
+WHY: 同一个学生不同课成绩不同，同一门课不同学生成绩也不同。成绩属于“这个学生修这门课”这件事。
+
+@@ weak-01 | mc | er-weak | 2
+T: 哪个是弱实体
+哪一个最像弱实体（weak entity）？
+A. 有全国唯一身份证号的 CITIZEN
+B. 有 ISBN 的 BOOK
+*C. 每栋楼都从 1 开始编号的 FLOOR
+D. 有工号的 EMPLOYEE
+WHY: “3 楼”离开了是哪一栋楼就认不出来，要用 楼栋编号 + 楼层号 才能识别，所以是弱实体。其他三个都有自己的唯一编号。
+
+@@ weak-02 | mc | er-weak | 2
+T: 经理管理员工
+“一个员工最多有一个经理；老板没有经理；有的员工不管任何人。”经理那一头应该画什么？
+A. 正好一个
+*B. 零或一个
+C. 一个或多个
+D. 零个或多个
+WHY: 问“一个员工有几个经理？”最少 0（老板没有），最多 1。下属那一头才是零个或多个。
+
+@@ weak-03 | mc | er-weak | 2
+T: 两件事
+每个项目有一位负责人（也是员工）；很多员工参加一个项目，一个员工也能参加很多项目。EMPLOYEE 和 PROJECT 之间画几条线？
+A. 一条 1:M
+B. 一条 M:N
+*C. 两条：Leads 1:M，Works On M:N
+D. 一条 1:1
+WHY: “负责”和“参加”是两件事，几对几也不同，合成一条就丢了信息。
+
+@@ eer-01 | mc | eer | 1
+T: 属性继承
+VEHICLE 是超类，有 Brand；CAR 是子类，有 Seats。一辆轿车有哪些属性？
+A. 只有 Seats
+B. 只有 Brand
+*C. Brand 和 Seats 都有
+D. 要看有没有画双线
+WHY: 子类继承超类的全部属性，再加上自己特有的。双线说的是“超类的每个实例是否一定属于某个子类”，和继承无关。
+
+@@ eer-02 | mc | eer | 2
+T: 选画法 ①
+EN: Every ticket sold by a cinema is either a standard ticket or a member ticket, never both.
+ZH: 影院卖的每张票要么是普通票，要么是会员票，不会两种都是。
+*A. 双线 + d
+B. 单线 + d
+C. 双线 + o
+D. 单线 + o
+WHY: Every … is either → 每一张都属于某一种 → total，双线。never both → 不能同时 → d。
+
+@@ eer-03 | mc | eer | 2
+T: 选画法 ②
+EN: A club member may be a player, a coach, or both. Some members are neither.
+ZH: 俱乐部会员可以是球员、教练，或两者都是；有些会员两样都不是。
+A. 双线 + d
+B. 单线 + d
+C. 双线 + o
+*D. 单线 + o
+WHY: Some are neither → partial，单线。or both → overlap，写 o。判别属性要用两个是/否：Player? 和 Coach?。
+
+@@ eer-04 | mc | eer | 2
+T: 判别属性
+disjoint（d）的子类，判别属性通常怎么写？
+*A. 超类里一个简单属性，例如 Ticket Type，取值 "S" 或 "M"
+B. 每个子类一个是/否属性
+C. 写在子类方框里
+D. 不需要判别属性
+WHY: 只能是一种，一个属性记一个值就够。overlap 才需要每个子类一个是/否。判别属性放在**超类**里。
+
+@@ eer-05 | mc | eer | 3
+T: 关系连在哪
+只有住院病人需要分配床位；所有病人都有主治医生。PATIENT 是超类，INPATIENT 和 OUTPATIENT 是子类。怎么连？
+A. BED 和 DOCTOR 都连 PATIENT
+B. BED 和 DOCTOR 都连 INPATIENT
+*C. BED 连 INPATIENT，DOCTOR 连 PATIENT
+D. BED 连 PATIENT，DOCTOR 连 INPATIENT
+WHY: 大家都有的关系连超类，只有一种才有的关系连子类。
+
+@@ draw-01 | draw | er-draw | 2 | 8
+T: 宠物诊所
+EN: A pet clinic keeps the owner ID, name and phone of each pet owner. Each owner has one or more pets. For each pet, the clinic keeps the pet ID, name, species and birth date. When a pet visits the clinic, one vet handles the visit. The clinic records the visit number, date, symptom and fee. Each vet has a vet ID, a name and several specialties. Medicines may be used during a visit; each medicine has a code, a name and a unit price, and the dosage used in that visit is recorded.
+Draw an ER diagram with crow's foot notation. (8 marks)
+ZH: 宠物诊所记录每位主人的编号、姓名、电话。每位主人有一只或多只宠物。每只宠物记录编号、名字、物种、生日。宠物来看诊时，由一位兽医负责，诊所记录看诊编号、日期、症状、费用。每位兽医有编号、姓名和几项专长。看诊时可能用到药品；每种药有代码、名称、单价，并记录这次用的剂量。
+用鸦脚符号画 ER 图。
+H1: 五步：圈名词 → 找动词 → 每条线两头各问最多最少 → 写属性 → 检查。
+H2: 实体 5 个：OWNER、PET、VISIT、VET、MEDICINE。dosage 每次不同，它属于谁和谁之间？
+ANS: ![参考答案](img/ans-vet.svg)
+
+- OWNER 1 — 1..M PET（Owns）
+- PET 1 — 0..M VISIT（Has）
+- VET 1 — 0..M VISIT（Handles）
+- VISIT M:N MEDICINE（Uses），关系属性 Dosage
+- {Specialty} 是多值属性
+PTS:
+2 | 五个实体齐全，标识符有下划线
+2 | 四条关系都有动词，几对几正确
+2 | 每一头都画了最少和最多两个符号（may be used → 最少 0；one or more pets → 最少 1）
+1 | {Specialty} 写成多值
+1 | Dosage 放在 VISIT 和 MEDICINE 的关系上（或关联实体里）
+WHY: 诊所自己不画。费用 fee 属于这次看诊，单价 unit price 属于药品，不要放反。
+
+@@ draw-02 | draw | er-draw | 3 | 12
+T: 招聘平台（含超类子类）
+EN: An online recruitment platform has two kinds of users: job seekers and recruiters. Every user belongs to exactly one kind. For every user, the platform keeps the user ID, e-mail and join date. Job seekers also have a full name and a list of skills; recruiters also have a position. Each recruiter works for one company, and a company has at least one recruiter on the platform. A company has an ID, a name and an industry. Recruiters post jobs; each job post has an ID, a title, a salary and a closing date. Job seekers submit applications for job posts. Each application has a number, a date and a status, and is for one job post.
+(a) List all entities and relationships. (4 marks) (b) Draw an EER diagram. (8 marks)
+ZH: 一个招聘平台有两类用户：求职者和招聘者，每个用户只属于一类。所有用户都有用户编号、电邮、加入日期。求职者还有姓名和若干技能；招聘者还有职位。每位招聘者为一家公司工作，一家公司在平台上至少有一位招聘者。公司有编号、名称、行业。招聘者发布职位，每个职位有编号、标题、薪水、截止日期。求职者为职位提交申请，每份申请有编号、日期、状态，对应一个职位。
+(a) 列出所有实体和关系；(b) 画 EER 图。
+H1: Every user belongs to exactly one kind → 双线还是单线？d 还是 o？申请 application 有自己的编号，做成实体。
+H2: 关系：Submits、Is For、Posts、Employs。只有求职者才提交申请，所以线连在子类上。
+ANS: **(a)**
+```
+Entities: USER (supertype), JOB SEEKER, RECRUITER, COMPANY, JOB POST, APPLICATION
+JOB SEEKER and RECRUITER are subtypes of USER.
+Relationships:
+JOB SEEKER - Submits - APPLICATION (1:M)
+APPLICATION - Is For - JOB POST (M:1)
+RECRUITER - Posts - JOB POST (1:M)
+COMPANY - Employs - RECRUITER (1:M)
+```
+**(b)**
+
+![参考答案](img/ans-jobs.svg)
+PTS:
+2 | (a) 六个实体齐全，写明超类子类
+2 | (a) 四条关系和几对几
+3 | (b) 双线 + d + 判别属性 User Type 和两个取值
+2 | (b) 关系连在正确的子类上（Submits 连求职者，Posts、Employs 连招聘者）
+2 | (b) 每一头两个符号都画，公司至少一位招聘者 → 最少 1
+1 | (b) {Skill} 多值，属性放对位置
+
+@@ key-01 | mc | rel-keys | 1
+T: 外键
+STAFF 表里的 Store_ID 是外键。它的值必须满足什么？
+A. 不能重复
+*B. 要么为空，要么能在 STORE 表的主键里找到
+C. 必须是数字
+D. 必须和 Staff_ID 一样
+WHY: 这叫参照完整性。外键可以重复：S1 店有三个员工，S1 就出现三次。
+
+@@ key-02 | mc | rel-keys | 2
+T: 违反了哪条规则
+往 STAFF 插入一行：`(NULL, 'Gina', 'Barista', 17500, 'S2')`。违反了什么？
+A. 域完整性
+*B. 实体完整性
+C. 参照完整性
+D. 没有违反
+WHY: 主键 Staff_ID 为空，违反实体完整性。S2 存在，所以参照完整性没问题。
+
+@@ key-03 | mc | rel-keys | 2
+T: 删掉一家还有员工的店
+规则是 set null。删掉 S3 这家店后，Fred 会怎样？
+A. Fred 这一行也被删掉
+B. 数据库不允许删 S3
+*C. Fred 还在，但他的 Store_ID 变成空
+D. Fred 自动转去 S1
+WHY: 连着一起删是 cascade；不许删是 restrict；清空外键是 set null。
+
+@@ map-01 | mc | rel-map | 1
+T: 一对多怎么转
+STORE 1:M STAFF。外键放在哪张表？
+A. STORE 里放 Staff_ID
+*B. STAFF 里放 Store_ID
+C. 新建一张表放两个编号
+D. 两张表都放
+WHY: 外键放在“多”的那边：每个员工只有一家店，一格放得下。放在 STORE 里，一格要塞好几个员工。
+
+@@ map-02 | mc | rel-map | 2
+T: 多值属性
+MAKER（手作人）有多值属性 {Skill}。转成表后，新表的主键是什么？
+A. Maker_ID
+B. Skill
+*C. Maker_ID + Skill
+D. 新加一个 Skill_ID，和 MAKER 没有关系
+WHY: 只用 Maker_ID，一个人就只能有一项技能；只用 Skill，一项技能就只能属于一个人。
+
+@@ map-03 | mc | rel-map | 2
+T: 子类的主键
+GOLD 是 MEMBER 的子类。GOLD 表的主键是什么？
+A. Locker_No
+*B. Member_ID，它同时也是指向 MEMBER 的外键
+C. 新的 Gold_ID
+D. 不需要主键
+WHY: 金卡会员也是会员，用同一个编号就能连回 MEMBER 拿到姓名。
+
+@@ map-04 | sort | rel-map | 2
+T: 这条线变成什么
+CATS: 在“多”的那边加外键; 建一张新表; 在自己表里加外键; 外键放在可有可无的那边
+ITEMS:
+CUSTOMER 1:M ORDER => 在“多”的那边加外键
+STUDENT M:N COURSE，带成绩 => 建一张新表
+EMPLOYEE 一元 1:M（Manages） => 在自己表里加外键
+EMPLOYEE 1:1 PARKING SPACE，不是每人都有车位，每个车位都有主人 => 外键放在可有可无的那边
+ACTOR M:N MOVIE => 建一张新表
+WHY: 车位的例子：每个车位都有主人，但不是每个员工都有车位，所以“可有可无”的是车位这一边。把 Employee_ID 放进 PARKING SPACE，每行都填得上。
+
+@@ map-05 | sa | rel-map | 2 | 8
+T: 健身中心 ER 图转表
+EN: Convert the diagram into a relational schema. Underline primary keys and show where each foreign key points. (8 marks)
+ZH: 把图转成关系模式。主键画下划线，写出每个外键指向哪张表。
+SETUP: ![题目给的图](img/q-gym.svg)
+H1: 先抄方框 → 花括号 → 每条线 → 标主外键。一共 7 张表。
+H2: MEMBER (…)；MEMBER_PHONE (…)；GOLD (…)；STUDENT (…)；COACH (…)；CLASS (…, ____)；ENROL (____, ____, Enrol_Date)
+ANS: ```
+MEMBER       (Member_ID, Name, Member_Type)              PK: Member_ID
+MEMBER_PHONE (Member_ID, Phone)                          PK: Member_ID + Phone      FK: Member_ID → MEMBER
+GOLD         (Member_ID, Locker_No)                      PK: Member_ID              FK: Member_ID → MEMBER
+STUDENT      (Member_ID, School)                         PK: Member_ID              FK: Member_ID → MEMBER
+COACH        (Coach_ID, Coach_Name)                      PK: Coach_ID
+CLASS        (Class_ID, Class_Name, Start_Time, Coach_ID) PK: Class_ID              FK: Coach_ID → COACH
+ENROL        (Member_ID, Class_ID, Enrol_Date)           PK: Member_ID + Class_ID   FK: Member_ID → MEMBER, Class_ID → CLASS
+```
+PTS:
+2 | MEMBER、COACH、CLASS 三张表和主键
+1.5 | CLASS 里有外键 Coach_ID
+1.5 | MEMBER_PHONE 的主键是两栏合起来
+1.5 | GOLD、STUDENT 的主键 = Member_ID，同时是外键
+1.5 | ENROL 新表，主键两栏，Enrol_Date 放在里面
+
+@@ fd-01 | mc | norm-fd | 1
+T: 读懂箭头
+`Room_No → Capacity` 是什么意思？
+*A. 知道房号，就能确定容量
+B. 知道容量，就能确定房号
+C. 房号和容量都是主键
+D. 房号是外键
+WHY: 箭头左边决定右边，反过来不一定：两个房间可以都是 40 人。
+
+@@ fd-02 | sort | norm-fd | 2
+T: 给依赖分类
+表 `ENROLMENT (Student_ID, Course_ID, Grade, Course_Title, Teacher_ID, Teacher_Office)`，主键是 Student_ID + Course_ID。
+CATS: 完全依赖; 部分依赖; 传递依赖
+ITEMS:
+Student_ID, Course_ID → Grade => 完全依赖
+Course_ID → Course_Title => 部分依赖
+Course_ID → Teacher_ID => 部分依赖
+Teacher_ID → Teacher_Office => 传递依赖
+WHY: 左边是整个主键 → 完全；左边是主键的一半 → 部分；左边是非主键 → 传递。
+
+@@ fd-03 | mc | norm-fd | 2
+T: 不可能有部分依赖
+哪张表**不可能**有部分依赖？
+*A. 主键只有一栏的表
+B. 主键有两栏的表
+C. 有外键的表
+D. 栏数超过 5 的表
+WHY: 部分依赖是“主键的一部分就能决定”。主键只有一栏，没有“一部分”。它仍然可能有传递依赖。
+
+@@ fd-04 | mc | norm-fd | 2
+T: 哪种异常
+一张表把员工和部门资料放在一起：`(Emp_ID, Emp_Name, Dept_ID, Dept_Phone)`。部门电话换了，要改 50 行。这是什么异常？
+A. 插入异常
+B. 删除异常
+*C. 修改异常
+D. 没有异常
+WHY: 同一个事实存了 50 遍，改漏一行就不一致。新部门没员工就存不进来，才是插入异常。
+
+@@ nf-01 | mc | norm-3nf | 2
+T: 这张表到第几范式
+`EMPLOYEE (Emp_ID, Emp_Name, Dept_ID, Dept_Phone)`，主键 Emp_ID，每格一个值。它最高满足哪个范式？
+A. 还不是 1NF
+B. 1NF
+*C. 2NF
+D. 3NF
+WHY: 主键一栏，没有部分依赖，所以到 2NF；但 Dept_ID → Dept_Phone 是传递依赖，不到 3NF。
+
+@@ nf-02 | mc | norm-3nf | 2
+T: 怎么拆
+把上一题的表拆到 3NF，哪个对？
+A. EMPLOYEE (Emp_ID, Emp_Name)，DEPARTMENT (Dept_ID, Dept_Phone)
+*B. EMPLOYEE (Emp_ID, Emp_Name, Dept_ID)，DEPARTMENT (Dept_ID, Dept_Phone)
+C. EMPLOYEE (Emp_ID, Emp_Name, Dept_Phone)，DEPARTMENT (Dept_ID, Dept_Phone)
+D. EMPLOYEE (Emp_ID, Emp_Name, Dept_ID, Dept_Phone)，DEPARTMENT (Dept_ID)
+WHY: 决定者 Dept_ID 带着 Dept_Phone 搬家，旧表留下 Dept_ID 当外键。A 少了外键，不知道员工在哪个部门。
+
+@@ nf-03 | sa | norm-3nf | 2 | 8
+T: 把租车表拆到 3NF
+一张表记录租车明细，主键是 Rental_No + Car_No：
+
+| Rental_No | Rental_Date | Cust_ID | Cust_Phone | Car_No | Brand | Daily_Rate | Days |
+|---|---|---|---|---|---|---|---|
+| R1 | 12-01 | C1 | 9123 | K1 | Toyota | 400 | 3 |
+| R1 | 12-01 | C1 | 9123 | K7 | Tesla | 700 | 1 |
+| R2 | 12-02 | C2 | 6555 | K1 | Toyota | 400 | 2 |
+
+(a) 写出所有函数依赖，并标出哪些是部分依赖、哪些是传递依赖。(4 分)
+(b) 拆成 3NF，标出主键和外键。(4 分)
+H1: 两查：主键的一半能决定谁？非主键里谁决定谁？
+H2: Rental_No → …；Car_No → …；Rental_No, Car_No → Days；____ → Cust_Phone
+ANS: **(a)**
+```
+Rental_No, Car_No → Days                 完全依赖
+Rental_No → Rental_Date, Cust_ID         部分依赖
+Car_No → Brand, Daily_Rate               部分依赖
+Cust_ID → Cust_Phone                     传递依赖
+```
+**(b)**
+```
+RENTAL_LINE (Rental_No, Car_No, Days)          PK: Rental_No + Car_No；FK: Rental_No → RENTAL, Car_No → CAR
+CAR         (Car_No, Brand, Daily_Rate)        PK: Car_No
+RENTAL      (Rental_No, Rental_Date, Cust_ID)  PK: Rental_No；FK: Cust_ID → CUSTOMER
+CUSTOMER    (Cust_ID, Cust_Phone)              PK: Cust_ID
+```
+PTS:
+2 | 两条部分依赖都写对
+2 | 找到传递依赖 Cust_ID → Cust_Phone，并写出 Days 由两栏决定
+2 | 拆出 CAR 和 RENTAL，主键正确
+2 | 拆出 CUSTOMER，RENTAL 留下 Cust_ID 当外键
+
+@@ nf-04 | sa | norm-3nf | 3 | 6
+T: 已经是 3NF 怎么写
+给定关系，主键已标：
+```
+MEMBER (Member_ID, Name, Email)          PK: Member_ID
+CLASS  (Class_ID, Title, Coach_ID)       PK: Class_ID，FK: Coach_ID → COACH
+COACH  (Coach_ID, Coach_Name)            PK: Coach_ID
+ENROL  (Member_ID, Class_ID, Date)       PK: Member_ID + Class_ID
+```
+(a) 写出所有函数依赖。(3 分)　(b) 它们是 3NF 吗？说明理由并写出最终的关系。(3 分)
+H1: 逐张表两查。都没有坏依赖，也要把表重写一遍。
+ANS: **(a)** Member_ID → Name, Email；Class_ID → Title, Coach_ID；Coach_ID → Coach_Name；Member_ID, Class_ID → Date
+
+**(b)** All relations are already in 3NF: there is no partial dependency and no transitive dependency. 然后照原样重写四张表，主键下划线，外键 Coach_ID → COACH、ENROL.Member_ID → MEMBER、ENROL.Class_ID → CLASS。
+PTS:
+3 | 四条函数依赖都对
+1 | 说出已经是 3NF，没有部分依赖和传递依赖
+2 | 重写了全部四张表，标好主键外键
+WHY: Coach_Name 在 COACH 里，不在 CLASS 里，所以 CLASS 没有传递依赖。

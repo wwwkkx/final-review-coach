@@ -1,0 +1,175 @@
+@@ idx-01 | sort | index | 2
+T: 这栏要不要建索引
+查询：
+```sql
+SELECT D.Drink_Name, A.Qty
+FROM SALE A, DRINK D
+WHERE A.Drink_ID = D.Drink_ID AND A.Sale_Date = '2026-12-02'
+ORDER BY A.Qty;
+```
+CATS: 主键; 连接用的外键; WHERE 里和常数比; ORDER BY 排序; 不用建
+ITEMS:
+DRINK.Drink_ID => 主键
+SALE.Drink_ID => 连接用的外键
+SALE.Sale_Date => WHERE 里和常数比
+SALE.Qty => ORDER BY 排序
+DRINK.Drink_Name => 不用建
+WHY: Drink_Name 只是显示出来，不参加查找。
+
+@@ idx-02 | mc | index | 2
+T: 哪一栏最不该建索引
+哪一栏建索引最没有用？
+A. 有 50 万个不同值的 Order_No
+B. 经常用来连接的 Cust_No
+*C. 只有 "Y" 和 "N" 两种值的 Is_Active
+D. 经常用来筛选的 Order_Date
+WHY: 只有两种值，查 "Y" 会指向一半的行，跳来跳去不如直接扫一遍。
+
+@@ idx-03 | sa | index | 2 | 5
+T: 给一条 SQL 选索引
+EN: Consider TRUCK(Truck_ID, Depot_ID, Plate, Load_Limit) and DEPOT(Depot_ID, Depot_Name, District), and a query that runs very often:
+SELECT D.Depot_Name, T.Plate FROM DEPOT D, TRUCK T WHERE D.Depot_ID = T.Depot_ID AND T.Load_Limit > 5 ORDER BY D.Depot_Name;
+On which columns should indexes be created? Give a reason for each. (5 marks)
+ZH: 有一条经常运行的查询（如上）。应该在哪些栏上建索引？每一栏说明理由。
+H1: 主 · 连 · 找 · 排，四样各找一个。
+ANS: An index is a separate table that shows where the rows are, so the DBMS can find them quickly.
+- DEPOT.Depot_ID: primary key, used in the join.
+- TRUCK.Depot_ID: foreign key used in the join.
+- TRUCK.Load_Limit: compared with a value in WHERE (search field).
+- DEPOT.Depot_Name: used in ORDER BY.
+PTS:
+1 | 先说索引是什么
+1 | DEPOT.Depot_ID：主键 / 连接
+1 | TRUCK.Depot_ID：连接用的外键
+1 | TRUCK.Load_Limit：WHERE 里和常数比
+1 | DEPOT.Depot_Name：ORDER BY
+
+@@ den-01 | mc | denorm | 1
+T: 反规范化是什么
+哪一句说的是反规范化（denormalization）？
+A. 把大表拆成很多小表，消除重复
+*B. 故意把已经拆开的表合回一部分，换取更快的查询
+C. 删掉不用的旧数据
+D. 忘了做规范化
+WHY: 关键词是“故意”和“换速度”。拆表是规范化；忘了做不叫反规范化。
+
+@@ den-02 | mc | denorm | 2
+T: 哪种情况适合
+哪个栏最适合重复存一份（反规范化）？
+A. 每分钟都在变的库存数量
+*B. 几乎不变、每次显示订单都要用到的客户姓名
+C. 从来没人查的备注
+D. 每个人都不同的密码
+WHY: 读得多、改得少才划算。经常变的数据重复存，很快就会不一致。
+
+@@ den-03 | sa | denorm | 2 | 5
+T: 首页太慢
+EN: MovieBox shows its film list two million times a day. Each time, the query joins FILM(Film_ID, Title, Director_ID) with DIRECTOR(Director_ID, Director_Name). A developer suggests storing Director_Name in FILM as well. (a) What is this change called? (1 mark) (b) Give one benefit and two costs. (3 marks) (c) Would you do the same for a table that changes every minute but is rarely read? Why? (1 mark)
+ZH: MovieBox 的电影列表一天显示两百万次，每次都要把 FILM 和 DIRECTOR 连起来。开发人员建议在 FILM 里也存导演姓名。(a) 这叫什么？(b) 一个好处、两个代价。(c) 如果一张表每分钟都在改、却很少有人看，你会这样做吗？
+H1: 读很多、改很少，才划算。
+ANS: (a) Denormalization: FILM is deliberately left below 3NF.
+(b) Benefit: the list needs no join, so it is faster. Costs: the same name is stored many times and takes more storage; if a director's name is corrected in one row but not in the others, the data becomes inconsistent.
+(c) No. The table is read rarely, so there is little time to save, and every update would have to change many copies.
+PTS:
+1 | (a) 反规范化
+1 | (b) 不用连表，更快
+2 | (b) 重复占空间；可能不一致
+1 | (c) 不会：读得少、改得多，不划算
+
+@@ cloud-01 | sort | arch-cloud | 2
+T: IaaS、PaaS、SaaS
+CATS: IaaS; PaaS; SaaS
+ITEMS:
+租一台虚拟机，自己装操作系统和数据库 => IaaS
+把写好的网站代码上传，平台负责运行和扩容 => PaaS
+用浏览器打开就能用的网上文档 => SaaS
+租硬盘空间存备份，格式和软件自己决定 => IaaS
+公司每人每月付费使用现成的客户管理系统 => SaaS
+WHY: 问一句“我还要自己管什么？”操作系统都要自己管 → IaaS；只管自己的代码 → PaaS；什么都不用管 → SaaS。
+
+@@ cloud-02 | mc | arch-cloud | 2
+T: 三层架构
+三层架构里，“会员打 9 折”这条规则应该写在哪里？
+A. 每台电脑的浏览器里
+*B. 应用服务器
+C. 硬盘
+D. 打印机
+WHY: 业务规则属于处理层。写在每台客户端里，改一次折扣要更新所有电脑。
+
+@@ cloud-03 | sa | arch-cloud | 2 | 6
+T: 三家店，三种租法
+EN: Three shops move to the cloud. Shop 1 rents virtual machines and installs its own database server on them. Shop 2 uploads its order-processing code to a ready platform. Shop 3 stops its own system and uses a ready-made shop website by subscription. For each shop, name the cloud service model and say which layer (presentation, processing or storage) the shop no longer runs on its own hardware. (6 marks)
+ZH: 三家店搬上云。1 号租虚拟机，自己在上面装数据库服务器；2 号把处理订单的程序放到现成的平台上；3 号停掉自己的系统，按月订一个做好的开店网站。每家用的是哪种云服务，哪一层不再放在自己的机器上？
+H1: 租机器 / 租平台 / 租软件。
+ANS: Shop 1 uses IaaS: the storage layer (database server) runs on rented machines, but the shop still installs and maintains the DBMS. Shop 2 uses PaaS: the processing layer runs on the provider's platform, and the shop looks after only its code. Shop 3 uses SaaS: all three layers are run by the provider, and the shop only uses a browser.
+PTS:
+1 | 1 号 IaaS
+1 | 存储层在租来的机器上，DBMS 还是自己管
+1 | 2 号 PaaS
+1 | 处理层在平台上，只管程序
+1 | 3 号 SaaS
+1 | 三层都由供应商管，自己只用浏览器
+
+@@ multi-01 | sort | multi-db | 1
+T: 为什么另建一个库
+CATS: 用途不同; 速度; 地点; 安全
+ITEMS:
+年度分析一跑就让收银变慢，所以另建数据仓库 => 用途不同
+北京分店断网时也要能收银 => 地点
+工资只有人事部能进 => 安全
+一台机器扛不住，把订单分到三台 => 速度
+WHY: 第一条既提到慢也提到分析，重点是两种工作性质不同（写业务和做分析），所以归用途。
+
+@@ multi-02 | mc | multi-db | 2
+T: 好几个数据库的代价
+公司建了好几个数据库之后，最需要多做的一件事是什么？
+A. 取消所有主键
+*B. 在各库之间同步和整合数据，避免不一致
+C. 改用 Excel
+D. 停止备份
+WHY: 数据又分散了，不同步就会回到“改了一份忘了另一份”。
+
+@@ rag-01 | mc | rag | 1
+T: RAG 先做什么
+RAG 收到一个问题后，第一步是什么？
+A. 重新训练模型
+B. 让模型直接回答
+*C. 从资料库里找出最相关的几段
+D. 建一张知识图谱
+WHY: R 是 Retrieval（检索）。先找资料，再让模型照着写。它不改模型本身。
+
+@@ rag-02 | sort | rag | 2
+T: 哪一种 RAG
+CATS: RAG（向量）; Graph RAG; Hybrid RAG
+ITEMS:
+把问题变成向量，找意思最近的段落 => RAG（向量）
+沿着“供应、装在、放在”的线一步步走 => Graph RAG
+同时用向量检索和图检索 => Hybrid RAG
+容易漏掉散在几份文件里的联系 => RAG（向量）
+只剩点和线，丢了原文细节 => Graph RAG
+WHY: 弱点也要记：向量漏关系，图丢细节，两样一起用就是为了互相补。
+
+@@ rag-03 | mc | rag | 2
+T: 选哪种
+问题：“如果供应商 A 停产，哪些门店会受影响？”答案要跨三份文件一步步推。用哪种最合适？
+A. 直接问模型，不给资料
+B. 只用向量检索
+*C. 用 Graph RAG 或 Hybrid RAG
+D. 把温度调高
+WHY: 这是一连串关系，没有哪一段文字单独像这个问题，向量检索容易漏。
+
+@@ rag-04 | sa | rag | 2 | 6
+T: 解释三种 RAG
+EN: Explain RAG, Graph RAG and Hybrid RAG. State one weakness of each of the first two. (6 marks)
+ZH: 解释 RAG、Graph RAG 和 Hybrid RAG，并说出前两种各一个弱点。
+H1: 每种写：怎么做 + 弱点。Hybrid 要写它补了谁的短处。
+ANS: RAG (Retrieval-Augmented Generation) first retrieves related passages, then the LLM answers from them. Documents are cut into chunks, turned into vectors and kept in a vector database. This reduces hallucination. Weakness: it may miss facts spread over several documents.
+Graph RAG stores things and their relationships in a knowledge graph and follows the links. Weakness: it may lose the detail in the original text.
+Hybrid RAG uses vector search and graph search together, so each covers the other's weakness.
+PTS:
+1.5 | RAG：先检索再生成
+1 | 小段、向量、向量数据库
+1 | RAG 的弱点：漏掉跨文件的联系
+1 | Graph RAG：知识图谱，顺着关系找
+0.5 | Graph RAG 的弱点：丢细节
+1 | Hybrid：两种一起，互相补短

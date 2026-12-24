@@ -1,0 +1,437 @@
+@@ llm-01 | mc | llm-basics | 1
+T: 为什么说得顺却是错的
+EN: A model writes a fluent paragraph with a wrong date. Which explanation is best?
+ZH: 模型写了一段很通顺的话，日期却是错的。哪个解释最好？
+A. The model looked up the date in a database and the database was wrong.
+B. The temperature was set too low.
+*C. The model produces the most likely next words; it does not check whether they are true.
+D. The paragraph was longer than one page.
+WHY: 模型每次挑“最像接下来会出现的词”，没有查证这一步。它默认也不会去查数据库。温度低只会让它更稳定，不会让日期变错。
+
+@@ llm-02 | mc | llm-basics | 1
+T: 按 token 收费
+EN: An API charges $2 per million input tokens and $10 per million output tokens. One request has 3,000 input tokens and 500 output tokens. How much do 1,000 such requests cost?
+ZH: 输入每百万 token 收 $2，输出每百万收 $10。一次请求输入 3,000、输出 500。1,000 次多少钱？
+A. $1.10
+*B. $11.00
+C. $35.00
+D. $110.00
+WHY: 1,000 次：输入 3,000,000 token × $2 = $6；输出 500,000 token = 0.5 百万 × $10 = $5；共 $11。
+
+@@ llm-03 | sort | llm-basics | 1 | 2
+T: 预测式还是生成式
+CATS: 预测式 AI; 生成式 AI
+ITEMS:
+估计一张信用卡交易是诈骗的概率 => 预测式 AI
+按会议录音写一份会议摘要 => 生成式 AI
+预测下星期每家店卖出多少盒牛奶 => 预测式 AI
+按产品资料写十句广告语 => 生成式 AI
+把申请人分成“会还款”和“不会还款” => 预测式 AI
+WHY: 交出一个数或一个类别 → 预测式；交出新的文字、图片 → 生成式。
+
+@@ llm-04 | mc | llm-basics | 2
+T: 该不该用大模型
+EN: A payment company must score two million transactions a day for fraud, in under 50 milliseconds each. It has five years of labelled data. What should it start with?
+ZH: 支付公司每天要给 200 万笔交易打诈骗分，每笔不超过 50 毫秒，有五年带答案的资料。先用什么？
+*A. A traditional predictive model trained on the labelled data
+B. The largest language model available, with a long prompt
+C. A chatbot that asks each customer whether the payment is real
+D. A model that writes a story about each transaction
+WHY: 有标准答案、量大、要快 → 传统预测模型又快又便宜又稳定。大模型慢、贵，这里也用不到它写文字的本事。
+
+@@ llm-05 | mc | llm-basics | 1
+T: 温度设成 0
+EN: A team sets the temperature to 0 for extracting invoice numbers. What does this setting do?
+ZH: 抽取发票号码时把温度设成 0，有什么作用？
+A. It guarantees that every invoice number is correct.
+B. It makes the model search the web first.
+*C. It makes the output more consistent, but the answers still need to be checked.
+D. It removes the limit on the input length.
+WHY: 温度低 → 每次差不多。稳定不等于正确，可以很稳定地错。
+
+@@ llm-06 | mc | llm-basics | 1
+T: ELIZA 效应
+EN: A user says, "The assistant sounds so caring. I am sure it understands my situation, so I will follow its investment advice." What is this an example of?
+ZH: 用户说：“这个助手说话这么体贴，一定明白我的处境，我就照它的投资建议做。”这是什么？
+A. Prompt injection
+B. Context rot
+C. Data drift
+*D. The ELIZA effect
+WHY: 因为说话像人，就以为它懂，叫 ELIZA 效应。该不该信要看证据，不看语气。
+
+@@ cm-01 | sort | choose-model | 1 | 2
+T: 在抱怨哪一方面
+CATS: 延迟; 吞吐量; 成本; 上下文; 表现
+ITEMS:
+“我按了发送，要等八秒才有字。” => 延迟
+“一晚上只能处理两万封信，我们要十万。” => 吞吐量
+“整份 400 页的标书放不进去。” => 上下文
+“在我们自己的 200 个案例里，它只对七成。” => 表现
+“每份合格的报告要花我们 $6。” => 成本
+WHY: 延迟是一个人等多久；吞吐量是一段时间做多少。
+
+@@ cm-02 | mc | choose-model | 1
+T: 先看及格线
+EN: A Hong Kong insurer wants a model to answer questions in Cantonese. The rules: data stays in Hong Kong; at least 85% right on 300 of its own questions; no more than HK$0.50 per answer. Which option passes every rule?
+ZH: 香港保险公司要一个能用粤语答问题的模型。规定：资料留在香港；300 道自己的题至少对 85%；每个回答不超过 HK$0.50。哪个全部及格？
+INFO: | 模型 | 资料存在 | 答对 | 每个回答 |
+|---|---|---|---|
+| W | 新加坡 | 94% | HK$0.20 |
+| X | 香港 | 89% | HK$0.45 |
+| Y | 香港 | 92% | HK$0.80 |
+| Z | 香港 | 79% | HK$0.10 |
+A. W
+*B. X
+C. Y
+D. Z
+WHY: W 资料不在香港；Y 太贵；Z 不够准。X 不是任何一项的第一名，但它是唯一每一条都过的。
+
+@@ cm-03 | num | choose-model | 2 | 4
+T: 每件合格结果多少钱
+两个模型各处理 1,000 份履历摘要。
+
+| | 模型费 | 人工复核 | 合格 |
+|---|---|---|---|
+| 小模型 | $100 | $1,500 | 500 份 |
+| 大模型 | $700 | $900 | 800 份 |
+
+算每份合格摘要的成本。
+KEY: 小模型=3.2 ±0.01; 大模型=2 ±0.01
+H1: （模型费 + 复核费）÷ 合格份数。
+WHY: 小模型 (100 + 1,500) ÷ 500 = $3.20；大模型 (700 + 900) ÷ 800 = $2.00。模型费贵的反而划算。
+
+@@ cm-04 | mc | choose-model | 2
+T: 排行榜第一名
+EN: Model Z ranks first on a public leaderboard, but on 150 real warranty claims from the company it is right only 71% of the time. What should the company do?
+ZH: Z 在公开排行榜第一，但在公司 150 份真实保修申请里只对 71%。公司该怎么做？
+A. Use Z, because a public leaderboard is more objective than its own data.
+B. Wait until Z has a new version, then use it without testing.
+C. Remove the difficult claims from the 150 cases.
+*D. Rely on the company's own cases and compare other models on the same 150 claims.
+WHY: 排行榜考的是别人的题。自己的真实案例才说明适不适合自己，而且要用同一批比。
+
+@@ cm-05 | mc | choose-model | 2
+T: 资料不能离开本地
+EN: A hospital must keep patient records inside its own data centre by law. The best API model is served only from another country. Which option fits?
+ZH: 法律要求病历留在医院自己的机房。最好的 API 模型只在外国提供服务。怎么选？
+*A. Run an open-weight model inside the hospital's data centre and test it on the hospital's own tasks.
+B. Use the API model but ask staff not to mention it.
+C. Send the records abroad only at night.
+D. Use the API model, because accuracy matters more than any rule.
+WHY: 法律规定是及格线，不是可以拿准确率换的分数。开放权重模型可以在自己机房里跑，再用自己的任务测够不够好。
+
+@@ cm-06 | sa | choose-model | 2 | 8
+T: 选一个并说清取舍
+EN: A travel agency wants AI to draft replies to complaint letters. Staff check every draft. Option S sends almost instantly and costs $0.01 per draft, but staff rewrite 40% of the drafts. Option L takes 20 seconds and costs $0.12 per draft, but staff rewrite 10%. A rewrite takes 6 minutes. Which option would you choose, and why? (8 marks)
+ZH: 旅行社想让 AI 起草投诉回信，每封都由职员看过。S 几乎马上写好，每封 $0.01，但 40% 要重写；L 要 20 秒，每封 $0.12，但只有 10% 要重写。重写一次 6 分钟。选哪个，为什么？
+H1: 先算每 100 封要重写多少分钟，再和模型费比。20 秒在这里重要吗？
+ANS: I would choose Option L.
+
+**Total cost.** For 100 drafts, staff spend 40 × 6 = 240 minutes on rewriting with S, but only 10 × 6 = 60 minutes with L. L saves 180 minutes of staff time, while the extra model fee is only 100 × $0.11 = $11.
+
+**Speed.** Complaint letters do not need an instant reply and staff check each draft first, so waiting 20 seconds is acceptable.
+
+**Trade-off.** We give up speed and a lower fee for fewer rewrites. If the agency later answered customers in a live chat, 20 seconds would be too slow and I would test S again.
+PTS:
+1 | 说清楚选哪个（选 S 也可以，只要理由站得住）
+3 | 算出重写时间 240 分钟和 60 分钟
+2 | 和模型费的差别 $11 比较，或说总成本包括职员时间
+1 | 20 秒在这个用途可以接受
+1 | 说出放弃了什么，或什么情况下会改选
+
+@@ rag-01 | sort | rag | 2 | 2
+T: 错在检索还是推理
+CATS: 检索错; 推理错; 没照资料写
+ITEMS:
+助手引用了 2022 年的旧价目表，今年的价目表也在资料库里 => 检索错
+找到的段落写着“满 $500 减 $50”，它算 $1,000 的订单只减 $30 => 推理错
+找到的段落写“保修两年”，它回答“保修五年” => 没照资料写
+找到的是退货制度，用户问的是换货制度 => 检索错
+三个数字都找对了，加起来加错了 => 推理错
+WHY: 先看它找到了什么。找错、找漏 → 检索；资料对、算错或推错 → 推理；资料对、回答和资料不一样 → 没照着写。
+
+@@ rag-02 | mc | rag | 1
+T: 找到旧版本
+EN: An HR assistant keeps quoting last year's leave policy, although the new policy is also in the document store. What is the best first fix?
+ZH: 人事助手一直引用去年的请假制度，新制度也在资料库里。先修哪里？
+A. Use a larger language model.
+B. Raise the temperature.
+*C. Mark the effective date of each document and retrieve only the current version.
+D. Ask employees to rephrase their questions.
+WHY: 是检索拿错版本。换更大的模型，它还是照着旧制度讲。
+
+@@ rag-03 | mc | rag | 1
+T: 计算总是出错
+EN: The assistant retrieves the right tax table but often multiplies the numbers wrongly. Which change helps most?
+ZH: 助手找到了正确的税率表，但常常乘错。哪个改法最有用？
+*A. Send the calculation to a calculator tool or fixed code.
+B. Retrieve more documents.
+C. Delete the old tax tables.
+D. Add "please be careful" to the prompt.
+WHY: 资料没错，是推理错。计算交给工具，每次结果都一样，也能检查。
+
+@@ rag-04 | mc | rag | 2
+T: RAG 还是微调
+EN: A shop changes its prices every day and wants the assistant to quote current prices with a source. Which approach fits?
+ZH: 商店每天改价，希望助手报出现价并附出处。用哪种做法？
+A. Fine-tune the model on last month's prices
+*B. RAG on the current price list
+C. A higher temperature
+D. A longer context window with no documents in it
+WHY: 常改的事实 + 要出处 → RAG，改文件就好。微调进去的价格第二天就过期了。
+
+@@ rag-05 | mc | rag | 2
+T: 资料库里没有
+EN: No document answers the user's question about overseas dental cover. What should a well-designed assistant do?
+ZH: 用户问海外看牙有没有保障，资料库里没有任何文件回答。设计得好的助手会怎样？
+A. Give the most common answer in the insurance industry.
+B. Quote a similar paragraph about hospital cover as if it answered the question.
+C. Say yes, to keep the customer happy.
+*D. Say that the current documents do not cover this, and pass the question to a staff member.
+WHY: 没有根据就说不知道，再交给人。A、B、C 都是在猜，公司要为这句话负责。
+
+@@ rag-06 | sa | rag | 2 | 8
+T: 找出问题，再改
+EN: A bank's assistant tells a customer that the early repayment fee is 2%. The current fee sheet says 1%. The log shows that the assistant retrieved the fee sheet of 2024. (a) Is this a retrieval error or a reasoning error? How do you know? (3 marks) (b) Give two changes and one test. (5 marks)
+ZH: 银行助手告诉客人提前还款费是 2%。现行收费表是 1%。记录显示它找到的是 2024 年的收费表。(a) 是检索错还是推理错？怎么知道？(b) 给两个改法和一个测试。
+H1: (b) 改法对着“拿到旧文件”这个原因；测试写输入和预期结果。
+ANS: (a) It is a **retrieval error**. The log shows that the assistant retrieved the 2024 fee sheet, not the current one. Its answer of 2% correctly follows the wrong document, so the reasoning is not the problem.
+
+(b) Change 1: store the **effective date** of each fee sheet and retrieve only the current version. Change 2: remove old fee sheets from the search index, or keep them in a separate archive. Test: ask "What is the early repayment fee?" while both sheets are in the store. Expected result: the answer is 1% and it cites the current fee sheet.
+PTS:
+1 | (a) 检索错
+2 | (a) 证据：记录里找到的是 2024 年的文件，回答照着它写
+2 | (b) 改法 1：按生效日期只取现行版
+1 | (b) 改法 2：移走旧版，或每个数字附文件日期给人核对
+2 | (b) 测试有输入和预期结果
+
+@@ ctx-01 | mc | context | 1
+T: 只改位置
+EN: A tester puts the same key sentence at the start, in the middle or at the end of a 90-page file. The model finds it at the start and the end, but often misses it in the middle. What is this called?
+ZH: 测试的人把同一句关键的话放在 90 页文件的开头、中间、最后。放两头找得到，放中间常常漏。这叫什么？
+A. Context rot
+*B. Lost in the middle
+C. Data leakage
+D. Hallucination
+WHY: 长度不变，只改位置，正确率变了 → 中间被忽略。
+
+@@ ctx-02 | mc | context | 1
+T: 越做越乱
+EN: A shopping agent compares prices over 25 rounds. All old results stay in its input. In round 25 it recommends an item that round 3 already showed was sold out. The input is only 20% of the limit. What is the problem?
+ZH: 购物助手比价比了 25 轮，旧结果全留在输入里。第 25 轮它推荐了第 3 轮已经显示卖完的东西。输入只用了上限的 20%。问题是什么？
+*A. Context rot: old and conflicting results have piled up.
+B. The context window is full.
+C. The model has no internet access.
+D. The benchmark is saturated.
+WHY: 离上限还很远，所以不是放满。旧的、互相矛盾的东西堆太多，把重点淹没了。
+
+@@ ctx-03 | mc | context | 2
+T: 哪个设计最合适
+EN: A legal assistant works with 80 long meeting records. Users want exact quotes, and each request must stay under 8,000 tokens. Which design fits best?
+ZH: 法务助手要处理 80 份很长的会议记录。用户要原话，每次请求不能超过 8,000 token。哪个设计最合适？
+A. Put all 80 records into every request.
+B. Keep only one-line summaries, and let the model recreate the quotes.
+C. Ask users to paste the quotes themselves.
+*D. Keep a short index of the records, then fetch only the passage that a request needs.
+WHY: 用到再取：索引很短，需要时拿那一段原文，才有原话可以引用。B 会编出“原话”，A 放不下。
+
+@@ ctx-04 | num | context | 2 | 3
+T: 省了多少 token
+助手每轮要看资料。做法一：每轮都放整份 60,000 token 的手册。做法二：每轮放 1,500 token 的摘要，再取一段 2,500 token 的原文。对话 10 轮，两种做法的资料各用多少 token？做法二少了百分之几（取整数）？
+KEY: 做法一=600000 ±1; 做法二=40000 ±1; 少了百分之几=93 ±0.5
+H1: 每轮的量 × 10；少了的比例 =（多 − 少）÷ 多。
+WHY: 做法一 60,000 × 10 = 600,000；做法二 (1,500 + 2,500) × 10 = 40,000；少了 560,000 ÷ 600,000 = 93.3%。
+
+@@ ctx-05 | mc | context | 2
+T: 一百万 token 的广告
+EN: A vendor says its model accepts one million tokens. What does this tell you about accuracy on a 600-page file?
+ZH: 厂商说模型可以放一百万 token。这说明它看 600 页文件准不准吗？
+A. It will be as accurate as on one page.
+B. It will always fail.
+*C. Only that the file fits; you still have to test how well the model uses it.
+D. That the file must be deleted afterwards.
+WHY: 放得下是天花板。要在自己的文件上，用不同位置和长度测出还可靠的长度。
+
+@@ hal-01 | mc | hallucination | 1
+T: 不存在的判例
+EN: A lawyer submits a brief that cites six court cases suggested by a chatbot. None of them exists. Which control would have prevented this?
+ZH: 律师交的文件引用了聊天机器人给的六个判例，全都不存在。哪个做法能防止？
+A. Asking the chatbot to sound more confident
+*B. Checking every citation in an official case database before filing
+C. Using a longer prompt
+D. Choosing cases with common names
+WHY: 送出去之前逐条到官方资料库核对。语气有多肯定，和真不真没有关系。
+
+@@ hal-02 | mc | hallucination | 1
+T: 机器人说错了，谁负责
+EN: A chatbot on an airline's website promises a refund that the airline's policy does not allow. Who is likely to be held responsible?
+ZH: 航空公司网站的聊天机器人答应了一种公司制度不允许的退款。谁很可能要负责？
+A. The customer, who should have read the policy page
+B. The chatbot, which is a separate legal person
+C. Nobody, because AI makes mistakes
+*D. The airline, because the chatbot is part of its own website
+WHY: 2024 年加拿大的 Moffatt 案就是这样判的：网站上的机器人说的，就是公司说的。
+
+@@ hal-03 | sort | hallucination | 2 | 2
+T: 四道关各做什么
+CATS: 有出处; 验证; 留记录; 交给人
+ITEMS:
+只根据现行制度回答，并附条文编号 => 有出处
+送出前用程序核对引用的条文真的存在 => 验证
+保存问题、找到的文件版本、回答和时间 => 留记录
+退款超过 $5,000，转给主管决定 => 交给人
+核对回答里的金额和原文是不是一样 => 验证
+WHY: 有出处在回答之前（根据什么写）；验证在回答之后、送出之前（写得对不对）。
+
+@@ hal-04 | mc | hallucination | 2
+T: 哪一样可以当证据
+EN: An auditor asks why the assistant approved a claim. Which record is the best evidence?
+ZH: 审计员问助手为什么批准这份申请。哪种记录最能当证据？
+*A. The policy version, the paragraph it used, the tool calls and their results, with times
+B. The model's own paragraph starting "I thought carefully about..."
+C. A screenshot of a similar claim
+D. The marketing page of the model
+WHY: 证据要能核对：哪一版文件、哪一段、哪次工具调用。模型写的“我是这样想的”只是又一段生成的文字。
+
+@@ hal-05 | num | hallucination | 2 | 3
+T: 有把握才答
+两个助手各做 100 题。A：答对 70，答错 30。B：答对 66，答错 6，说不知道 28。**在它们愿意回答的题里**，各对了百分之几（取一位小数）？
+KEY: A=70 ±0.05; B=91.7 ±0.06
+H1: 分母是答对 + 答错。
+WHY: A：70 ÷ 100 = 70%；B：66 ÷ (66 + 6) = 66 ÷ 72 = 91.7%。错的代价高的地方，B 比较安全。
+
+@@ hal-06 | mc | hallucination | 1
+T: 演示很成功
+EN: In a sales demo, the assistant answers ten questions correctly. What can the buyer conclude?
+ZH: 销售演示里，助手答对了十题。买家能得出什么？
+A. The assistant is right 100% of the time.
+B. No further test is needed.
+*C. Very little; the buyer should test it on many real cases of its own.
+D. The assistant never makes up facts.
+WHY: 演示的题挑过，也太少。可靠不可靠，要用真实、有代表性、够多的案例。
+
+@@ ag-01 | sort | agent | 1 | 2
+T: 聊天机器人、固定流程、智能体
+CATS: 聊天机器人; 固定流程; 智能体
+ITEMS:
+员工问年假有几天，它按制度回答一句 => 聊天机器人
+每封信都先分类、再抽资料、再填模板，次序写死 => 固定流程
+给它“把行程改到下周”，它自己查航班、查日历、再决定改哪一段 => 智能体
+每晚把当天的发票抽出金额，存进表格 => 固定流程
+查到仓库没货，自己改去问另外两个仓库 => 智能体
+WHY: 看谁决定下一步：人、程序员事先写死、还是模型看了结果再决定。
+
+@@ ag-02 | mc | agent | 2
+T: 发工资该用什么
+EN: Payroll follows the same eight steps every month, and a mistake is expensive. Which design fits best?
+ZH: 每月发工资都是同样八步，出错代价很高。用哪种设计？
+*A. A fixed workflow, with human approval before payment
+B. An agent that decides a new order of steps each month
+C. A chatbot with no access to the payroll system
+D. Three agents that vote
+WHY: 步骤固定、代价高 → 固定流程，便宜、稳定、容易查，付款前要人批。
+
+@@ ag-03 | num | agent | 1 | 2
+T: 每一步 95%，十步呢
+智能体每一步做对的机会是 95%，要连续做对 10 步。全部做对的机会约是百分之几（取整数）？
+KEY: 60 ±0.6
+H1: 0.95 连乘 10 次。
+WHY: 0.95 的 10 次方 ≈ 0.599，约 60%。所以步骤越少越好，中间要有检查。
+
+@@ ag-04 | sort | agent | 2 | 2
+T: 运行框架的哪一部分
+CATS: 工具; 状态; 上下文; 权限; 验证; 停止条件
+ITEMS:
+能叫“查库存”和“下订单” => 工具
+记住已经做到第 3 步 => 状态
+这一轮只给模型看最近两次结果 => 上下文
+下订单以前要经理批准 => 权限
+下完单再读一次订单，看数量对不对 => 验证
+试了 5 次还不行就停 => 停止条件
+WHY: 模型只负责想，其他都靠外面的运行框架（harness）。
+
+@@ ag-05 | mc | agent | 2
+T: 同一个模型，成绩不同
+EN: Two teams build agents on the same model. Team 1's agent completes 82% of tasks, Team 2's only 55%. What is the most likely reason?
+ZH: 两队用同一个模型做智能体，一队完成 82%，另一队 55%。最可能的原因？
+A. The model works better for Team 1's country.
+B. Team 2 was unlucky on every task.
+C. The model learned Team 1's name.
+*D. The harness is different: tools, context, checks and stop rules.
+WHY: 模型一样，差别就在外面那一层。所以报成绩时要写清楚用了什么框架和设定。
+
+@@ ag-06 | mc | agent | 1
+T: 接上 MCP 就安全了吗
+EN: A manager says, "Our tools use MCP, so they are safe." What is the best reply?
+ZH: 经理说：“我们的工具都用 MCP，所以很安全。”怎样回答最好？
+A. Correct. MCP checks every action.
+*B. MCP is a common way to connect tools. We still have to decide which tools to trust and what each may do.
+C. MCP is only for images.
+D. MCP removes the need for passwords.
+WHY: MCP 像统一的插头，管怎么接，不管你插的东西安不安全。
+
+@@ rel-01 | sort | reliability | 2 | 2
+T: 现在到底知道什么
+CATS: 确认成功; 确认失败; 不知道
+ITEMS:
+订房工具回复“预订编号 H-204，已确认” => 确认成功
+订房工具回复“房间已满，没有建立预订” => 确认失败
+送出订房请求后 40 秒没有任何回应 => 不知道
+电邮工具回复“已寄出，编号 7781” => 确认成功
+连线中断，不知道对方有没有收到付款请求 => 不知道
+WHY: 没有回应不是失败，是不知道。要先去查记录，再决定重试还是告诉客人。
+
+@@ rel-02 | mc | reliability | 2
+T: 重试会不会付两次
+EN: A payment request times out and the agent has to try again. Which design prevents a double payment?
+ZH: 付款请求超时，要再试一次。怎样避免付两次？
+*A. Send the retry with the same request ID, so the payment system ignores a duplicate.
+B. Wait one minute, then send a new request.
+C. Ask the model to remember that it has paid.
+D. Send the retry from another account.
+WHY: 同一个编号，系统认得出是同一笔（幂等）。等一分钟或靠模型记，都可能付两次。
+
+@@ rel-03 | mc | reliability | 2
+T: 第 312 张断了
+EN: An agent stops after processing 312 of 500 invoices. What must it have saved so that it can continue without repeating work?
+ZH: 智能体处理 500 张发票，做到第 312 张停了。之前要存下什么，才能接着做又不重复？
+A. Only the model's name
+B. Only the text of its last answer
+C. A link to each invoice, for the auditor
+*D. The steps finished, the IDs of processed invoices and the results so far
+WHY: 检查点 = 做完的步骤 + 处理过的编号 + 中间结果。来源链接是给人核对用的，不够让机器接着做。
+
+@@ rel-04 | num | reliability | 1 | 3
+T: 数次数，还是数客人
+“送货慢”这个问题的记录：客人 C1 打了 3 次电话、写了 1 封信；C2 写了 1 封信；C3 打了 2 次电话。按次数是几？按客人是几？
+KEY: 按次数=7 ±0.01; 按客人=3 ±0.01
+H1: 按客人：同一个客户编号只数一次。
+WHY: 次数 3 + 1 + 1 + 2 = 7；客人 C1、C2、C3 = 3。报告写“7 个客人投诉”就错了。
+
+@@ rel-05 | mc | reliability | 2
+T: 什么时候一定要停
+EN: Which situation should always make the agent stop and wait for a person?
+ZH: 哪种情况智能体一定要停下来等人？
+A. It has finished reading a public web page.
+*B. The next step is to delete 2,000 customer records.
+C. The first search returns no result.
+D. It needs to add two numbers.
+WHY: 不能反悔的事要人批。没搜到可以换个词再试；读和算都没有后果。
+
+@@ rel-06 | sa | reliability | 3 | 10
+T: 半夜自动补货的智能体
+EN: A pharmacy chain wants an agent to check the stock of 60 shops every night and order what is running low. Last week the ordering system was slow. The agent sent the same order three times, and one shop received 900 boxes of masks. Describe five rules or design changes that would prevent this kind of accident. (10 marks)
+ZH: 连锁药房想让智能体每晚查 60 间店的存货，自动订快用完的货。上星期订货系统很慢，智能体把同一张订单送了三次，一间店收到 900 盒口罩。写五条规则或改法，防止这种事。
+H1: 想想：没回应算什么？重试怎么不重复？多少算太多？断了怎么接？做完怎么确认？
+ANS: 1. **Treat a timeout as unknown.** If the ordering system does not reply, record the order as "not confirmed" and look it up in the order list before trying again.
+2. **Use one order ID per shop and night.** A retry carries the same ID, so the system ignores a duplicate.
+3. **Set limits.** The agent may order at most a normal week's use of each product. A larger order waits for the shop manager's approval.
+4. **Save progress.** After each shop, save the shop ID and the order ID, so that a restart continues with the next shop.
+5. **Check and stop.** After ordering, read the order back and compare the quantity. After three failed tries, stop and tell the night manager.
+PTS:
+2 | 没回应记成未确认，先查再试
+2 | 重试用同一个编号，不会重复下单
+2 | 数量或金额上限，超过要人批
+2 | 做完一间存一次进度，接着做
+2 | 下单后读回来核对；试几次不行就停、通知人
+

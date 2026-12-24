@@ -1,0 +1,301 @@
+OrderID,Date,Branch,Product,Quantity,UnitPrice,CustomerAge,Rating
+1001,2026-09-01,Central,Latte,1,38,44,4.4
+1002,2026-09-01,Central,Latte,2,38,46,3.5
+1003,2026-09-02,Mong Kok,Latte,2,38,41,3.4
+1004,2026-09-02,Wan Chai,Espresso,2,28,41,3.0
+1005,2026-09-02,Mong Kok,Espresso,1,28,16,4.9
+1006,2026-09-03,Mong Kok,Mocha,1,42,27,3.1
+1007,2026-09-03,Mong Kok,Lemon Tea,1,24,35,3.9
+1008,2026-09-04,Mong Kok,Latte,1,38,18,3.8
+1009,2026-09-04,Sha Tin,Lemon Tea,1,24,26,
+1010,2026-09-05,Wan Chai,Lemon Tea,1,24,49,3.7
+1011,2026-09-05,Wan Chai,Latte,3,38,28,5.0
+1012,2026-09-05,Central,Green Tea,2,26,51,3.1
+1013,2026-09-05,Mong Kok,Latte,1,38,36,3.7
+1014,2026-09-06,Central,Espresso,1,28,45,2.9
+1015,2026-09-06,Central,Lemon Tea,3,24,28,3.7
+1016,2026-09-06,Wan Chai,Green Tea,1,26,46,3.4
+1017,2026-09-07,Central,Espresso,3,28,26,3.7
+1018,2026-09-07,Mong Kok,Green Tea,3,26,40,5.0
+1019,2026-09-07,Wan Chai,Lemon Tea,1,24,25,2.8
+1020,2026-09-07,Mong Kok,Latte,1,38,28,4.2
+1021,2026-09-07,Wan Chai,Latte,1,38,45,4.0
+1022,2026-09-07,Sha Tin,Espresso,2,28,36,4.4
+1023,2026-09-07,Wan Chai,Espresso,1,28,40,2.8
+1024,2026-09-08,Central,Latte,2,38,43,3.5
+1025,2026-09-08,Central,Latte,2,38,44,3.9
+1026,2026-09-08,Sha Tin,Green Tea,3,26,50,3.7
+1027,2026-09-09,Mong Kok,Latte,1,38,29,
+1028,2026-09-09,Wan Chai,Latte,2,38,39,4.1
+1029,2026-09-09,Wan Chai,Lemon Tea,5,24,32,5.0
+1030,2026-09-09,Sha Tin,Espresso,1,28,40,5.0
+1031,2026-09-10,Central,Lemon Tea,5,24,34,4.0
+1032,2026-09-10,Wan Chai,Latte,3,38,51,3.6
+1033,2026-09-11,Sha Tin,Lemon Tea,2,24,34,4.3
+1034,2026-09-11,Mong Kok,Lemon Tea,5,24,38,
+1035,2026-09-12,Central,Green Tea,3,26,35,4.7
+1036,2026-09-12,Mong Kok,Latte,2,38,29,4.7
+1037,2026-09-13,Central,Latte,3,38,52,5.0
+1038,2026-09-13,Wan Chai,Latte,1,38,26,3.9
+1039,2026-09-13,Sha Tin,Lemon Tea,1,24,38,4.1
+1040,2026-09-13,Wan Chai,Mocha,3,42,25,4.2
+1041,2026-09-13,Wan Chai,Lemon Tea,1,24,23,3.2
+1042,2026-09-13,Wan Chai,Lemon Tea,2,24,52,4.3
+1043,2026-09-14,Wan Chai,Latte,2,38,30,4.6
+1044,2026-09-14,Wan Chai,Green Tea,1,26,44,3.8
+1045,2026-09-14,Wan Chai,Lemon Tea,1,24,29,4.9
+1046,2026-09-14,Wan Chai,Latte,2,38,27,4.0
+1047,2026-09-14,Central,Green Tea,2,26,32,4.7
+1048,2026-09-15,Sha Tin,Espresso,3,28,23,4.4
+1049,2026-09-15,Central,Green Tea,2,26,16,2.8
+1050,2026-09-15,Central,Mocha,1,42,26,3.0
+1051,2026-09-15,Wan Chai,Mocha,3,42,36,3.4
+1052,2026-09-15,Wan Chai,Latte,1,38,29,4.5
+1053,2026-09-15,Central,Lemon Tea,3,24,29,4.7
+1054,2026-09-15,Sha Tin,Mocha,1,42,41,2.9
+1055,2026-09-15,Sha Tin,Latte,1,38,999,2.2
+1056,2026-09-16,Wan Chai,Lemon Tea,2,24,46,4.2
+1057,2026-09-17,Sha Tin,Lemon Tea,1,24,38,4.6
+1058,2026-09-17,Wan Chai,Espresso,2,28,31,3.7
+1059,2026-09-17,Sha Tin,Lemon Tea,2,24,57,4.5
+1060,2026-09-17,Sha Tin,Latte,2,38,27,2.7
+1061,2026-09-17,Central,Green Tea,1,26,31,4.0
+1062,2026-09-18,Mong Kok,Lemon Tea,2,24,31,5.0
+1063,2026-09-18,Sha Tin,Green Tea,2,26,47,3.6
+1064,2026-09-19,Sha Tin,Lemon Tea,3,24,37,5.0
+1065,2026-09-19,Sha Tin,Latte,2,38,33,3.0
+1066,2026-09-19,Mong Kok,Mocha,3,42,41,5.0
+1067,2026-09-19,Wan Chai,Lemon Tea,2,24,38,
+1068,2026-09-20,Wan Chai,Espresso,2,28,27,4.6
+1069,2026-09-21,Wan Chai,Green Tea,1,26,999,
+1070,2026-09-21,Mong Kok,Espresso,2,28,24,3.4
+1071,2026-09-22,Mong Kok,Espresso,3,28,36,3.6
+1072,2026-09-23,Wan Chai,Espresso,2,28,29,2.8
+1073,2026-09-23,Central,Lemon Tea,1,24,34,3.6
+1074,2026-09-24,Central,Espresso,1,28,29,5.0
+1075,2026-09-25,Sha Tin,Lemon Tea,1,24,35,3.6
+1076,2026-09-25,Mong Kok,Lemon Tea,2,24,30,4.5
+1077,2026-09-26,Central,Latte,2,38,16,
+1078,2026-09-26,Mong Kok,Green Tea,2,26,22,4.2
+1079,2026-09-26,Central,Lemon Tea,1,24,34,
+1080,2026-09-26,Mong Kok,Espresso,1,28,41,4.1
+1081,2026-09-27,Wan Chai,Lemon Tea,3,24,35,4.2
+1082,2026-09-27,Central,Espresso,3,28,45,2.5
+1083,2026-09-27,Sha Tin,Latte,1,38,42,5.0
+1084,2026-09-27,Central,Latte,1,38,25,3.1
+1085,2026-09-29,Central,Espresso,1,28,55,2.7
+1086,2026-09-29,Central,Latte,4,38,21,4.4
+1087,2026-09-29,Mong Kok,Latte,4,38,38,4.3
+1088,2026-09-29,Mong Kok,Lemon Tea,2,24,35,4.2
+1089,2026-09-29,Sha Tin,Green Tea,2,26,27,5.0
+1090,2026-09-30,Sha Tin,Mocha,2,42,17,3.9
+1091,2026-09-30,Central,Latte,1,38,16,4.1
+1092,2026-09-30,Sha Tin,Latte,2,38,41,3.1
+1093,2026-09-30,Sha Tin,Espresso,2,28,16,4.1
+1094,2026-10-01,Sha Tin,Lemon Tea,1,24,27,3.9
+1095,2026-10-01,Central,Lemon Tea,1,24,29,2.4
+1096,2026-10-02,Central,Lemon Tea,2,24,26,4.0
+1097,2026-10-02,Central,Mocha,4,42,20,3.8
+1098,2026-10-02,Sha Tin,Green Tea,1,26,29,3.0
+1099,2026-10-03,Central,Mocha,3,42,55,3.3
+1100,2026-10-03,Mong Kok,Lemon Tea,3,24,27,
+1101,2026-10-03,Sha Tin,Espresso,1,28,28,5.0
+1102,2026-10-04,Central,Espresso,1,28,35,4.0
+1103,2026-10-04,Central,Mocha,2,42,27,4.0
+1104,2026-10-04,Wan Chai,Green Tea,5,26,40,2.0
+1105,2026-10-05,Central,Latte,1,38,22,4.7
+1106,2026-10-05,Central,Latte,2,38,39,3.8
+1107,2026-10-06,Wan Chai,Latte,5,38,35,4.1
+1108,2026-10-06,Sha Tin,Lemon Tea,1,24,47,2.9
+1109,2026-10-06,Mong Kok,Espresso,1,28,36,4.8
+1110,2026-10-06,Mong Kok,Espresso,3,28,30,3.4
+1111,2026-10-06,Central,Mocha,4,42,42,2.7
+1112,2026-10-06,Sha Tin,Green Tea,5,26,21,3.5
+1113,2026-10-07,Central,Lemon Tea,1,24,33,4.6
+1114,2026-10-07,Central,Green Tea,2,26,22,3.9
+1115,2026-10-07,Central,Lemon Tea,1,24,16,
+1116,2026-10-07,Mong Kok,Mocha,1,42,40,
+1117,2026-10-08,Central,Green Tea,1,26,37,2.0
+1118,2026-10-08,Sha Tin,Espresso,1,28,38,5.0
+1119,2026-10-08,Central,Latte,1,38,35,
+1120,2026-10-09,Sha Tin,Mocha,2,42,27,4.1
+1121,2026-10-09,Central,Mocha,1,42,25,4.4
+1122,2026-10-09,Mong Kok,Mocha,2,42,18,4.1
+1123,2026-10-09,Central,Mocha,3,42,46,4.6
+1124,2026-10-10,Mong Kok,Lemon Tea,2,24,34,4.7
+1125,2026-10-10,Sha Tin,Green Tea,4,26,30,4.3
+1126,2026-10-11,Central,Green Tea,2,26,53,4.8
+1127,2026-10-11,Central,Latte,1,38,32,4.5
+1128,2026-10-12,Wan Chai,Espresso,2,28,21,3.6
+1129,2026-10-12,Mong Kok,Green Tea,1,26,50,4.8
+1130,2026-10-12,Central,Lemon Tea,1,24,29,3.6
+1131,2026-10-12,Sha Tin,Latte,4,38,38,3.6
+1132,2026-10-12,Central,Mocha,1,42,22,3.7
+1133,2026-10-13,Mong Kok,Latte,2,38,38,4.9
+1134,2026-10-13,Mong Kok,Lemon Tea,2,24,26,4.4
+1135,2026-10-14,Central,Latte,2,38,41,4.5
+1136,2026-10-14,Sha Tin,Latte,3,38,36,3.7
+1137,2026-10-14,Central,Lemon Tea,5,24,26,3.2
+1138,2026-10-14,Wan Chai,Latte,1,38,999,4.1
+1139,2026-10-14,Central,Espresso,2,28,37,
+1140,2026-10-14,Mong Kok,Green Tea,4,26,49,3.8
+1141,2026-10-15,Central,Green Tea,1,26,41,3.0
+1142,2026-10-15,Mong Kok,Mocha,1,42,23,4.4
+1143,2026-10-15,Central,Latte,1,38,31,4.3
+1144,2026-10-16,Sha Tin,Green Tea,1,26,27,3.5
+1145,2026-10-16,Mong Kok,Latte,2,38,22,4.3
+1146,2026-10-16,Mong Kok,Lemon Tea,3,24,28,4.7
+1147,2026-10-16,Mong Kok,Latte,2,38,45,3.8
+1148,2026-10-17,Sha Tin,Mocha,1,42,45,4.3
+1149,2026-10-17,Mong Kok,Espresso,2,28,37,3.6
+1150,2026-10-17,Wan Chai,Latte,4,38,21,4.8
+1151,2026-10-18,Wan Chai,Espresso,1,28,33,5.0
+1152,2026-10-18,Mong Kok,Espresso,2,28,45,4.5
+1153,2026-10-19,Mong Kok,Latte,1,38,32,4.0
+1154,2026-10-19,Central,Espresso,3,28,40,2.9
+1155,2026-10-19,Wan Chai,Latte,2,38,40,3.4
+1156,2026-10-19,Wan Chai,Mocha,2,42,21,
+1157,2026-10-19,Mong Kok,Mocha,2,42,30,4.0
+1158,2026-10-19,Sha Tin,Mocha,1,42,28,4.1
+1159,2026-10-20,Central,Espresso,1,28,33,3.5
+1160,2026-10-20,Mong Kok,Green Tea,1,26,53,3.6
+1161,2026-10-21,Mong Kok,Latte,3,38,36,2.3
+1162,2026-10-21,Mong Kok,Green Tea,3,26,41,4.3
+1163,2026-10-22,Sha Tin,Espresso,2,28,25,4.8
+1164,2026-10-22,Mong Kok,Green Tea,1,26,40,3.0
+1165,2026-10-22,Sha Tin,Mocha,1,42,28,3.6
+1166,2026-10-22,Mong Kok,Mocha,2,42,31,3.9
+1167,2026-10-22,Wan Chai,Latte,1,38,16,
+1168,2026-10-22,Wan Chai,Latte,1,38,39,3.9
+1169,2026-10-22,Central,Mocha,1,42,25,4.0
+1170,2026-10-22,Sha Tin,Lemon Tea,2,24,24,
+1171,2026-10-23,Wan Chai,Mocha,5,42,33,3.8
+1172,2026-10-24,Wan Chai,Mocha,5,42,32,4.7
+1173,2026-10-24,Central,Lemon Tea,1,24,25,5.0
+1174,2026-10-24,Wan Chai,Latte,5,38,38,3.9
+1175,2026-10-24,Wan Chai,Green Tea,3,26,39,4.0
+1176,2026-10-24,Mong Kok,Lemon Tea,1,24,29,4.0
+1177,2026-10-25,Central,Latte,2,38,35,4.0
+1178,2026-10-25,Central,Latte,5,38,36,3.2
+1179,2026-10-25,Wan Chai,Espresso,1,28,22,3.6
+1180,2026-10-25,Mong Kok,Mocha,2,42,31,4.4
+1181,2026-10-26,Central,Green Tea,3,26,51,5.0
+1182,2026-10-26,Sha Tin,Green Tea,1,26,43,4.2
+1183,2026-10-26,Mong Kok,Lemon Tea,3,24,37,3.5
+1184,2026-10-27,Mong Kok,Latte,1,38,28,4.0
+1185,2026-10-27,Central,Latte,4,38,42,3.8
+1186,2026-10-27,Mong Kok,Latte,2,38,28,4.8
+1187,2026-10-27,Wan Chai,Espresso,4,28,48,4.2
+1188,2026-10-27,Wan Chai,Latte,2,38,57,4.9
+1189,2026-10-27,Wan Chai,Mocha,1,42,28,3.5
+1190,2026-10-27,Wan Chai,Mocha,1,42,50,2.8
+1191,2026-10-27,Central,Mocha,3,42,37,3.7
+1192,2026-10-27,Sha Tin,Latte,2,38,33,4.2
+1193,2026-10-27,Wan Chai,Latte,1,38,41,2.8
+1194,2026-10-28,Wan Chai,Latte,2,38,18,4.7
+1195,2026-10-28,Mong Kok,Green Tea,2,26,37,4.9
+1196,2026-10-28,Central,Latte,1,38,45,
+1197,2026-10-30,Central,Mocha,2,42,32,3.8
+1198,2026-10-30,Sha Tin,Lemon Tea,1,24,39,4.0
+1199,2026-10-30,Mong Kok,Latte,1,38,30,4.1
+1200,2026-10-31,Mong Kok,Latte,1,38,42,5.0
+1201,2026-10-31,Sha Tin,Green Tea,1,26,27,2.8
+1202,2026-10-31,Mong Kok,Latte,2,38,35,3.6
+1203,2026-11-01,Wan Chai,Latte,1,38,27,3.8
+1204,2026-11-01,Wan Chai,Lemon Tea,2,24,26,3.4
+1205,2026-11-01,Central,Latte,2,38,45,3.0
+1206,2026-11-01,Central,Lemon Tea,1,24,16,3.9
+1207,2026-11-02,Mong Kok,Mocha,2,42,40,3.9
+1208,2026-11-02,Wan Chai,Lemon Tea,1,24,30,4.3
+1209,2026-11-02,Sha Tin,Espresso,2,28,40,3.6
+1210,2026-11-02,Sha Tin,Lemon Tea,2,24,16,4.1
+1211,2026-11-03,Central,Mocha,2,42,41,2.6
+1212,2026-11-03,Wan Chai,Green Tea,1,26,38,4.6
+1213,2026-11-03,Central,Latte,1,38,32,3.5
+1214,2026-11-04,Wan Chai,Espresso,1,28,16,3.8
+1215,2026-11-04,Central,Lemon Tea,3,24,31,3.9
+1216,2026-11-04,Sha Tin,Lemon Tea,3,24,30,4.0
+1217,2026-11-04,Central,Mocha,5,42,36,5.0
+1218,2026-11-04,Wan Chai,Lemon Tea,5,24,42,
+1219,2026-11-05,Sha Tin,Mocha,2,42,28,4.8
+1220,2026-11-05,Central,Green Tea,2,26,44,
+1221,2026-11-05,Sha Tin,Espresso,2,28,999,
+1222,2026-11-06,Mong Kok,Green Tea,4,26,30,5.0
+1223,2026-11-06,Central,Latte,2,38,29,3.1
+1224,2026-11-06,Central,Mocha,2,42,16,4.6
+1225,2026-11-06,Sha Tin,Lemon Tea,2,24,38,3.8
+1226,2026-11-06,Central,Latte,2,38,46,3.4
+1227,2026-11-06,Sha Tin,Espresso,1,28,25,4.3
+1228,2026-11-06,Central,Lemon Tea,5,24,34,3.1
+1229,2026-11-07,Mong Kok,Latte,3,38,35,3.7
+1230,2026-11-07,Mong Kok,Mocha,4,42,38,3.9
+1231,2026-11-07,Mong Kok,Latte,1,38,26,2.7
+1232,2026-11-07,Central,Green Tea,3,26,30,4.7
+1233,2026-11-07,Mong Kok,Lemon Tea,1,24,49,4.8
+1234,2026-11-07,Central,Latte,1,38,46,3.6
+1235,2026-11-09,Central,Lemon Tea,1,24,27,4.3
+1236,2026-11-09,Mong Kok,Espresso,1,28,44,3.0
+1237,2026-11-10,Wan Chai,Green Tea,3,26,20,4.2
+1238,2026-11-10,Wan Chai,Latte,1,38,48,3.5
+1239,2026-11-11,Central,Latte,3,38,38,3.7
+1240,2026-11-11,Mong Kok,Mocha,4,42,25,3.5
+1241,2026-11-11,Mong Kok,Latte,1,38,30,3.3
+1242,2026-11-12,Sha Tin,Lemon Tea,1,24,999,3.6
+1243,2026-11-12,Central,Latte,2,38,45,4.8
+1244,2026-11-12,Central,Mocha,3,42,39,4.7
+1245,2026-11-12,Wan Chai,Latte,2,38,40,
+1246,2026-11-12,Mong Kok,Latte,1,38,54,3.9
+1247,2026-11-13,Wan Chai,Latte,1,38,47,3.9
+1248,2026-11-13,Sha Tin,Latte,1,38,31,3.2
+1249,2026-11-14,Mong Kok,Mocha,3,42,52,4.0
+1250,2026-11-15,Wan Chai,Green Tea,1,26,16,4.0
+1251,2026-11-15,Mong Kok,Lemon Tea,1,24,27,4.0
+1252,2026-11-15,Mong Kok,Green Tea,1,26,28,4.0
+1253,2026-11-15,Wan Chai,Latte,1,38,41,4.0
+1254,2026-11-15,Mong Kok,Mocha,3,42,26,3.7
+1255,2026-11-16,Wan Chai,Lemon Tea,2,24,37,3.9
+1256,2026-11-17,Mong Kok,Green Tea,2,26,27,4.1
+1257,2026-11-17,Sha Tin,Latte,2,38,999,3.6
+1258,2026-11-17,Wan Chai,Green Tea,1,26,35,3.1
+1259,2026-11-17,Mong Kok,Espresso,1,28,33,3.0
+1260,2026-11-17,Mong Kok,Latte,1,38,47,3.5
+1261,2026-11-18,Wan Chai,Latte,3,38,22,3.5
+1262,2026-11-18,Sha Tin,Green Tea,1,26,31,4.6
+1263,2026-11-18,Central,Mocha,2,42,28,5.0
+1264,2026-11-18,Sha Tin,Green Tea,1,26,40,4.9
+1265,2026-11-18,Central,Espresso,2,28,46,3.4
+1266,2026-11-18,Central,Latte,1,38,31,4.1
+1267,2026-11-19,Central,Mocha,1,42,28,4.0
+1268,2026-11-19,Central,Latte,2,38,27,4.5
+1269,2026-11-19,Mong Kok,Espresso,2,28,42,5.0
+1270,2026-11-20,Mong Kok,Mocha,1,42,32,4.2
+1271,2026-11-21,Sha Tin,Mocha,1,42,20,
+1272,2026-11-22,Wan Chai,Lemon Tea,1,24,18,4.2
+1273,2026-11-22,Wan Chai,Latte,3,38,39,3.3
+1274,2026-11-22,Mong Kok,Green Tea,1,26,31,5.0
+1275,2026-11-22,Central,Latte,2,38,16,3.8
+1276,2026-11-22,Central,Latte,2,38,30,3.1
+1277,2026-11-23,Sha Tin,Mocha,1,42,20,3.7
+1278,2026-11-23,Wan Chai,Lemon Tea,1,24,42,4.1
+1279,2026-11-24,Wan Chai,Latte,1,38,45,
+1280,2026-11-24,Wan Chai,Latte,2,38,34,3.3
+1281,2026-11-24,Sha Tin,Mocha,1,42,22,4.1
+1282,2026-11-25,Wan Chai,Green Tea,3,26,31,3.6
+1283,2026-11-25,Mong Kok,Latte,1,38,40,5.0
+1284,2026-11-25,Sha Tin,Green Tea,1,26,26,4.1
+1285,2026-11-26,Central,Green Tea,4,26,16,4.8
+1286,2026-11-26,Wan Chai,Espresso,1,28,40,2.9
+1287,2026-11-27,Central,Mocha,5,42,19,4.0
+1288,2026-11-27,Mong Kok,Latte,1,38,37,5.0
+1289,2026-11-27,Mong Kok,Lemon Tea,2,24,53,4.6
+1290,2026-11-27,Central,Latte,4,38,37,
+1291,2026-11-27,Sha Tin,Latte,2,38,19,4.3
+1292,2026-11-27,Central,Latte,1,38,56,5.0
+1293,2026-11-28,Wan Chai,Espresso,1,28,28,4.5
+1294,2026-11-28,Central,Mocha,2,42,37,
+1295,2026-11-28,Sha Tin,Latte,2,38,41,2.6
+1296,2026-11-29,Mong Kok,Mocha,1,42,39,3.8
+1297,2026-11-29,Mong Kok,Latte,1,38,27,4.9
+1298,2026-11-29,Wan Chai,Latte,1,38,34,2.8
+1299,2026-11-30,Mong Kok,Green Tea,1,26,42,3.7
+1300,2026-11-30,Central,Espresso,2,28,43,3.6
