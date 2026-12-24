@@ -350,7 +350,7 @@ def build_course(d):
         err(c, f"讲解 {x} 没排进计划")
     for x in {q["id"] for q in qs} - seen_q:
         err(c, f"题 {x} 没排进计划")
-    data = {"id": c, **{k: meta[k] for k in ("code", "name", "en", "intro", "topics", "days", "exam", "sections")}, "lessons": lessons, "qs": qs, "memo": memo, "mocks": mocks, "dbs": dbs}
+    data = {"id": c, **{k: meta[k] for k in ("code", "name", "en", "intro", "topics", "days", "exam", "sections")}, **({"note": meta["note"]} if meta.get("note") else {}), "lessons": lessons, "qs": qs, "memo": memo, "mocks": mocks, "dbs": dbs}
     files = {}
     # 练习册
     s = GEN + f"# {meta['name']}　练习册\n\n先做，再点开答案。写代码、手写 SQL、画图和简答题建议写在纸上，写完按得分点自己打分。\n\n"
@@ -385,7 +385,7 @@ def build_course(d):
         for name, title, part in sets:
             if part:
                 files[d / f"notebooks/{name}.ipynb"], files[d / f"notebooks/{name}-answers.ipynb"] = notebooks(d, title, part)
-    s = GEN + f"# {meta['code']} {meta['name']}\n\n{meta['intro']}\n\n**我们复习时按这个题型结构练**：{meta['exam']}\n\n"
+    s = GEN + f"# {meta['code']} {meta['name']}\n\n{meta['intro']}\n\n**我们复习时按这个题型结构练**：{meta['exam']}\n\n" + (f"{meta['note']}\n\n" if meta.get("note") else "")
     s += f"[练习册](exercises.md)（{len(qs)} 题）" + (f" · [背诵卡](memo.md)（{len(memo)} 张）" if memo else "") + "".join(f" · [{m['title']}]({m['id']}.md)" for m in mocks) + (" · [练习用数据库](databases.md)" if dbs else "") + (" · [Jupyter 练习本](notebooks/)" if meta.get("notebooks") else "") + "\n\n## 复习计划\n\n"
     lt = {x["id"]: x for x in lessons}
     mt = {x["id"]: x for x in memo}

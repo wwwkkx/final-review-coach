@@ -165,7 +165,8 @@
     return el("div", {},
       el("div", { class: "card" }, el("h1", {}, c.code + " " + c.name), el("p", {}, c.intro), el("p", { class: "mut" }, "按这个题型结构练：" + c.exam),
         el("div", { class: "row" }, el("label", {}, "考试日期 ", el("input", { type: "date", value: s.exam, onchange: (e) => { s.exam = e.target.value; save(); render(); } })),
-          left === null ? null : el("b", {}, left > 0 ? `还有 ${left} 天` : left === 0 ? "就是今天，加油" : "考完了"), el("span", { class: "mut" }, pace))),
+          left === null ? null : el("b", {}, left > 0 ? `还有 ${left} 天` : left === 0 ? "就是今天，加油" : "考完了"), el("span", { class: "mut" }, pace)),
+        c.note ? mk(c, c.note, "box note") : null),
       due.length ? el("div", { class: "card hot row between" }, el("div", {}, el("b", {}, `先重做 ${due.length} 道到期的错题`), el("p", { class: "mut small" }, "每天都从这里开始，再学新的。")), btn("开始重做", () => go(c.id, "do", "due"), "pri")) : null,
       c.days.map((d, k) => dayCard(c, d, k, k === cur)));
   };

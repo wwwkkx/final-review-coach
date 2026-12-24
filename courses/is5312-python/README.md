@@ -6,6 +6,8 @@
 
 **我们复习时按这个题型结构练**：2 小时开卷上机，五大题：两个类的面向对象、NumPy 数组、NumPy 读文件、Pandas 清理和统计、sklearn 建模
 
+写代码的题在自己电脑的 Jupyter 里做。练习本和数据都在[完整的项目](https://github.com/wwwkkx/final-review-coach)里：按绿色的 **Code**，再按 **Download ZIP**，解压后打开 `courses/is5312-python/notebooks/`。要装什么，看[使用说明](https://github.com/wwwkkx/final-review-coach/blob/main/docs/使用说明.md)里的“Python 练习本”。
+
 [练习册](exercises.md)（43 题） · [背诵卡](memo.md)（4 张） · [模考 1：短片 · 充电站 · 水库 · 播客 · 还款](mock-1.md) · [模考 2：课外班 · 选手得分 · 噪音 · 包裹 · 二手手机](mock-2.md) · [Jupyter 练习本](notebooks/)
 
 ## 复习计划

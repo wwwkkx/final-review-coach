@@ -2,6 +2,7 @@
  "code": "IS5312", "name": "Python 编程与数据分析", "en": "Python Programming for Business Analytics",
  "intro": "从第一个变量写到能训练一个分类模型。每题都有完整数据、期望输出和跑得通的答案，练到看见英文题目手就能动。",
  "exam": "2 小时开卷上机，五大题：两个类的面向对象、NumPy 数组、NumPy 读文件、Pandas 清理和统计、sklearn 建模",
+ "note": "写代码的题在自己电脑的 Jupyter 里做。练习本和数据都在[完整的项目](https://github.com/wwwkkx/final-review-coach)里：按绿色的 **Code**，再按 **Download ZIP**，解压后打开 `courses/is5312-python/notebooks/`。要装什么，看[使用说明](https://github.com/wwwkkx/final-review-coach/blob/main/docs/使用说明.md)里的“Python 练习本”。",
  "topics": ["basics","list-dict","functions","oop","numpy-basic","numpy-file","pandas-read","pandas-clean","pandas-group","plots","ml-classify","ml-regress","exam-skill"],
  "sections": [["一、Python 基础",["basics","list-dict","functions"]],["二、面向对象",["oop"]],["三、NumPy",["numpy-basic","numpy-file"]],["四、Pandas 和画图",["pandas-read","pandas-clean","pandas-group","plots"]],["五、sklearn",["ml-classify","ml-regress"]],["六、考场",["exam-skill"]]],
  "notebooks": true,
