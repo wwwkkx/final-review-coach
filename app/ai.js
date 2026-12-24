@@ -4,19 +4,20 @@
   "use strict";
   const K = "frc.ai", KEY = "frc.ai.key";
   const safe = (f, d) => { try { return f(); } catch (e) { return d; } };
+  /* web：从在线网页能不能直接连。yes 问过对方，允许；try 没测过，可以试；no 请用下载版 */
   const PRESETS = [
-    { id: "openai", name: "OpenAI", fmt: "openai", base: "https://api.openai.com/v1" },
-    { id: "anthropic", name: "Anthropic（Claude）", fmt: "anthropic", base: "https://api.anthropic.com" },
-    { id: "gemini", name: "Google Gemini", fmt: "openai", base: "https://generativelanguage.googleapis.com/v1beta/openai" },
-    { id: "deepseek", name: "DeepSeek", fmt: "openai", base: "https://api.deepseek.com/v1" },
-    { id: "moonshot", name: "Moonshot（Kimi）", fmt: "openai", base: "https://api.moonshot.cn/v1" },
-    { id: "zhipu", name: "智谱 GLM", fmt: "openai", base: "https://open.bigmodel.cn/api/paas/v4" },
-    { id: "dashscope", name: "阿里云百炼（通义千问）", fmt: "openai", base: "https://dashscope.aliyuncs.com/compatible-mode/v1" },
-    { id: "ark", name: "火山方舟（豆包）", fmt: "openai", base: "https://ark.cn-beijing.volces.com/api/v3" },
-    { id: "siliconflow", name: "硅基流动", fmt: "openai", base: "https://api.siliconflow.cn/v1" },
-    { id: "openrouter", name: "OpenRouter", fmt: "openai", base: "https://openrouter.ai/api/v1" },
-    { id: "ollama", name: "Ollama（本机模型，不用 Key）", fmt: "openai", base: "http://localhost:11434/v1" },
-    { id: "custom", name: "其他（自己填）", fmt: "openai", base: "" },
+    { id: "openai", name: "OpenAI", fmt: "openai", base: "https://api.openai.com/v1", web: "try" },
+    { id: "anthropic", name: "Anthropic（Claude）", fmt: "anthropic", base: "https://api.anthropic.com", web: "yes" },
+    { id: "gemini", name: "Google Gemini", fmt: "openai", base: "https://generativelanguage.googleapis.com/v1beta/openai", web: "yes" },
+    { id: "deepseek", name: "DeepSeek", fmt: "openai", base: "https://api.deepseek.com/v1", web: "try" },
+    { id: "moonshot", name: "Moonshot（Kimi）", fmt: "openai", base: "https://api.moonshot.cn/v1", web: "no" },
+    { id: "zhipu", name: "智谱 GLM", fmt: "openai", base: "https://open.bigmodel.cn/api/paas/v4", web: "no" },
+    { id: "dashscope", name: "阿里云百炼（通义千问）", fmt: "openai", base: "https://dashscope.aliyuncs.com/compatible-mode/v1", web: "no" },
+    { id: "ark", name: "火山方舟（豆包）", fmt: "openai", base: "https://ark.cn-beijing.volces.com/api/v3", web: "no" },
+    { id: "siliconflow", name: "硅基流动", fmt: "openai", base: "https://api.siliconflow.cn/v1", web: "no" },
+    { id: "openrouter", name: "OpenRouter", fmt: "openai", base: "https://openrouter.ai/api/v1", web: "try" },
+    { id: "ollama", name: "Ollama（本机模型，不用 Key）", fmt: "openai", base: "http://localhost:11434/v1", web: "no" },
+    { id: "custom", name: "其他（自己填）", fmt: "openai", base: "", web: "try" },
   ];
   let helper = null, memKey = "", mem = {};
 
@@ -59,7 +60,7 @@
         : await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined, signal });
     } catch (e) {
       if (e && e.name === "AbortError") throw new AIError("abort", "已停止");
-      throw new AIError("network", helper ? "本机助手没有回应。看看运行 start 的那个窗口还开着吗。" : "浏览器连不上这个地址。常见原因是这家服务不允许从网页直接调用。请用 start.bat（Windows）或 start.sh（Mac、Linux）打开，再试一次。");
+      throw new AIError("network", helper ? "本机助手没有回应。看看运行 start 的那个窗口还开着吗。" : "浏览器连不上这个地址。常见原因是这家服务不允许从网页直接调用。请用下载版：双击 start.bat（Windows）或运行 start.sh（Mac、Linux）打开，再试一次。");
     }
     const text = await r.text();
     const j = safe(() => JSON.parse(text), null);

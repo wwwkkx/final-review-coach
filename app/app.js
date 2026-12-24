@@ -4,6 +4,7 @@
   "use strict";
   /* ---------- 小工具 ---------- */
   const $ = (s, r) => (r || document).querySelector(s);
+  const REPO = "https://github.com/wwwkkx/final-review-coach";
   const DAY = 864e5, now = () => Date.now();
   const day0 = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
   const plus = (n) => day0(now()) + n * DAY + 36e5 * 0;
@@ -150,7 +151,7 @@
         const s = S.c[x.id], done = s && s.q ? Object.keys(s.q).length : 0;
         return el("a", { class: "card course", href: "#" + href(x.id, "plan") }, el("span", { class: "tag" }, x.code), el("h2", {}, x.name), el("p", { class: "mut" }, x.intro), el("p", { class: "small" }, `${x.n.days} 天计划 · ${x.n.lessons} 篇讲解 · ${x.n.qs} 道题 · ${x.n.mocks} 套模考`), done ? el("p", { class: "small ok" }, "做过 " + done + " 题") : null);
       })),
-      el("p", { class: "mut small" }, "非官方的学生项目，和任何学校、老师无关。题目、公司和数据都是新编的；考试范围和形式以你自己的课程为准。"));
+      el("p", { class: "mut small" }, "非官方的学生项目，和任何学校、老师无关。题目、公司和数据都是新编的；考试范围和形式以你自己的课程为准。 ", el("a", { href: REPO, target: "_blank", rel: "noopener" }, "源代码、说明文档和下载")));
   }
 
   /* ---------- 计划 ---------- */
@@ -627,7 +628,18 @@
   /* ---------- 设置 ---------- */
   function settings() {
     const c = AI.cfg();
-    const pre = el("select", { "aria-label": "服务", onchange: () => { const p = AI.PRESETS.find((x) => x.id === pre.value); fmt.value = p.fmt; if (p.base || p.id !== "custom") base.value = p.base; } }, AI.PRESETS.map((p) => el("option", { value: p.id, selected: (c.preset || "openai") === p.id }, p.name)));
+    const opt = (p) => el("option", { value: p.id, selected: (c.preset || "openai") === p.id }, p.name);
+    const pre = el("select", { "aria-label": "服务", onchange: () => { const p = AI.PRESETS.find((x) => x.id === pre.value); fmt.value = p.fmt; if (p.base || p.id !== "custom") base.value = p.base; tell(); } },
+      AI.helperOn() ? AI.PRESETS.map(opt) : [["yes", "从网页就能连"], ["try", "没测过，可以先试"], ["no", "请用下载版"]].map(([k, n]) => el("optgroup", { label: n }, AI.PRESETS.filter((p) => p.web === k).map(opt))));
+    /* 告诉用户：选的这家，从现在这个网页能不能连 */
+    const how = el("div", { "aria-live": "polite" });
+    const tell = () => {
+      if (AI.helperOn()) { how.replaceChildren(el("p", { class: "box good" }, "本机助手开着，请求由你的电脑转发，不受网页限制，每家都可以试。")); return; }
+      const w = AI.PRESETS.find((x) => x.id === pre.value).web;
+      const get = [el("a", { href: REPO, target: "_blank", rel: "noopener" }, "下载版"), "：解压后双击 start.bat（Windows）或运行 ./start.sh（Mac、Linux），再到这里填 Key。电脑上要有 Python 3。"];
+      how.replaceChildren(el("p", { class: "box " + { yes: "good", try: "note", no: "warn" }[w] },
+        w === "yes" ? "这家允许从网页直接连，填好 Key 就能用，不用下载。" : w === "try" ? ["这家没有测过能不能从网页直接连，可以先试。连不上就用", ...get] : ["这家从网页直接连可能会被拒绝，请用", ...get]));
+    };
     const fmt = el("select", { "aria-label": "接口格式" }, el("option", { value: "openai", selected: c.fmt !== "anthropic" }, "OpenAI 兼容（/chat/completions）"), el("option", { value: "anthropic", selected: c.fmt === "anthropic" }, "Anthropic（/v1/messages）"));
     const base = el("input", { type: "url", value: c.base || AI.PRESETS[0].base, placeholder: "https://…", spellcheck: "false" });
     const key = el("input", { type: "password", value: c.key || "", autocomplete: "off", placeholder: "只存在你的电脑里", spellcheck: "false" });
@@ -636,12 +648,12 @@
     const out = el("div", { "aria-live": "polite" });
     const take = () => ({ preset: pre.value, fmt: fmt.value, base: AI.cleanBase(base.value), key: key.value.trim(), model: model.value.trim(), remember: rem.checked });
     const chk = (x) => { try { const u = new URL(x.base); if (u.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(u.hostname)) return true; } catch (e) { /* 下面提示 */ } out.replaceChildren(el("p", { class: "box warn" }, "地址要用 https:// 开头，本机模型可以用 http://localhost。不然 Key 可能在路上被别人看到。")); return false; };
+    tell();
     const f = (t, e, tip) => el("label", { class: "field" }, el("span", {}, t), e, tip ? el("span", { class: "small mut" }, tip) : null);
     return el("div", { class: "read" }, el("h1", {}, "设置"),
       el("div", { class: "card" }, el("h2", {}, "接入自己的模型"),
         el("p", {}, "Key 由你自己向模型服务商申请，费用也由他们收。Key 只留在这个浏览器，只发给你填的地址。"),
-        el("p", { class: "box " + (AI.helperOn() ? "good" : "note") }, AI.helperOn() ? "本机助手开着，请求会由你的电脑转发，大部分服务都能连。" : "现在是网页直接连接，有些服务会拒绝。连不上时，用 start.bat（Windows）或 start.sh（Mac、Linux）打开就行。"),
-        f("服务", pre), f("接口格式", fmt), f("API 地址", base, "以服务商文档为准"), f("API Key", key), f("模型", model), dl,
+        f("服务", pre), how, f("接口格式", fmt), f("API 地址", base, "以服务商文档为准"), f("API Key", key), f("模型", model), dl,
         el("label", { class: "row" }, rem, "在这台电脑上记住 Key（公用电脑不要勾）"),
         el("div", { class: "row" },
           btn("获取模型列表", async () => { const x = take(); if (!chk(x)) return; const stop = busy(out, "正在获取"); try { const ms = await AI.models(x); stop(); dl.replaceChildren(...ms.map((m) => el("option", { value: m }))); out.replaceChildren(el("div", { class: "box good" }, el("p", {}, `有 ${ms.length} 个模型，点一个：`), el("div", { class: "row mlist" }, ms.slice(0, 80).map((m) => btn(m, () => { model.value = m; }, "ghost"))))); } catch (e) { stop(); out.replaceChildren(fail(e)); } }),
