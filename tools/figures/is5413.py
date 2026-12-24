@@ -36,7 +36,7 @@ FIGS["er-cafe"] = er("咖啡店：一家店有很多员工，一杯饮品会被�
 FIGS["er-attr"] = er("一个实体里能见到的几种属性", {
     "m": (40, 50, "MEMBER", ["*Member ID", "Member Name (First, Last)", "Join Date", "{Phone}", "[Years Of Membership]", "Emergency Contact (可空)"], "ent"),
 }, [], w=330, h=200)
-FIGS["er-weak"] = er("弱实体：离开 HOTEL，单说“301 房”认不出是哪一间", {
+FIGS["er-weak"] = er("弱实体：离开 HOTEL，单说“101 房”认不出是哪一间", {
     "h": (30, 60, "HOTEL", ["*Hotel No", "Hotel Name", "City"], "ent"),
     "r": (380, 60, "ROOM", ["~Room No", "Type", "Price"], "weak"),
 }, [("h", "r", "1", "1m", "Has")], w=560, h=170)
@@ -46,8 +46,8 @@ FIGS["er-assoc"] = er("多对多带属性：拆成一个关联实体", {
     "c": (520, 60, "CLASS", ["*Class ID", "Class Name"], "ent"),
 }, [("s", "e", "1", "0m", ""), ("e", "c", "0m", "1", "")], w=690, h=150)
 FIGS["er-unary"] = er("一元关系：员工管理员工（线从自己出发又回到自己）", {
-    "e": (120, 80, "EMPLOYEE", ["*Employee ID", "Employee Name", "Job Title"], "ent"),
-}, [("e", "e", "01", "0m", "Manages", [(330, 110), (330, 40), (180, 40)])], w=440, h=180)
+    "e": (120, 100, "EMPLOYEE", ["*Employee ID", "Employee Name", "Job Title"], "ent"),
+}, [("e", "e", "01", "0m", "Manages", [(330, 130), (330, 62), (180, 62)])], w=440, h=200)
 FIGS["eer-vehicle"] = er("超类和子类：共同的属性放上面，特有的放下面", {
     "v": (190, 50, "VEHICLE", ["*Vehicle ID", "Brand", "Daily Rate", "Vehicle Type"], "ent"),
     "c": (60, 260, "CAR", ["Seats"], "ent"),

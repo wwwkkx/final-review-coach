@@ -62,7 +62,7 @@ details.day summary::-webkit-details-marker{display:none}
 .dbs{display:flex;flex-wrap:wrap;gap:6px 26px}.dbs>div{max-width:100%}
 .box{border-radius:10px;padding:10px 15px;margin:.8em 0;background:var(--notebg)}.boxt{font-weight:700;margin:0 0 .2em}
 .box.tip{background:var(--accbg)}.box.warn{background:var(--warnbg)}.box.imp{background:var(--impbg)}.box.good{background:var(--okbg)}
-.box .md code{background:var(--card)}
+.box .md :not(pre)>code{background:var(--card)}
 mark{background:var(--mark);color:inherit;border-radius:3px;cursor:pointer}
 .tip.btn{position:absolute;z-index:9;box-shadow:0 3px 14px rgba(0,0,0,.25)}
 .fold{margin:8px 0}.fold summary{cursor:pointer;color:var(--acc)}.fold>.md{border-left:3px solid var(--line);padding-left:14px;margin:6px 0}
