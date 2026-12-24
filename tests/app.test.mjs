@@ -176,6 +176,7 @@ test("接入模型：设置、Key 的存放、测试连接", async () => {
   const pick = (id) => { p.$("select[aria-label=服务]").value = id; p.$("select[aria-label=服务]").dispatchEvent(new p.w.Event("change")); return p.$("#app").textContent; };
   assert.match(pick("anthropic"), /允许从网页直接连/); assert.match(pick("dashscope"), /可能会被拒绝，请用下载版/); pick("deepseek");
   assert.equal(p.$$("select[aria-label=服务] option").length, p.w.AI.PRESETS.length, "每家都要分到一组");
+  p.click("获取模型列表"); assert.match(p.$("#app").textContent, /先填 Key/); assert.equal(p.w.calls.length, 0, "没有 Key 就不发请求");
   p.type(p.$("input[type=password]"), "sk-SECRET"); p.click("获取模型列表"); await until(() => p.$(".mlist .btn")); p.click("m-2", ".mlist .btn");
   p.click("保存并测试"); await until(() => /接通了/.test(p.$("#app").textContent));
   assert.equal(p.w.calls.at(-1).url, "https://api.deepseek.com/v1/chat/completions");
